@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<title>Fireworks</title>
+<style>
+  body { padding: 0; display: block; overflow: hidden; background: #070b1a; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; }
+  .hint {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+    color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px); pointer-events: none; transition: opacity 1s;
+  }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="hint" id="hint">Click anywhere to launch your own</div>
+<script>
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+let W = 0, H = 0, dpr = 1, city = [], stars = [];
+const rockets = [], sparks = [];
+const rand = (a, b) => a + Math.random() * (b - a);
+
+function build() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({ length: Math.round(W * H / 5000) }, () => ({ x: rand(0, W), y: rand(0, H * 0.7), r: rand(0.3, 1.2), t: rand(0, 6) }));
+  // Two rows of buildings: a hazy back row and a darker front row with lit windows.
+  city = [];
+  for (const [depth, top, shade] of [[0, 0.42, "#141a35"], [1, 0.55, "#0b0f22"]]) {
+    let x = -10;
+    while (x < W + 10) {
+      const w = rand(28, 70), h = rand(H * (1 - top) * 0.35, H * (1 - top));
+      const lit = [];
+      if (depth === 1) {
+        for (let wy = H - h + 10; wy < H - 12; wy += 12)
+          for (let wx = x + 6; wx < x + w - 8; wx += 10) if (Math.random() < 0.28) lit.push([wx, wy, rand(0, 1)]);
+      }
+      city.push({ x, w, h, shade, lit, spire: Math.random() < 0.12 });
+      x += w + rand(0, 6);
+    }
+  }
+}
+
+function launch(tx, ty) {
+  const x = rand(W * 0.15, W * 0.85);
+  tx ??= x + rand(-80, 80);
+  ty ??= rand(H * 0.12, H * 0.4);
+  const hue = Math.floor(rand(0, 360));
+  rockets.push({ x, y: H, tx, ty, sx: (tx - x) / 60, sy: (ty - H) / 60, hue, trail: [] });
+}
+
+function burst(r) {
+  const kind = Math.random();
+  const n = kind < 0.3 ? 140 : 90;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const speed = kind < 0.3 ? rand(3, 5.5) : rand(1, 5);
+    const hue = kind > 0.75 ? (r.hue + (i % 2) * 140) % 360 : r.hue + rand(-15, 15);
+    sparks.push({ x: r.tx, y: r.ty, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 1, decay: rand(0.008, 0.016), hue, glitter: Math.random() < 0.25 });
+  }
+  flash = 0.18;
+}
+
+let flash = 0, last = 0, nextAuto = 0;
+function frame(now) {
+  const dt = Math.max(0, Math.min(2, (now - last) / 16.7 || 1));
+  last = now;
+  if (now > nextAuto) { launch(); nextAuto = now + rand(500, 1300); }
+
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#04061a"); g.addColorStop(0.7, "#121a44"); g.addColorStop(1, "#2a1f4d");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (flash > 0) { ctx.fillStyle = `rgba(255,240,220,${flash * 0.25})`; ctx.fillRect(0, 0, W, H); flash -= 0.01 * dt; }
+
+  for (const s of stars) {
+    s.t += 0.03 * dt;
+    ctx.globalAlpha = 0.4 + Math.sin(s.t) * 0.3;
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.trail.push([r.x, r.y]); if (r.trail.length > 10) r.trail.shift();
+    r.x += r.sx * dt; r.y += r.sy * dt;
+    ctx.strokeStyle = `hsla(${r.hue},100%,75%,0.8)`; ctx.lineWidth = 2;
+    ctx.beginPath(); r.trail.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    if (r.y <= r.ty) { burst(r); rockets.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    const a = p.glitter ? p.life * (Math.random() < 0.5 ? 1 : 0.2) : p.life;
+    // A short streak behind each spark, so bursts read as trails rather than dots.
+    ctx.strokeStyle = `hsla(${p.hue},100%,${55 + p.life * 25}%,${a})`;
+    ctx.lineWidth = 1 + p.life * 1.8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 4, p.y - p.vy * 4); ctx.lineTo(p.x, p.y); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+
+  // The skyline, lit faintly by the fireworks above it.
+  const glow = Math.min(1, sparks.length / 300);
+  for (const b of city) {
+    ctx.fillStyle = b.shade; ctx.fillRect(b.x, H - b.h, b.w, b.h);
+    if (b.spire) ctx.fillRect(b.x + b.w / 2 - 1.5, H - b.h - 24, 3, 24);
+    for (const [wx, wy, k] of b.lit) {
+      ctx.fillStyle = `rgba(255,${200 + k * 40},${120 + k * 60},${0.55 + glow * 0.4})`;
+      ctx.fillRect(wx, wy, 4, 5);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+canvas.addEventListener("pointerdown", tk.safe("launching a firework", (e) => {
+  launch(e.clientX, e.clientY);
+  document.getElementById("hint").style.opacity = 0;
+}));
+addEventListener("resize", tk.debounce(tk.safe("resizing the sky", build), 100));
+tk.safe("starting the fireworks", () => { build(); requestAnimationFrame(frame); })();
+</script>
+</body>
+</html>

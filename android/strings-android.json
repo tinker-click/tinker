@@ -1,0 +1,2615 @@
+{
+  "comment": "What only the Android app says, translated like ios/Tinker/Localizable.xcstrings: English text (with iOS's placeholders) → language → text. The Gradle task copyStrings merges both into the app's tables (Strings.kt).",
+  "strings": {
+    "%@ is not available on Android.": {
+      "de": "%@ gibt es unter Android nicht.",
+      "es": "%@ no está disponible en Android.",
+      "fr": "%@ n’est pas disponible sur Android.",
+      "fr-CA": "%@ n’est pas disponible sur Android.",
+      "nl": "%@ is niet beschikbaar op Android.",
+      "pt-BR": "%@ não está disponível no Android.",
+      "pt-PT": "%@ não está disponível no Android."
+    },
+    "%@ is private again.": {
+      "de": "%@ ist wieder privat.",
+      "es": "%@ vuelve a ser privada.",
+      "fr": "%@ est de nouveau privée.",
+      "fr-CA": "%@ est de nouveau privée.",
+      "nl": "%@ is weer privé.",
+      "pt-BR": "%@ é privado de novo.",
+      "pt-PT": "%@ voltou a ser privada."
+    },
+    "A library on this device never sends error reports.": {
+      "de": "Eine Bibliothek auf diesem Gerät sendet nie Fehlerberichte.",
+      "es": "Una biblioteca en este dispositivo nunca envía informes de errores.",
+      "fr": "Une bibliothèque sur cet appareil n’envoie jamais de rapports d’erreur.",
+      "fr-CA": "Une bibliothèque sur cet appareil n’envoie jamais de rapports d’erreur.",
+      "nl": "Een bibliotheek op dit apparaat verstuurt nooit foutrapporten.",
+      "pt-BR": "Uma biblioteca neste dispositivo nunca envia relatórios de erros.",
+      "pt-PT": "Uma biblioteca neste dispositivo nunca envia relatórios de erros."
+    },
+    "Above": {
+      "de": "Über",
+      "es": "Encima de",
+      "fr": "Au-dessus de",
+      "fr-CA": "Au-dessus de",
+      "nl": "Boven",
+      "pt-BR": "Acima de",
+      "pt-PT": "Acima de"
+    },
+    "Add an API key for %@ in Model settings.": {
+      "de": "Füge in den Modelleinstellungen einen API-Schlüssel für %@ hinzu.",
+      "es": "Añade una clave de API para %@ en Ajustes del modelo.",
+      "fr": "Ajoutez une clé d’API pour %@ dans Réglages du modèle.",
+      "fr-CA": "Ajoutez une clé d’API pour %@ dans Réglages du modèle.",
+      "nl": "Voeg in Modelinstellingen een API-sleutel voor %@ toe.",
+      "pt-BR": "Adicione uma chave de API para %@ em Ajustes do modelo.",
+      "pt-PT": "Adicione uma chave de API para %@ em Definições do modelo."
+    },
+    "Add an HTML app file from this device to the library": {
+      "de": "Eine HTML-App-Datei von diesem Gerät zur Bibliothek hinzufügen",
+      "es": "Añadir a la biblioteca un archivo de app HTML de este dispositivo",
+      "fr": "Ajouter à la bibliothèque un fichier d’app HTML de cet appareil",
+      "fr-CA": "Ajouter à la bibliothèque un fichier d’app HTML de cet appareil",
+      "nl": "Een HTML-appbestand van dit apparaat aan de bibliotheek toevoegen",
+      "pt-BR": "Adicionar à biblioteca um arquivo de app HTML deste dispositivo",
+      "pt-PT": "Adicionar à biblioteca um ficheiro de app HTML deste dispositivo"
+    },
+    "Add an HTML app file from this device to the library and open it": {
+      "de": "Eine HTML-App-Datei von diesem Gerät zur Bibliothek hinzufügen und öffnen",
+      "es": "Añadir a la biblioteca un archivo de app HTML de este dispositivo y abrirla",
+      "fr": "Ajouter à la bibliothèque un fichier d’app HTML de cet appareil et l’ouvrir",
+      "fr-CA": "Ajouter à la bibliothèque un fichier d’app HTML de cet appareil et l’ouvrir",
+      "nl": "Een HTML-appbestand van dit apparaat aan de bibliotheek toevoegen en openen",
+      "pt-BR": "Adicionar à biblioteca um arquivo de app HTML deste dispositivo e abri-lo",
+      "pt-PT": "Adicionar à biblioteca um ficheiro de app HTML deste dispositivo e abri-la"
+    },
+    "Answer": {
+      "de": "Antwort",
+      "es": "Respuesta",
+      "fr": "Réponse",
+      "fr-CA": "Réponse",
+      "nl": "Antwoord",
+      "pt-BR": "Resposta",
+      "pt-PT": "Resposta"
+    },
+    "App options": {
+      "de": "App-Optionen",
+      "es": "Opciones de la app",
+      "fr": "Options de l’app",
+      "fr-CA": "Options de l’app",
+      "nl": "Appopties",
+      "pt-BR": "Opções do app",
+      "pt-PT": "Opções da app"
+    },
+    "Apps you make in Tinker appear here.": {
+      "de": "Apps, die du in Tinker erstellst, erscheinen hier.",
+      "es": "Aquí aparecen las apps que creas en Tinker.",
+      "fr": "Les apps que vous créez dans Tinker apparaissent ici.",
+      "fr-CA": "Les apps que vous créez dans Tinker apparaissent ici.",
+      "nl": "Apps die je in Tinker maakt, verschijnen hier.",
+      "pt-BR": "Os apps que você cria no Tinker aparecem aqui.",
+      "pt-PT": "As apps que criar no Tinker aparecem aqui."
+    },
+    "Bottom left": {
+      "de": "Unten links",
+      "es": "Abajo a la izquierda",
+      "fr": "En bas à gauche",
+      "fr-CA": "En bas à gauche",
+      "nl": "Linksonder",
+      "pt-BR": "Inferior esquerdo",
+      "pt-PT": "Inferior esquerdo"
+    },
+    "Bottom right": {
+      "de": "Unten rechts",
+      "es": "Abajo a la derecha",
+      "fr": "En bas à droite",
+      "fr-CA": "En bas à droite",
+      "nl": "Rechtsonder",
+      "pt-BR": "Inferior direito",
+      "pt-PT": "Inferior direito"
+    },
+    "Top left": {
+      "de": "Oben links",
+      "es": "Arriba a la izquierda",
+      "fr": "En haut à gauche",
+      "fr-CA": "En haut à gauche",
+      "nl": "Linksboven",
+      "pt-BR": "Superior esquerdo",
+      "pt-PT": "Superior esquerdo"
+    },
+    "Top right": {
+      "de": "Oben rechts",
+      "es": "Arriba a la derecha",
+      "fr": "En haut à droite",
+      "fr-CA": "En haut à droite",
+      "nl": "Rechtsboven",
+      "pt-BR": "Superior direito",
+      "pt-PT": "Superior direito"
+    },
+    "Below": {
+      "de": "Unter",
+      "es": "Debajo de",
+      "fr": "Sous",
+      "fr-CA": "Sous",
+      "nl": "Onder",
+      "pt-BR": "Abaixo de",
+      "pt-PT": "Abaixo de"
+    },
+    "Built in": {
+      "de": "Integriert",
+      "es": "Integrado",
+      "fr": "Intégré",
+      "fr-CA": "Intégré",
+      "nl": "Ingebouwd",
+      "pt-BR": "Integrado",
+      "pt-PT": "Integrado"
+    },
+    "Category…": {
+      "de": "Kategorie …",
+      "es": "Categoría…",
+      "fr": "Catégorie…",
+      "fr-CA": "Catégorie…",
+      "nl": "Categorie…",
+      "pt-BR": "Categoria…",
+      "pt-PT": "Categoria…"
+    },
+    "Choose the folders on this device that the assistant and apps can read and add files to": {
+      "de": "Die Ordner auf diesem Gerät wählen, die der Assistent und Apps lesen und um Dateien ergänzen dürfen",
+      "es": "Elegir las carpetas de este dispositivo que el asistente y las apps pueden leer y en las que pueden añadir archivos",
+      "fr": "Choisir les dossiers de cet appareil que l’assistant et les apps peuvent lire et compléter de fichiers",
+      "fr-CA": "Choisir les dossiers de cet appareil que l’assistant et les apps peuvent lire et compléter de fichiers",
+      "nl": "De mappen op dit apparaat kiezen die de assistent en apps mogen lezen en waar ze bestanden aan mogen toevoegen",
+      "pt-BR": "Escolher as pastas deste dispositivo que o assistente e os apps podem ler e onde podem adicionar arquivos",
+      "pt-PT": "Escolher as pastas deste dispositivo que o assistente e as apps podem ler e onde podem adicionar ficheiros"
+    },
+    "Clear search": {
+      "de": "Suche löschen",
+      "es": "Borrar la búsqueda",
+      "fr": "Effacer la recherche",
+      "fr-CA": "Effacer la recherche",
+      "nl": "Zoekopdracht wissen",
+      "pt-BR": "Limpar a busca",
+      "pt-PT": "Limpar a pesquisa"
+    },
+    "Copied.": {
+      "de": "Kopiert.",
+      "es": "Copiado.",
+      "fr": "Copié.",
+      "fr-CA": "Copié.",
+      "nl": "Gekopieerd.",
+      "pt-BR": "Copiado.",
+      "pt-PT": "Copiado."
+    },
+    "Copy…": {
+      "de": "Kopieren …",
+      "es": "Copiar…",
+      "fr": "Copier…",
+      "fr-CA": "Copier…",
+      "nl": "Kopiëren…",
+      "pt-BR": "Copiar…",
+      "pt-PT": "Copiar…"
+    },
+    "Could not add it": {
+      "de": "Konnte nicht hinzugefügt werden",
+      "es": "No se pudo añadir",
+      "fr": "Impossible de l’ajouter",
+      "fr-CA": "Impossible de l’ajouter",
+      "nl": "Kon het niet toevoegen",
+      "pt-BR": "Não foi possível adicionar",
+      "pt-PT": "Não foi possível adicionar"
+    },
+    "Could not change it": {
+      "de": "Konnte nicht geändert werden",
+      "es": "No se pudo cambiar",
+      "fr": "Impossible de le modifier",
+      "fr-CA": "Impossible de le modifier",
+      "nl": "Kon het niet wijzigen",
+      "pt-BR": "Não foi possível alterar",
+      "pt-PT": "Não foi possível alterar"
+    },
+    "Could not export": {
+      "de": "Export fehlgeschlagen",
+      "es": "No se pudo exportar",
+      "fr": "Impossible d’exporter",
+      "fr-CA": "Impossible d’exporter",
+      "nl": "Kon niet exporteren",
+      "pt-BR": "Não foi possível exportar",
+      "pt-PT": "Não foi possível exportar"
+    },
+    "Could not open it": {
+      "de": "Konnte nicht geöffnet werden",
+      "es": "No se pudo abrir",
+      "fr": "Impossible de l’ouvrir",
+      "fr-CA": "Impossible de l’ouvrir",
+      "nl": "Kon het niet openen",
+      "pt-BR": "Não foi possível abrir",
+      "pt-PT": "Não foi possível abrir"
+    },
+    "Could not open the file": {
+      "de": "Die Datei konnte nicht geöffnet werden",
+      "es": "No se pudo abrir el archivo",
+      "fr": "Impossible d’ouvrir le fichier",
+      "fr-CA": "Impossible d’ouvrir le fichier",
+      "nl": "Kon het bestand niet openen",
+      "pt-BR": "Não foi possível abrir o arquivo",
+      "pt-PT": "Não foi possível abrir o ficheiro"
+    },
+    "Could not read it.": {
+      "de": "Konnte nicht gelesen werden.",
+      "es": "No se pudo leer.",
+      "fr": "Impossible de le lire.",
+      "fr-CA": "Impossible de le lire.",
+      "nl": "Kon het niet lezen.",
+      "pt-BR": "Não foi possível ler.",
+      "pt-PT": "Não foi possível ler."
+    },
+    "Could not read that file.": {
+      "de": "Diese Datei konnte nicht gelesen werden.",
+      "es": "No se pudo leer ese archivo.",
+      "fr": "Impossible de lire ce fichier.",
+      "fr-CA": "Impossible de lire ce fichier.",
+      "nl": "Kon dat bestand niet lezen.",
+      "pt-BR": "Não foi possível ler esse arquivo.",
+      "pt-PT": "Não foi possível ler esse ficheiro."
+    },
+    "Could not read the file.": {
+      "de": "Die Datei konnte nicht gelesen werden.",
+      "es": "No se pudo leer el archivo.",
+      "fr": "Impossible de lire le fichier.",
+      "fr-CA": "Impossible de lire le fichier.",
+      "nl": "Kon het bestand niet lezen.",
+      "pt-BR": "Não foi possível ler o arquivo.",
+      "pt-PT": "Não foi possível ler o ficheiro."
+    },
+    "Could not read the statistics from the library.": {
+      "de": "Die Statistik konnte nicht aus der Bibliothek gelesen werden.",
+      "es": "No se pudieron leer las estadísticas de la biblioteca.",
+      "fr": "Impossible de lire les statistiques de la bibliothèque.",
+      "fr-CA": "Impossible de lire les statistiques de la bibliothèque.",
+      "nl": "Kon de statistieken niet uit de bibliotheek lezen.",
+      "pt-BR": "Não foi possível ler as estatísticas da biblioteca.",
+      "pt-PT": "Não foi possível ler as estatísticas da biblioteca."
+    },
+    "Could not save it": {
+      "de": "Konnte nicht gespeichert werden",
+      "es": "No se pudo guardar",
+      "fr": "Impossible de l’enregistrer",
+      "fr-CA": "Impossible de l’enregistrer",
+      "nl": "Kon het niet bewaren",
+      "pt-BR": "Não foi possível salvar",
+      "pt-PT": "Não foi possível guardar"
+    },
+    "Could not save it.": {
+      "de": "Konnte nicht gespeichert werden.",
+      "es": "No se pudo guardar.",
+      "fr": "Impossible de l’enregistrer.",
+      "fr-CA": "Impossible de l’enregistrer.",
+      "nl": "Kon het niet bewaren.",
+      "pt-BR": "Não foi possível salvar.",
+      "pt-PT": "Não foi possível guardar."
+    },
+    "Databases made from CSV and Excel files with Create database appear here. Making them is not available on Android yet.": {
+      "de": "Mit „Datenbank erstellen“ aus CSV- und Excel-Dateien erstellte Datenbanken erscheinen hier. Unter Android lassen sie sich noch nicht erstellen.",
+      "es": "Las bases de datos creadas con Crear base de datos a partir de archivos CSV y Excel aparecen aquí. Todavía no se pueden crear en Android.",
+      "fr": "Les bases de données créées avec Créer une base de données à partir de fichiers CSV et Excel apparaissent ici. On ne peut pas encore en créer sur Android.",
+      "fr-CA": "Les bases de données créées avec Créer une base de données à partir de fichiers CSV et Excel apparaissent ici. On ne peut pas encore en créer sur Android.",
+      "nl": "Databases die met Database maken uit CSV- en Excel-bestanden zijn gemaakt, verschijnen hier. Ze maken kan nog niet op Android.",
+      "pt-BR": "Os bancos de dados criados com Criar banco de dados a partir de arquivos CSV e Excel aparecem aqui. Ainda não é possível criá-los no Android.",
+      "pt-PT": "As bases de dados criadas com Criar base de dados a partir de ficheiros CSV e Excel aparecem aqui. Ainda não é possível criá-las no Android."
+    },
+    "Delete the theme “%@”?": {
+      "de": "Design „%@“ löschen?",
+      "es": "¿Eliminar el tema «%@»?",
+      "fr": "Supprimer le thème « %@ » ?",
+      "fr-CA": "Supprimer le thème « %@ »?",
+      "nl": "Thema ‘%@’ verwijderen?",
+      "pt-BR": "Excluir o tema “%@”?",
+      "pt-PT": "Eliminar o tema «%@»?"
+    },
+    "Deleted “%@”.": {
+      "de": "„%@“ gelöscht.",
+      "es": "«%@» eliminada.",
+      "fr": "« %@ » supprimée.",
+      "fr-CA": "« %@ » supprimée.",
+      "nl": "‘%@’ verwijderd.",
+      "pt-BR": "“%@” excluído.",
+      "pt-PT": "«%@» eliminada."
+    },
+    "Email": {
+      "de": "E-Mail",
+      "es": "Correo electrónico",
+      "fr": "E-mail",
+      "fr-CA": "Courriel",
+      "nl": "E-mail",
+      "pt-BR": "E-mail",
+      "pt-PT": "E-mail"
+    },
+    "Enter the address of your custom provider in Model settings.": {
+      "de": "Gib in den Modelleinstellungen die Adresse deines eigenen Anbieters ein.",
+      "es": "Escribe la dirección de tu proveedor personalizado en Ajustes del modelo.",
+      "fr": "Saisissez l’adresse de votre fournisseur personnalisé dans Réglages du modèle.",
+      "fr-CA": "Saisissez l’adresse de votre fournisseur personnalisé dans Réglages du modèle.",
+      "nl": "Vul in Modelinstellingen het adres van je eigen aanbieder in.",
+      "pt-BR": "Digite o endereço do seu provedor personalizado em Ajustes do modelo.",
+      "pt-PT": "Introduza o endereço do seu fornecedor personalizado em Definições do modelo."
+    },
+    "First, set up a model in Model and settings.": {
+      "de": "Richte zuerst unter Modell und Einstellungen ein Modell ein.",
+      "es": "Primero, configura un modelo en Modelo y ajustes.",
+      "fr": "Configurez d’abord un modèle dans Modèle et réglages.",
+      "fr-CA": "Configurez d’abord un modèle dans Modèle et réglages.",
+      "nl": "Stel eerst een model in bij Model en instellingen.",
+      "pt-BR": "Primeiro, configure um modelo em Modelo e ajustes.",
+      "pt-PT": "Primeiro, configure um modelo em Modelo e definições."
+    },
+    "Layout": {
+      "de": "Anordnung",
+      "es": "Disposición",
+      "fr": "Disposition",
+      "fr-CA": "Disposition",
+      "nl": "Indeling",
+      "pt-BR": "Layout",
+      "pt-PT": "Disposição"
+    },
+    "Leave the address empty for the provider's own. Keys stay encrypted on this device.": {
+      "de": "Lass die Adresse leer, um die des Anbieters zu verwenden. Schlüssel bleiben verschlüsselt auf diesem Gerät.",
+      "es": "Deja la dirección vacía para usar la del proveedor. Las claves se guardan cifradas en este dispositivo.",
+      "fr": "Laissez l’adresse vide pour utiliser celle du fournisseur. Les clés restent chiffrées sur cet appareil.",
+      "fr-CA": "Laissez l’adresse vide pour utiliser celle du fournisseur. Les clés restent chiffrées sur cet appareil.",
+      "nl": "Laat het adres leeg voor dat van de aanbieder. Sleutels blijven versleuteld op dit apparaat.",
+      "pt-BR": "Deixe o endereço vazio para usar o do provedor. As chaves ficam criptografadas neste dispositivo.",
+      "pt-PT": "Deixe o endereço vazio para usar o do fornecedor. As chaves ficam encriptadas neste dispositivo."
+    },
+    "Left of": {
+      "de": "Links neben",
+      "es": "A la izquierda de",
+      "fr": "À gauche de",
+      "fr-CA": "À gauche de",
+      "nl": "Links van",
+      "pt-BR": "À esquerda de",
+      "pt-PT": "À esquerda de"
+    },
+    "Make %@ private?": {
+      "de": "%@ privat machen?",
+      "es": "¿Hacer privada %@?",
+      "fr": "Rendre %@ privée ?",
+      "fr-CA": "Rendre %@ privée?",
+      "nl": "%@ privé maken?",
+      "pt-BR": "Tornar %@ privado?",
+      "pt-PT": "Tornar %@ privada?"
+    },
+    "Make %@ public?": {
+      "de": "%@ veröffentlichen?",
+      "es": "¿Hacer pública %@?",
+      "fr": "Rendre %@ publique ?",
+      "fr-CA": "Rendre %@ publique?",
+      "nl": "%@ openbaar maken?",
+      "pt-BR": "Tornar %@ público?",
+      "pt-PT": "Tornar %@ pública?"
+    },
+    "Move %@ %@": {
+      "de": "%@ %@ verschieben",
+      "es": "Mover %@ %@",
+      "fr": "Déplacer %@ %@",
+      "fr-CA": "Déplacer %@ %@",
+      "nl": "%@ %@ verplaatsen",
+      "pt-BR": "Mover %@ %@",
+      "pt-PT": "Mover %@ %@"
+    },
+    "No files match “%@”.": {
+      "de": "Keine Dateien passen zu „%@“.",
+      "es": "Ningún archivo coincide con «%@».",
+      "fr": "Aucun fichier ne correspond à « %@ ».",
+      "fr-CA": "Aucun fichier ne correspond à « %@ ».",
+      "nl": "Geen bestanden komen overeen met ‘%@’.",
+      "pt-BR": "Nenhum arquivo corresponde a “%@”.",
+      "pt-PT": "Nenhum ficheiro corresponde a «%@»."
+    },
+    "No model selected. Choose one in Model settings.": {
+      "de": "Kein Modell gewählt. Wähle eines in den Modelleinstellungen.",
+      "es": "No hay ningún modelo elegido. Elige uno en Ajustes del modelo.",
+      "fr": "Aucun modèle choisi. Choisissez-en un dans Réglages du modèle.",
+      "fr-CA": "Aucun modèle choisi. Choisissez-en un dans Réglages du modèle.",
+      "nl": "Geen model gekozen. Kies er een in Modelinstellingen.",
+      "pt-BR": "Nenhum modelo escolhido. Escolha um em Ajustes do modelo.",
+      "pt-PT": "Nenhum modelo escolhido. Escolha um em Definições do modelo."
+    },
+    "No results": {
+      "de": "Keine Ergebnisse",
+      "es": "Sin resultados",
+      "fr": "Aucun résultat",
+      "fr-CA": "Aucun résultat",
+      "nl": "Geen resultaten",
+      "pt-BR": "Nenhum resultado",
+      "pt-PT": "Nenhum resultado"
+    },
+    "No stored files. Files apps and the assistant save show up here; add some with Add files.": {
+      "de": "Keine gespeicherten Dateien. Dateien, die Apps und der Assistent speichern, erscheinen hier; füge mit „Dateien hinzufügen“ welche hinzu.",
+      "es": "No hay archivos almacenados. Aquí aparecen los archivos que guardan las apps y el asistente; añade alguno con Añadir archivos.",
+      "fr": "Aucun fichier stocké. Les fichiers enregistrés par les apps et l’assistant apparaissent ici ; ajoutez-en avec Ajouter des fichiers.",
+      "fr-CA": "Aucun fichier stocké. Les fichiers enregistrés par les apps et l’assistant apparaissent ici; ajoutez-en avec Ajouter des fichiers.",
+      "nl": "Geen bewaarde bestanden. Bestanden die apps en de assistent bewaren, verschijnen hier; voeg er een paar toe met Bestanden toevoegen.",
+      "pt-BR": "Nenhum arquivo armazenado. Os arquivos que os apps e o assistente salvam aparecem aqui; adicione alguns com Adicionar arquivos.",
+      "pt-PT": "Nenhum ficheiro armazenado. Os ficheiros guardados pelas apps e pelo assistente aparecem aqui; adicione alguns com Adicionar ficheiros."
+    },
+    "None": {
+      "de": "Keine",
+      "es": "Ninguno",
+      "fr": "Aucun",
+      "fr-CA": "Aucun",
+      "nl": "Geen",
+      "pt-BR": "Nenhum",
+      "pt-PT": "Nenhuma"
+    },
+    "Nothing matches “%@”.": {
+      "de": "Nichts passt zu „%@“.",
+      "es": "Nada coincide con «%@».",
+      "fr": "Rien ne correspond à « %@ ».",
+      "fr-CA": "Rien ne correspond à « %@ ».",
+      "nl": "Niets komt overeen met ‘%@’.",
+      "pt-BR": "Nada corresponde a “%@”.",
+      "pt-PT": "Nada corresponde a «%@»."
+    },
+    "Open in the browser": {
+      "de": "Im Browser öffnen",
+      "es": "Abrir en el navegador",
+      "fr": "Ouvrir dans le navigateur",
+      "fr-CA": "Ouvrir dans le navigateur",
+      "nl": "Openen in de browser",
+      "pt-BR": "Abrir no navegador",
+      "pt-PT": "Abrir no navegador"
+    },
+    "Opened from your library. Use Rebuild to generate a fresh one.": {
+      "de": "Aus deiner Bibliothek geöffnet. Mit „Neu erstellen“ entsteht eine frische.",
+      "es": "Abierta desde tu biblioteca. Usa Reconstruir para generar una nueva.",
+      "fr": "Ouverte depuis votre bibliothèque. Utilisez Reconstruire pour en générer une nouvelle.",
+      "fr-CA": "Ouverte depuis votre bibliothèque. Utilisez Reconstruire pour en générer une nouvelle.",
+      "nl": "Geopend uit je bibliotheek. Gebruik Opnieuw bouwen om een nieuwe te maken.",
+      "pt-BR": "Aberto da sua biblioteca. Use Reconstruir para gerar um novo.",
+      "pt-PT": "Aberta a partir da sua biblioteca. Use Reconstruir para gerar uma nova."
+    },
+    "Opened the layout “%@”.": {
+      "de": "Anordnung „%@“ geöffnet.",
+      "es": "Disposición «%@» abierta.",
+      "fr": "Disposition « %@ » ouverte.",
+      "fr-CA": "Disposition « %@ » ouverte.",
+      "nl": "Indeling ‘%@’ geopend.",
+      "pt-BR": "Layout “%@” aberto.",
+      "pt-PT": "Disposição «%@» aberta."
+    },
+    "Print the app on screen, or save it as a PDF": {
+      "de": "Die App auf dem Bildschirm drucken oder als PDF speichern",
+      "es": "Imprimir la app en pantalla o guardarla como PDF",
+      "fr": "Imprimer l’app à l’écran, ou l’enregistrer en PDF",
+      "fr-CA": "Imprimer l’app à l’écran, ou l’enregistrer en PDF",
+      "nl": "De app op het scherm afdrukken of als pdf bewaren",
+      "pt-BR": "Imprimir o app na tela ou salvá-lo como PDF",
+      "pt-PT": "Imprimir a app no ecrã ou guardá-la como PDF"
+    },
+    "Prompt": {
+      "de": "Prompt",
+      "es": "Prompt",
+      "fr": "Prompt",
+      "fr-CA": "Invite",
+      "nl": "Prompt",
+      "pt-BR": "Prompt",
+      "pt-PT": "Prompt"
+    },
+    "Requests": {
+      "de": "Anfragen",
+      "es": "Peticiones",
+      "fr": "Demandes",
+      "fr-CA": "Demandes",
+      "nl": "Verzoeken",
+      "pt-BR": "Pedidos",
+      "pt-PT": "Pedidos"
+    },
+    "Right of": {
+      "de": "Rechts neben",
+      "es": "A la derecha de",
+      "fr": "À droite de",
+      "fr-CA": "À droite de",
+      "nl": "Rechts van",
+      "pt-BR": "À direita de",
+      "pt-PT": "À direita de"
+    },
+    "Search": {
+      "de": "Suchen",
+      "es": "Buscar",
+      "fr": "Rechercher",
+      "fr-CA": "Rechercher",
+      "nl": "Zoeken",
+      "pt-BR": "Buscar",
+      "pt-PT": "Pesquisar"
+    },
+    "Sent with every request, for a server that wants you to sign in. The token stays encrypted on this device.": {
+      "de": "Wird mit jeder Anfrage gesendet, für Server, die eine Anmeldung verlangen. Das Token bleibt verschlüsselt auf diesem Gerät.",
+      "es": "Se envía con cada petición, para un servidor que pide iniciar sesión. El token se guarda cifrado en este dispositivo.",
+      "fr": "Envoyé avec chaque requête, pour un serveur qui demande de se connecter. Le jeton reste chiffré sur cet appareil.",
+      "fr-CA": "Envoyé avec chaque requête, pour un serveur qui demande de se connecter. Le jeton reste chiffré sur cet appareil.",
+      "nl": "Wordt met elk verzoek meegestuurd, voor een server die inloggen vraagt. Het token blijft versleuteld op dit apparaat.",
+      "pt-BR": "Enviado com cada solicitação, para um servidor que pede login. O token fica criptografado neste dispositivo.",
+      "pt-PT": "Enviado com cada pedido, para um servidor que pede início de sessão. O token fica encriptado neste dispositivo."
+    },
+    "Server address": {
+      "de": "Serveradresse",
+      "es": "Dirección del servidor",
+      "fr": "Adresse du serveur",
+      "fr-CA": "Adresse du serveur",
+      "nl": "Serveradres",
+      "pt-BR": "Endereço do servidor",
+      "pt-PT": "Endereço do servidor"
+    },
+    "Set up a model in Model and settings to make apps.": {
+      "de": "Richte unter Modell und Einstellungen ein Modell ein, um Apps zu erstellen.",
+      "es": "Configura un modelo en Modelo y ajustes para crear apps.",
+      "fr": "Configurez un modèle dans Modèle et réglages pour créer des apps.",
+      "fr-CA": "Configurez un modèle dans Modèle et réglages pour créer des apps.",
+      "nl": "Stel een model in bij Model en instellingen om apps te maken.",
+      "pt-BR": "Configure um modelo em Modelo e ajustes para criar apps.",
+      "pt-PT": "Configure um modelo em Modelo e definições para criar apps."
+    },
+    "Show as a gallery": {
+      "de": "Als Galerie zeigen",
+      "es": "Mostrar como galería",
+      "fr": "Afficher en galerie",
+      "fr-CA": "Afficher en galerie",
+      "nl": "Als galerij tonen",
+      "pt-BR": "Mostrar como galeria",
+      "pt-PT": "Mostrar como galeria"
+    },
+    "Stop sharing “%@”?": {
+      "de": "„%@“ nicht mehr teilen?",
+      "es": "¿Dejar de compartir «%@»?",
+      "fr": "Arrêter de partager « %@ » ?",
+      "fr-CA": "Arrêter de partager « %@ »?",
+      "nl": "‘%@’ niet meer delen?",
+      "pt-BR": "Parar de compartilhar “%@”?",
+      "pt-PT": "Deixar de partilhar «%@»?"
+    },
+    "Swap with %@": {
+      "de": "Mit %@ tauschen",
+      "es": "Intercambiar con %@",
+      "fr": "Échanger avec %@",
+      "fr-CA": "Échanger avec %@",
+      "nl": "Wisselen met %@",
+      "pt-BR": "Trocar com %@",
+      "pt-PT": "Trocar com %@"
+    },
+    "Tap a command to give it one.": {
+      "de": "Tippe auf einen Befehl, um ihm eines zu geben.",
+      "es": "Toca un comando para darle uno.",
+      "fr": "Touchez une commande pour lui en donner un.",
+      "fr-CA": "Touchez une commande pour lui en donner un.",
+      "nl": "Tik op een opdracht om er een te geven.",
+      "pt-BR": "Toque em um comando para dar um a ele.",
+      "pt-PT": "Toque num comando para lhe dar um."
+    },
+    "Tap a request to put it in the message box; hold it to copy it.": {
+      "de": "Tippe auf eine Anfrage, um sie ins Nachrichtenfeld zu setzen; halte sie gedrückt, um sie zu kopieren.",
+      "es": "Toca una petición para ponerla en el cuadro de mensaje; mantenla pulsada para copiarla.",
+      "fr": "Touchez une demande pour la mettre dans la zone de message ; maintenez-la pour la copier.",
+      "fr-CA": "Touchez une demande pour la mettre dans la zone de message; maintenez-la pour la copier.",
+      "nl": "Tik op een verzoek om het in het berichtvak te zetten; houd het vast om het te kopiëren.",
+      "pt-BR": "Toque em um pedido para colocá-lo na caixa de mensagem; mantenha pressionado para copiá-lo.",
+      "pt-PT": "Toque num pedido para o colocar na caixa de mensagem; mantenha premido para o copiar."
+    },
+    "Tap a request to put it in the message box; hold it to copy or delete it.": {
+      "de": "Tippe auf eine Anfrage, um sie ins Nachrichtenfeld zu setzen; halte sie gedrückt, um sie zu kopieren oder zu löschen.",
+      "es": "Toca una petición para ponerla en el cuadro de mensaje; mantenla pulsada para copiarla o eliminarla.",
+      "fr": "Touchez une demande pour la mettre dans la zone de message ; maintenez-la pour la copier ou la supprimer.",
+      "fr-CA": "Touchez une demande pour la mettre dans la zone de message; maintenez-la pour la copier ou la supprimer.",
+      "nl": "Tik op een verzoek om het in het berichtvak te zetten; houd het vast om het te kopiëren of te verwijderen.",
+      "pt-BR": "Toque em um pedido para colocá-lo na caixa de mensagem; mantenha pressionado para copiá-lo ou excluí-lo.",
+      "pt-PT": "Toque num pedido para o colocar na caixa de mensagem; mantenha premido para o copiar ou eliminar."
+    },
+    "That app is no longer in the library.": {
+      "de": "Diese App ist nicht mehr in der Bibliothek.",
+      "es": "Esa app ya no está en la biblioteca.",
+      "fr": "Cette app n’est plus dans la bibliothèque.",
+      "fr-CA": "Cette app n’est plus dans la bibliothèque.",
+      "nl": "Die app staat niet meer in de bibliotheek.",
+      "pt-BR": "Esse app não está mais na biblioteca.",
+      "pt-PT": "Essa app já não está na biblioteca."
+    },
+    "That app is no longer public.": {
+      "de": "Diese App ist nicht mehr öffentlich.",
+      "es": "Esa app ya no es pública.",
+      "fr": "Cette app n’est plus publique.",
+      "fr-CA": "Cette app n’est plus publique.",
+      "nl": "Die app is niet meer openbaar.",
+      "pt-BR": "Esse app não é mais público.",
+      "pt-PT": "Essa app já não é pública."
+    },
+    "That file is too large.": {
+      "de": "Diese Datei ist zu groß.",
+      "es": "Ese archivo es demasiado grande.",
+      "fr": "Ce fichier est trop volumineux.",
+      "fr-CA": "Ce fichier est trop volumineux.",
+      "nl": "Dat bestand is te groot.",
+      "pt-BR": "Esse arquivo é grande demais.",
+      "pt-PT": "Esse ficheiro é demasiado grande."
+    },
+    "That version no longer exists.": {
+      "de": "Diese Version gibt es nicht mehr.",
+      "es": "Esa versión ya no existe.",
+      "fr": "Cette version n’existe plus.",
+      "fr-CA": "Cette version n’existe plus.",
+      "nl": "Die versie bestaat niet meer.",
+      "pt-BR": "Essa versão não existe mais.",
+      "pt-PT": "Essa versão já não existe."
+    },
+    "The assistant and apps can no longer reach it. The folder and its files stay as they are.": {
+      "de": "Der Assistent und Apps kommen nicht mehr daran. Der Ordner und seine Dateien bleiben, wie sie sind.",
+      "es": "El asistente y las apps ya no podrán acceder. La carpeta y sus archivos se quedan como están.",
+      "fr": "L’assistant et les apps n’y ont plus accès. Le dossier et ses fichiers restent tels quels.",
+      "fr-CA": "L’assistant et les apps n’y ont plus accès. Le dossier et ses fichiers restent tels quels.",
+      "nl": "De assistent en apps kunnen er niet meer bij. De map en de bestanden erin blijven zoals ze zijn.",
+      "pt-BR": "O assistente e os apps não poderão mais acessá-la. A pasta e os arquivos ficam como estão.",
+      "pt-PT": "O assistente e as apps deixam de lhe aceder. A pasta e os ficheiros ficam como estão."
+    },
+    "The assistant and your apps can list, search, read and add files in these folders, and nothing outside them. Deleting a file asks every time.": {
+      "de": "Der Assistent und deine Apps können in diesen Ordnern Dateien auflisten, suchen, lesen und hinzufügen, und nichts außerhalb davon. Vor dem Löschen einer Datei wird jedes Mal gefragt.",
+      "es": "El asistente y tus apps pueden listar, buscar, leer y añadir archivos en estas carpetas, y nada fuera de ellas. Eliminar un archivo pregunta siempre.",
+      "fr": "L’assistant et vos apps peuvent lister, chercher, lire et ajouter des fichiers dans ces dossiers, et rien en dehors. Supprimer un fichier demande à chaque fois.",
+      "fr-CA": "L’assistant et vos apps peuvent lister, chercher, lire et ajouter des fichiers dans ces dossiers, et rien en dehors. Supprimer un fichier demande à chaque fois.",
+      "nl": "De assistent en je apps kunnen in deze mappen bestanden opsommen, zoeken, lezen en toevoegen, en niets daarbuiten. Voor het verwijderen van een bestand wordt elke keer gevraagd.",
+      "pt-BR": "O assistente e seus apps podem listar, buscar, ler e adicionar arquivos nestas pastas, e nada fora delas. Excluir um arquivo sempre pede confirmação.",
+      "pt-PT": "O assistente e as suas apps podem listar, pesquisar, ler e adicionar ficheiros nestas pastas, e nada fora delas. Eliminar um ficheiro pede sempre confirmação."
+    },
+    "The checked prompt is sent with every request. Tap one to read or edit it.": {
+      "de": "Der markierte Prompt wird mit jeder Anfrage gesendet. Tippe auf einen, um ihn zu lesen oder zu bearbeiten.",
+      "es": "El prompt marcado se envía con cada petición. Toca uno para leerlo o editarlo.",
+      "fr": "Le prompt coché est envoyé avec chaque demande. Touchez-en un pour le lire ou le modifier.",
+      "fr-CA": "L’invite cochée est envoyée avec chaque demande. Touchez-en une pour la lire ou la modifier.",
+      "nl": "De aangevinkte prompt gaat mee met elk verzoek. Tik op een prompt om hem te lezen of te bewerken.",
+      "pt-BR": "O prompt marcado é enviado com cada pedido. Toque em um para ler ou editar.",
+      "pt-PT": "O prompt assinalado é enviado com cada pedido. Toque num para o ler ou editar."
+    },
+    "The provider lists no models; type an id instead.": {
+      "de": "Der Anbieter listet keine Modelle; gib stattdessen eine ID ein.",
+      "es": "El proveedor no lista modelos; escribe un id.",
+      "fr": "Le fournisseur ne liste aucun modèle ; saisissez plutôt un identifiant.",
+      "fr-CA": "Le fournisseur ne liste aucun modèle; saisissez plutôt un identifiant.",
+      "nl": "De aanbieder geeft geen modellen; typ in plaats daarvan een id.",
+      "pt-BR": "O provedor não lista modelos; digite um id.",
+      "pt-PT": "O fornecedor não lista modelos; escreva um id."
+    },
+    "The server sets no model for your account. Ask an administrator.": {
+      "de": "Der Server legt für dein Konto kein Modell fest. Frag eine Administratorin oder einen Administrator.",
+      "es": "El servidor no asigna ningún modelo a tu cuenta. Pregunta a quien lo administra.",
+      "fr": "Le serveur ne définit aucun modèle pour votre compte. Demandez à un administrateur.",
+      "fr-CA": "Le serveur ne définit aucun modèle pour votre compte. Demandez à un administrateur.",
+      "nl": "De server stelt geen model in voor je account. Vraag het een beheerder.",
+      "pt-BR": "O servidor não define nenhum modelo para sua conta. Pergunte a um administrador.",
+      "pt-PT": "O servidor não define nenhum modelo para a sua conta. Pergunte a um administrador."
+    },
+    "The sign-in took too long. Please try again.": {
+      "de": "Die Anmeldung hat zu lange gedauert. Bitte versuch es noch einmal.",
+      "es": "El inicio de sesión tardó demasiado. Vuelve a intentarlo.",
+      "fr": "La connexion a pris trop de temps. Veuillez réessayer.",
+      "fr-CA": "La connexion a pris trop de temps. Veuillez réessayer.",
+      "nl": "Het inloggen duurde te lang. Probeer het opnieuw.",
+      "pt-BR": "O login demorou demais. Tente de novo.",
+      "pt-PT": "O início de sessão demorou demasiado. Tente de novo."
+    },
+    "The two passwords are not the same.": {
+      "de": "Die beiden Passwörter stimmen nicht überein.",
+      "es": "Las dos contraseñas no coinciden.",
+      "fr": "Les deux mots de passe ne sont pas identiques.",
+      "fr-CA": "Les deux mots de passe ne sont pas identiques.",
+      "nl": "De twee wachtwoorden zijn niet hetzelfde.",
+      "pt-BR": "As duas senhas não são iguais.",
+      "pt-PT": "As duas palavras-passe não são iguais."
+    },
+    "Thinking…": {
+      "de": "Denkt nach …",
+      "es": "Pensando…",
+      "fr": "Réflexion…",
+      "fr-CA": "Réflexion…",
+      "nl": "Nadenken…",
+      "pt-BR": "Pensando…",
+      "pt-PT": "A pensar…"
+    },
+    "This app no longer exists.": {
+      "de": "Diese App gibt es nicht mehr.",
+      "es": "Esta app ya no existe.",
+      "fr": "Cette app n’existe plus.",
+      "fr-CA": "Cette app n’existe plus.",
+      "nl": "Deze app bestaat niet meer.",
+      "pt-BR": "Este app não existe mais.",
+      "pt-PT": "Esta app já não existe."
+    },
+    "This device cannot print.": {
+      "de": "Dieses Gerät kann nicht drucken.",
+      "es": "Este dispositivo no puede imprimir.",
+      "fr": "Cet appareil ne peut pas imprimer.",
+      "fr-CA": "Cet appareil ne peut pas imprimer.",
+      "nl": "Dit apparaat kan niet afdrukken.",
+      "pt-BR": "Este dispositivo não pode imprimir.",
+      "pt-PT": "Este dispositivo não pode imprimir."
+    },
+    "This one was made earlier, so you could see the idea. Try asking for a change, like “%@”.": {
+      "de": "Diese hier wurde vorab erstellt, damit du siehst, wie es geht. Bitte doch um eine Änderung, etwa „%@“.",
+      "es": "Esta se hizo antes, para que veas la idea. Prueba a pedir un cambio, como «%@».",
+      "fr": "Celle-ci a été faite à l’avance, pour vous montrer l’idée. Demandez une modification, par exemple « %@ ».",
+      "fr-CA": "Celle-ci a été faite à l’avance, pour vous montrer l’idée. Demandez une modification, par exemple « %@ ».",
+      "nl": "Deze is vooraf gemaakt, zodat je ziet hoe het werkt. Vraag eens om een wijziging, zoals ‘%@’.",
+      "pt-BR": "Este foi feito antes, para você ver a ideia. Tente pedir uma mudança, como “%@”.",
+      "pt-PT": "Esta foi feita antes, para ver a ideia. Experimente pedir uma alteração, como «%@»."
+    },
+    "This version is the same as the one before it.": {
+      "de": "Diese Version ist gleich wie die davor.",
+      "es": "Esta versión es igual que la anterior.",
+      "fr": "Cette version est identique à la précédente.",
+      "fr-CA": "Cette version est identique à la précédente.",
+      "nl": "Deze versie is hetzelfde als de vorige.",
+      "pt-BR": "Esta versão é igual à anterior.",
+      "pt-PT": "Esta versão é igual à anterior."
+    },
+    "Tour": {
+      "de": "Einführung",
+      "es": "Recorrido",
+      "fr": "Visite",
+      "fr-CA": "Visite",
+      "nl": "Rondleiding",
+      "pt-BR": "Tour",
+      "pt-PT": "Visita"
+    },
+    "Your account cannot create new apps. Open one from Discover to use or change it.": {
+      "de": "Dein Konto kann keine neuen Apps erstellen. Öffne eine aus Entdecken, um sie zu nutzen oder zu ändern.",
+      "es": "Tu cuenta no puede crear apps nuevas. Abre una desde Descubrir para usarla o cambiarla.",
+      "fr": "Votre compte ne peut pas créer de nouvelles apps. Ouvrez-en une depuis Découvrir pour l’utiliser ou la modifier.",
+      "fr-CA": "Votre compte ne peut pas créer de nouvelles apps. Ouvrez-en une depuis Découvrir pour l’utiliser ou la modifier.",
+      "nl": "Je account kan geen nieuwe apps maken. Open er een uit Ontdekken om hem te gebruiken of te wijzigen.",
+      "pt-BR": "Sua conta não pode criar apps novos. Abra um em Descobrir para usá-lo ou mudá-lo.",
+      "pt-PT": "A sua conta não pode criar apps novas. Abra uma em Descobrir para a usar ou alterar."
+    },
+    "Your apps stay on this phone, with the model you set up here. Discover and sharing need a server.": {
+      "de": "Deine Apps bleiben auf diesem Telefon, mit dem Modell, das du hier einrichtest. Entdecken und Teilen brauchen einen Server.",
+      "es": "Tus apps se quedan en este teléfono, con el modelo que configures aquí. Descubrir y compartir necesitan un servidor.",
+      "fr": "Vos apps restent sur ce téléphone, avec le modèle que vous configurez ici. Découvrir et le partage nécessitent un serveur.",
+      "fr-CA": "Vos apps restent sur ce téléphone, avec le modèle que vous configurez ici. Découvrir et le partage nécessitent un serveur.",
+      "nl": "Je apps blijven op deze telefoon, met het model dat je hier instelt. Ontdekken en delen hebben een server nodig.",
+      "pt-BR": "Seus apps ficam neste celular, com o modelo que você configurar aqui. Descobrir e compartilhar precisam de um servidor.",
+      "pt-PT": "As suas apps ficam neste telemóvel, com o modelo que configurar aqui. Descobrir e partilhar precisam de um servidor."
+    },
+    "Your apps stay on this tablet, with the model you set up here. Discover and sharing need a server.": {
+      "de": "Deine Apps bleiben auf diesem Tablet, mit dem Modell, das du hier einrichtest. Entdecken und Teilen brauchen einen Server.",
+      "es": "Tus apps se quedan en esta tableta, con el modelo que configures aquí. Descubrir y compartir necesitan un servidor.",
+      "fr": "Vos apps restent sur cette tablette, avec le modèle que vous configurez ici. Découvrir et le partage nécessitent un serveur.",
+      "fr-CA": "Vos apps restent sur cette tablette, avec le modèle que vous configurez ici. Découvrir et le partage nécessitent un serveur.",
+      "nl": "Je apps blijven op deze tablet, met het model dat je hier instelt. Ontdekken en delen hebben een server nodig.",
+      "pt-BR": "Seus apps ficam neste tablet, com o modelo que você configurar aqui. Descobrir e compartilhar precisam de um servidor.",
+      "pt-PT": "As suas apps ficam neste tablet, com o modelo que configurar aqui. Descobrir e partilhar precisam de um servidor."
+    },
+    "edited": {
+      "de": "bearbeitet",
+      "es": "editado",
+      "fr": "modifié",
+      "fr-CA": "modifié",
+      "nl": "bewerkt",
+      "pt-BR": "editado",
+      "pt-PT": "editado"
+    },
+    "%lld left out (only images, text and Excel files can be added).": {
+      "de": "%lld ausgelassen (nur Bilder, Text- und Excel-Dateien können hinzugefügt werden).",
+      "es": "%lld omitidos (solo se pueden añadir imágenes, texto y archivos de Excel).",
+      "fr": "%lld laissés de côté (seuls les images, le texte et les fichiers Excel peuvent être ajoutés).",
+      "fr-CA": "%lld laissés de côté (seuls les images, le texte et les fichiers Excel peuvent être ajoutés).",
+      "nl": "%lld weggelaten (alleen afbeeldingen, tekst en Excel-bestanden kunnen worden toegevoegd).",
+      "pt-BR": "%lld deixados de fora (só é possível adicionar imagens, texto e arquivos do Excel).",
+      "pt-PT": "%lld deixados de fora (só é possível adicionar imagens, texto e ficheiros do Excel)."
+    },
+    "About the app you are building, Tinker, or anything else.": {
+      "de": "Zur App, die du baust, zu Tinker oder zu allem anderen.",
+      "es": "Sobre la app que estás creando, sobre Tinker o sobre cualquier otra cosa.",
+      "fr": "Sur l’app que vous créez, sur Tinker ou sur tout autre sujet.",
+      "fr-CA": "Sur l’app que vous créez, sur Tinker ou sur tout autre sujet.",
+      "nl": "Over de app die je bouwt, over Tinker of over iets anders.",
+      "pt-BR": "Sobre o app que você está criando, sobre o Tinker ou sobre qualquer outra coisa.",
+      "pt-PT": "Sobre a app que está a criar, sobre o Tinker ou sobre outra coisa qualquer."
+    },
+    "About “%@”, the app on screen, or anything else.": {
+      "de": "Zu „%@“, der App auf dem Bildschirm, oder zu allem anderen.",
+      "es": "Sobre «%@», la app en pantalla, o sobre cualquier otra cosa.",
+      "fr": "Sur « %@ », l’app à l’écran, ou sur tout autre sujet.",
+      "fr-CA": "Sur « %@ », l’app à l’écran, ou sur tout autre sujet.",
+      "nl": "Over ‘%@’, de app op het scherm, of over iets anders.",
+      "pt-BR": "Sobre “%@”, o app na tela, ou sobre qualquer outra coisa.",
+      "pt-PT": "Sobre “%@”, a app no ecrã, ou sobre outra coisa qualquer."
+    },
+    "Add a window below": {
+      "de": "Unten ein leeres Fenster hinzufügen",
+      "es": "Añadir una ventana vacía debajo",
+      "fr": "Ajouter une fenêtre vide en dessous",
+      "fr-CA": "Ajouter une fenêtre vide en dessous",
+      "nl": "Onder een leeg venster toevoegen",
+      "pt-BR": "Adicionar uma janela vazia abaixo",
+      "pt-PT": "Acrescentar uma janela vazia abaixo"
+    },
+    "Add a window to the right": {
+      "de": "Rechts ein leeres Fenster hinzufügen",
+      "es": "Añadir una ventana vacía a la derecha",
+      "fr": "Ajouter une fenêtre vide à droite",
+      "fr-CA": "Ajouter une fenêtre vide à droite",
+      "nl": "Rechts een leeg venster toevoegen",
+      "pt-BR": "Adicionar uma janela vazia à direita",
+      "pt-PT": "Acrescentar uma janela vazia à direita"
+    },
+    "Also make its prompts public": {
+      "de": "Auch die Prompts veröffentlichen, mit denen sie entstanden ist",
+      "es": "Hacer públicos también los prompts con los que se creó",
+      "fr": "Rendre publics aussi les prompts qui l’ont créée",
+      "fr-CA": "Rendre publics aussi les prompts qui l’ont créée",
+      "nl": "Maak ook de prompts openbaar waarmee hij is gemaakt",
+      "pt-BR": "Tornar públicos também os prompts que o criaram",
+      "pt-PT": "Tornar públicos também os prompts que o criaram"
+    },
+    "Finished requests": {
+      "de": "Fertige Anfragen",
+      "es": "Solicitudes terminadas",
+      "fr": "Demandes terminées",
+      "fr-CA": "Demandes terminées",
+      "nl": "Voltooide verzoeken",
+      "pt-BR": "Solicitações concluídas",
+      "pt-PT": "Pedidos concluídos"
+    },
+    "Give the copy a different name.": {
+      "de": "Gib der Kopie einen anderen Namen.",
+      "es": "Ponle otro nombre a la copia.",
+      "fr": "Donnez un autre nom à la copie.",
+      "fr-CA": "Donnez un autre nom à la copie.",
+      "nl": "Geef de kopie een andere naam.",
+      "pt-BR": "Dê outro nome à cópia.",
+      "pt-PT": "Dê outro nome à cópia."
+    },
+    "No questions yet.": {
+      "de": "Noch keine Fragen.",
+      "es": "Aún no hay preguntas.",
+      "fr": "Aucune question pour l’instant.",
+      "fr-CA": "Aucune question pour l’instant.",
+      "nl": "Nog geen vragen.",
+      "pt-BR": "Nenhuma pergunta ainda.",
+      "pt-PT": "Ainda não há perguntas."
+    },
+    "Opened “%@” in window %lld.": {
+      "de": "„%@“ in Fenster %lld geöffnet.",
+      "es": "Se abrió «%@» en la ventana %lld.",
+      "fr": "« %@ » ouverte dans la fenêtre %lld.",
+      "fr-CA": "« %@ » ouverte dans la fenêtre %lld.",
+      "nl": "“%@” geopend in venster %lld.",
+      "pt-BR": "“%@” aberto na janela %lld.",
+      "pt-PT": "“%@” aberta na janela %lld."
+    },
+    "The name cannot be empty.": {
+      "de": "Der Name darf nicht leer sein.",
+      "es": "El nombre no puede estar vacío.",
+      "fr": "Le nom ne peut pas être vide.",
+      "fr-CA": "Le nom ne peut pas être vide.",
+      "nl": "De naam mag niet leeg zijn.",
+      "pt-BR": "O nome não pode ficar vazio.",
+      "pt-PT": "O nome não pode ficar vazio."
+    },
+    "The zip unpacks to too much.": {
+      "de": "Die ZIP-Datei entpackt zu viel.",
+      "es": "El zip se descomprime en demasiado.",
+      "fr": "Le zip se décompresse en trop de données.",
+      "fr-CA": "Le zip se décompresse en trop de données.",
+      "nl": "Het zip-bestand pakt uit tot te veel.",
+      "pt-BR": "O zip descompacta em dados demais.",
+      "pt-PT": "O zip descompacta em demasiados dados."
+    },
+    "This is not a zip file, or it is damaged.": {
+      "de": "Das ist keine ZIP-Datei, oder sie ist beschädigt.",
+      "es": "No es un archivo zip, o está dañado.",
+      "fr": "Ce n’est pas un fichier zip, ou il est endommagé.",
+      "fr-CA": "Ce n’est pas un fichier zip, ou il est endommagé.",
+      "nl": "Dit is geen zip-bestand, of het is beschadigd.",
+      "pt-BR": "Isto não é um arquivo zip, ou está danificado.",
+      "pt-PT": "Isto não é um ficheiro zip, ou está danificado."
+    },
+    "Type a question…": {
+      "de": "Stell eine Frage…",
+      "es": "Escribe una pregunta…",
+      "fr": "Posez une question…",
+      "fr-CA": "Posez une question…",
+      "nl": "Typ een vraag…",
+      "pt-BR": "Digite uma pergunta…",
+      "pt-PT": "Escreva uma pergunta…"
+    },
+    "Unpacked “%@” into the folder “%@” in your files.": {
+      "de": "„%@“ in den Ordner „%@“ deiner Dateien entpackt.",
+      "es": "Se descomprimió «%@» en la carpeta «%@» de tus archivos.",
+      "fr": "« %@ » décompressé dans le dossier « %@ » de vos fichiers.",
+      "fr-CA": "« %@ » décompressé dans le dossier « %@ » de vos fichiers.",
+      "nl": "“%@” uitgepakt in de map “%@” in je bestanden.",
+      "pt-BR": "“%@” descompactado na pasta “%@” dos seus arquivos.",
+      "pt-PT": "“%@” descompactado na pasta “%@” dos seus ficheiros."
+    },
+    "Unzipped": {
+      "de": "Entpackt",
+      "es": "Descomprimido",
+      "fr": "Décompressé",
+      "fr-CA": "Décompressé",
+      "nl": "Uitgepakt",
+      "pt-BR": "Descompactado",
+      "pt-PT": "Descompactado"
+    },
+    "Your request is done.": {
+      "de": "Deine Anfrage ist fertig.",
+      "es": "Tu solicitud está lista.",
+      "fr": "Votre demande est prête.",
+      "fr-CA": "Votre demande est prête.",
+      "nl": "Je verzoek is klaar.",
+      "pt-BR": "Sua solicitação está pronta.",
+      "pt-PT": "O seu pedido está pronto."
+    },
+    "Your request ran into a problem.": {
+      "de": "Bei deiner Anfrage ist ein Problem aufgetreten.",
+      "es": "Tu solicitud tuvo un problema.",
+      "fr": "Votre demande a rencontré un problème.",
+      "fr-CA": "Votre demande a rencontré un problème.",
+      "nl": "Er ging iets mis met je verzoek.",
+      "pt-BR": "Sua solicitação teve um problema.",
+      "pt-PT": "O seu pedido encontrou um problema."
+    },
+    "%lld files": {
+      "de": "%lld Dateien",
+      "es": "%lld archivos",
+      "fr": "%lld fichiers",
+      "fr-CA": "%lld fichiers",
+      "nl": "%lld bestanden",
+      "pt-BR": "%lld arquivos",
+      "pt-PT": "%lld ficheiros"
+    },
+    "%lld folders": {
+      "de": "%lld Ordner",
+      "es": "%lld carpetas",
+      "fr": "%lld dossiers",
+      "fr-CA": "%lld dossiers",
+      "nl": "%lld mappen",
+      "pt-BR": "%lld pastas",
+      "pt-PT": "%lld pastas"
+    },
+    "1 file": {
+      "de": "1 Datei",
+      "es": "1 archivo",
+      "fr": "1 fichier",
+      "fr-CA": "1 fichier",
+      "nl": "1 bestand",
+      "pt-BR": "1 arquivo",
+      "pt-PT": "1 ficheiro"
+    },
+    "1 folder": {
+      "de": "1 Ordner",
+      "es": "1 carpeta",
+      "fr": "1 dossier",
+      "fr-CA": "1 dossier",
+      "nl": "1 map",
+      "pt-BR": "1 pasta",
+      "pt-PT": "1 pasta"
+    },
+    "%lld prompts, first to last": {
+      "de": "%lld Prompts, vom ersten bis zum letzten",
+      "es": "%lld prompts, del primero al último",
+      "fr": "%lld prompts, du premier au dernier",
+      "fr-CA": "%lld requêtes, de la première à la dernière",
+      "nl": "%lld prompts, van eerste tot laatste",
+      "pt-BR": "%lld prompts, do primeiro ao último",
+      "pt-PT": "%lld prompts, do primeiro ao último"
+    },
+    "1 prompt, first to last": {
+      "de": "1 Prompt",
+      "es": "1 prompt",
+      "fr": "1 prompt",
+      "fr-CA": "1 requête",
+      "nl": "1 prompt",
+      "pt-BR": "1 prompt",
+      "pt-PT": "1 prompt"
+    },
+    "All": {
+      "de": "Alle",
+      "es": "Todas",
+      "fr": "Toutes",
+      "fr-CA": "Toutes",
+      "nl": "Alle",
+      "pt-BR": "Todos",
+      "pt-PT": "Todas"
+    },
+    "Auto-fix: when an app reports an error, the model repairs it (up to %lld times in a row).": {
+      "de": "Automatisch reparieren: Meldet eine App einen Fehler, repariert das Modell sie (bis zu %lld Mal hintereinander).",
+      "es": "Reparación automática: cuando una app informa de un error, el modelo la repara (hasta %lld veces seguidas).",
+      "fr": "Réparation automatique : quand une app signale une erreur, le modèle la répare (jusqu’à %lld fois de suite).",
+      "fr-CA": "Réparation automatique : quand une appli signale une erreur, le modèle la répare (jusqu’à %lld fois de suite).",
+      "nl": "Automatisch herstellen: meldt een app een fout, dan herstelt het model die (tot %lld keer achter elkaar).",
+      "pt-BR": "Correção automática: quando um app informa um erro, o modelo o corrige (até %lld vezes seguidas).",
+      "pt-PT": "Correção automática: quando uma app reporta um erro, o modelo corrige-a (até %lld vezes seguidas)."
+    },
+    "Check the inbox every (minutes)": {
+      "de": "Posteingang prüfen alle (Minuten)",
+      "es": "Revisar la bandeja de entrada cada (minutos)",
+      "fr": "Vérifier la boîte de réception toutes les (minutes)",
+      "fr-CA": "Vérifier la boîte de réception toutes les (minutes)",
+      "nl": "Inbox controleren elke (minuten)",
+      "pt-BR": "Verificar a caixa de entrada a cada (minutos)",
+      "pt-PT": "Verificar a caixa de entrada a cada (minutos)"
+    },
+    "Continue processing but let me see the application": {
+      "de": "Weiterarbeiten, aber die App zeigen",
+      "es": "Seguir procesando, pero déjame ver la aplicación",
+      "fr": "Continuer le traitement, mais me laisser voir l’application",
+      "fr-CA": "Continuer le traitement, mais me laisser voir l’application",
+      "nl": "Ga door, maar laat me de app zien",
+      "pt-BR": "Continuar processando, mas me deixe ver o aplicativo",
+      "pt-PT": "Continuar a processar, mas deixe-me ver a aplicação"
+    },
+    "Could not load the prompts": {
+      "de": "Die Prompts konnten nicht geladen werden",
+      "es": "No se pudieron cargar los prompts",
+      "fr": "Impossible de charger les prompts",
+      "fr-CA": "Impossible de charger les requêtes",
+      "nl": "Kon de prompts niet laden",
+      "pt-BR": "Não foi possível carregar os prompts",
+      "pt-PT": "Não foi possível carregar os prompts"
+    },
+    "Delete all my files": {
+      "de": "Alle meine Dateien löschen",
+      "es": "Eliminar todos mis archivos",
+      "fr": "Supprimer tous mes fichiers",
+      "fr-CA": "Supprimer tous mes fichiers",
+      "nl": "Al mijn bestanden verwijderen",
+      "pt-BR": "Excluir todos os meus arquivos",
+      "pt-PT": "Eliminar todos os meus ficheiros"
+    },
+    "Delete all your files?": {
+      "de": "Alle deine Dateien löschen?",
+      "es": "¿Eliminar todos tus archivos?",
+      "fr": "Supprimer tous vos fichiers ?",
+      "fr-CA": "Supprimer tous vos fichiers ?",
+      "nl": "Al je bestanden verwijderen?",
+      "pt-BR": "Excluir todos os seus arquivos?",
+      "pt-PT": "Eliminar todos os seus ficheiros?"
+    },
+    "Delete…": {
+      "de": "Löschen…",
+      "es": "Eliminar…",
+      "fr": "Supprimer…",
+      "fr-CA": "Supprimer…",
+      "nl": "Verwijderen…",
+      "pt-BR": "Excluir…",
+      "pt-PT": "Eliminar…"
+    },
+    "Downloaded only": {
+      "de": "Nur heruntergeladene",
+      "es": "Solo descargadas",
+      "fr": "Téléchargées seulement",
+      "fr-CA": "Téléchargées seulement",
+      "nl": "Alleen gedownloade",
+      "pt-BR": "Só baixados",
+      "pt-PT": "Só transferidas"
+    },
+    "Files": {
+      "de": "Dateien",
+      "es": "Archivos",
+      "fr": "Fichiers",
+      "fr-CA": "Fichiers",
+      "nl": "Bestanden",
+      "pt-BR": "Arquivos",
+      "pt-PT": "Ficheiros"
+    },
+    "How often to look for apps people sent you, with a notification when one arrives. At least 3 minutes.": {
+      "de": "Wie oft nach Apps gesucht wird, die dir geschickt wurden, mit einer Mitteilung, wenn eine ankommt. Mindestens 3 Minuten.",
+      "es": "Cada cuánto buscar apps que te enviaron, con un aviso cuando llega una. Al menos 3 minutos.",
+      "fr": "À quelle fréquence chercher les apps qu’on vous a envoyées, avec une notification à l’arrivée de chacune. Au moins 3 minutes.",
+      "fr-CA": "À quelle fréquence chercher les applis qu’on vous a envoyées, avec une notification à l’arrivée de chacune. Au moins 3 minutes.",
+      "nl": "Hoe vaak er wordt gekeken naar apps die je zijn gestuurd, met een melding als er een binnenkomt. Minstens 3 minuten.",
+      "pt-BR": "Com que frequência procurar apps que enviaram para você, com uma notificação quando um chega. No mínimo 3 minutos.",
+      "pt-PT": "Com que frequência procurar apps que lhe enviaram, com uma notificação quando chega uma. Pelo menos 3 minutos."
+    },
+    "I understand my files will be deleted forever": {
+      "de": "Mir ist klar, dass meine Dateien für immer gelöscht werden",
+      "es": "Entiendo que mis archivos se eliminarán para siempre",
+      "fr": "Je comprends que mes fichiers seront supprimés définitivement",
+      "fr-CA": "Je comprends que mes fichiers seront supprimés définitivement",
+      "nl": "Ik begrijp dat mijn bestanden voorgoed worden verwijderd",
+      "pt-BR": "Entendo que meus arquivos serão excluídos para sempre",
+      "pt-PT": "Compreendo que os meus ficheiros serão eliminados para sempre"
+    },
+    "Most rated": {
+      "de": "Meistbewertet",
+      "es": "Más valoradas",
+      "fr": "Les plus notées",
+      "fr-CA": "Les plus notées",
+      "nl": "Meest beoordeeld",
+      "pt-BR": "Mais avaliados",
+      "pt-PT": "Mais avaliadas"
+    },
+    "My apps only": {
+      "de": "Nur meine Apps",
+      "es": "Solo mis apps",
+      "fr": "Mes apps seulement",
+      "fr-CA": "Mes applis seulement",
+      "nl": "Alleen mijn apps",
+      "pt-BR": "Só meus apps",
+      "pt-PT": "Só as minhas apps"
+    },
+    "Newest": {
+      "de": "Neueste",
+      "es": "Más recientes",
+      "fr": "Plus récentes",
+      "fr-CA": "Plus récentes",
+      "nl": "Nieuwste",
+      "pt-BR": "Mais recentes",
+      "pt-PT": "Mais recentes"
+    },
+    "No prompts are saved with this app.": {
+      "de": "Mit dieser App sind keine Prompts gespeichert.",
+      "es": "Esta app no tiene prompts guardados.",
+      "fr": "Aucun prompt n’est enregistré avec cette app.",
+      "fr-CA": "Aucune requête n’est enregistrée avec cette appli.",
+      "nl": "Er zijn geen prompts bij deze app opgeslagen.",
+      "pt-BR": "Nenhum prompt foi salvo com este app.",
+      "pt-PT": "Não há prompts guardados com esta app."
+    },
+    "Open an app first.": {
+      "de": "Öffne zuerst eine App.",
+      "es": "Abre primero una app.",
+      "fr": "Ouvrez d’abord une app.",
+      "fr-CA": "Ouvrez d’abord une appli.",
+      "nl": "Open eerst een app.",
+      "pt-BR": "Abra um app primeiro.",
+      "pt-PT": "Abra primeiro uma app."
+    },
+    "Prompts by %@": {
+      "de": "Prompts von %@",
+      "es": "Prompts de %@",
+      "fr": "Prompts de %@",
+      "fr-CA": "Requêtes de %@",
+      "nl": "Prompts van %@",
+      "pt-BR": "Prompts de %@",
+      "pt-PT": "Prompts de %@"
+    },
+    "Prompts by the app's owner": {
+      "de": "Prompts der Person, der die App gehört",
+      "es": "Prompts de quien creó la app",
+      "fr": "Prompts de la personne propriétaire de l’app",
+      "fr-CA": "Requêtes de la personne propriétaire de l’appli",
+      "nl": "Prompts van de eigenaar van de app",
+      "pt-BR": "Prompts de quem é dono do app",
+      "pt-PT": "Prompts de quem é dono da app"
+    },
+    "Recently updated": {
+      "de": "Zuletzt aktualisiert",
+      "es": "Actualizadas recientemente",
+      "fr": "Mises à jour récemment",
+      "fr-CA": "Mises à jour récemment",
+      "nl": "Onlangs bijgewerkt",
+      "pt-BR": "Atualizados recentemente",
+      "pt-PT": "Atualizadas recentemente"
+    },
+    "Recently used": {
+      "de": "Zuletzt verwendet",
+      "es": "Usadas recientemente",
+      "fr": "Utilisées récemment",
+      "fr-CA": "Utilisées récemment",
+      "nl": "Onlangs gebruikt",
+      "pt-BR": "Usados recentemente",
+      "pt-PT": "Usadas recentemente"
+    },
+    "Reduce motion": {
+      "de": "Bewegung reduzieren",
+      "es": "Reducir movimiento",
+      "fr": "Réduire les animations",
+      "fr-CA": "Réduire les animations",
+      "nl": "Beweging verminderen",
+      "pt-BR": "Reduzir movimento",
+      "pt-PT": "Reduzir movimento"
+    },
+    "System": {
+      "de": "System",
+      "es": "Sistema",
+      "fr": "Système",
+      "fr-CA": "Système",
+      "nl": "Systeem",
+      "pt-BR": "Sistema",
+      "pt-PT": "Sistema"
+    },
+    "This app's prompts": {
+      "de": "Die Prompts dieser App",
+      "es": "Los prompts de esta app",
+      "fr": "Les prompts de cette app",
+      "fr-CA": "Les requêtes de cette appli",
+      "nl": "De prompts van deze app",
+      "pt-BR": "Os prompts deste app",
+      "pt-PT": "Os prompts desta app"
+    },
+    "This will permanently delete %@ and %@, including every file you added in /files or attached to a request. They cannot be recovered. They are gone forever, with no undo and no trash. Apps that use these files will no longer find them.": {
+      "de": "Damit werden %@ und %@ endgültig gelöscht, auch jede Datei, die du in /files hinzugefügt oder an eine Anfrage angehängt hast. Sie lassen sich nicht wiederherstellen. Sie sind für immer weg, ohne Rückgängig und ohne Papierkorb. Apps, die diese Dateien nutzen, finden sie nicht mehr.",
+      "es": "Se eliminarán para siempre %@ y %@, incluido cada archivo que añadiste en /files o adjuntaste a una solicitud. No se pueden recuperar. Desaparecen para siempre, sin deshacer ni papelera. Las apps que usan estos archivos ya no los encontrarán.",
+      "fr": "Cela supprimera définitivement %@ et %@, y compris chaque fichier ajouté dans /files ou joint à une demande. Ils ne pourront pas être récupérés. Ils disparaissent pour toujours, sans annulation ni corbeille. Les apps qui utilisent ces fichiers ne les trouveront plus.",
+      "fr-CA": "Cela supprimera définitivement %@ et %@, y compris chaque fichier ajouté dans /files ou joint à une demande. Ils ne pourront pas être récupérés. Ils disparaissent pour toujours, sans annulation ni corbeille. Les applis qui utilisent ces fichiers ne les trouveront plus.",
+      "nl": "Hiermee worden %@ en %@ voorgoed verwijderd, inclusief elk bestand dat je in /files hebt toegevoegd of aan een verzoek hebt toegevoegd. Ze kunnen niet worden hersteld. Ze zijn voorgoed weg, zonder ongedaan maken en zonder prullenbak. Apps die deze bestanden gebruiken, vinden ze niet meer.",
+      "pt-BR": "Isso excluirá para sempre %@ e %@, incluindo cada arquivo que você adicionou em /files ou anexou a um pedido. Eles não podem ser recuperados. Somem para sempre, sem desfazer e sem lixeira. Os apps que usam esses arquivos não os encontrarão mais.",
+      "pt-PT": "Isto eliminará para sempre %@ e %@, incluindo cada ficheiro que adicionou em /files ou anexou a um pedido. Não podem ser recuperados. Desaparecem para sempre, sem anular e sem lixo. As apps que usam estes ficheiros deixarão de os encontrar."
+    },
+    "Top rated": {
+      "de": "Bestbewertet",
+      "es": "Mejor valoradas",
+      "fr": "Les mieux notées",
+      "fr-CA": "Les mieux notées",
+      "nl": "Best beoordeeld",
+      "pt-BR": "Mais bem avaliados",
+      "pt-PT": "Mais bem avaliadas"
+    },
+    "Turn off animations, which helps on slower devices. System follows your system's setting.": {
+      "de": "Schaltet Animationen ab, was auf langsameren Geräten hilft. System folgt der Einstellung deines Systems.",
+      "es": "Desactiva las animaciones, lo que ayuda en dispositivos más lentos. Sistema sigue el ajuste de tu sistema.",
+      "fr": "Désactive les animations, ce qui aide sur les appareils plus lents. Système suit le réglage de votre système.",
+      "fr-CA": "Désactive les animations, ce qui aide sur les appareils plus lents. Système suit le réglage de votre système.",
+      "nl": "Zet animaties uit, wat helpt op tragere apparaten. Systeem volgt de instelling van je systeem.",
+      "pt-BR": "Desliga as animações, o que ajuda em dispositivos mais lentos. Sistema segue a configuração do seu sistema.",
+      "pt-PT": "Desliga as animações, o que ajuda em dispositivos mais lentos. Sistema segue a definição do seu sistema."
+    },
+    "Your prompts": {
+      "de": "Deine Prompts",
+      "es": "Tus prompts",
+      "fr": "Vos prompts",
+      "fr-CA": "Vos requêtes",
+      "nl": "Jouw prompts",
+      "pt-BR": "Seus prompts",
+      "pt-PT": "Os seus prompts"
+    },
+    "This is where your files will show": {
+      "de": "Hier erscheinen deine Dateien",
+      "es": "Aquí aparecerán tus archivos",
+      "fr": "C'est ici que vos fichiers s'afficheront",
+      "fr-CA": "C'est ici que vos fichiers s'afficheront",
+      "nl": "Hier verschijnen je bestanden",
+      "pt-BR": "É aqui que seus arquivos vão aparecer",
+      "pt-PT": "É aqui que os seus ficheiros vão aparecer"
+    },
+    "This is where your apps live": {
+      "de": "Hier leben deine Apps",
+      "es": "Aquí viven tus apps",
+      "fr": "C'est ici que vivent vos apps",
+      "fr-CA": "C'est ici que vivent vos apps",
+      "nl": "Hier wonen je apps",
+      "pt-BR": "É aqui que vivem seus apps",
+      "pt-PT": "É aqui que vivem as suas apps"
+    },
+    "This is where the latest public apps appear": {
+      "de": "Hier erscheinen die neuesten öffentlichen Apps",
+      "es": "Aquí aparecen las últimas apps públicas",
+      "fr": "C'est ici qu'apparaissent les dernières apps publiques",
+      "fr-CA": "C'est ici qu'apparaissent les dernières apps publiques",
+      "nl": "Hier verschijnen de nieuwste openbare apps",
+      "pt-BR": "É aqui que aparecem os últimos apps públicos",
+      "pt-PT": "É aqui que aparecem as últimas apps públicas"
+    },
+    "Loading…": {
+      "de": "Wird geladen…",
+      "es": "Cargando…",
+      "fr": "Chargement…",
+      "fr-CA": "Chargement…",
+      "nl": "Laden…",
+      "pt-BR": "Carregando…",
+      "pt-PT": "A carregar…"
+    },
+    "more…": {
+      "de": "mehr…",
+      "es": "más…",
+      "fr": "plus…",
+      "fr-CA": "plus…",
+      "nl": "meer…",
+      "pt-BR": "mais…",
+      "pt-PT": "mais…"
+    },
+    "Open My apps…": {
+      "de": "Meine Apps öffnen…",
+      "es": "Abrir Mis apps…",
+      "fr": "Ouvrir Mes apps…",
+      "fr-CA": "Ouvrir Mes apps…",
+      "nl": "Mijn apps openen…",
+      "pt-BR": "Abrir Meus apps…",
+      "pt-PT": "Abrir as minhas apps…"
+    },
+    "Open the gallery…": {
+      "de": "Galerie öffnen…",
+      "es": "Abrir la galería…",
+      "fr": "Ouvrir la galerie…",
+      "fr-CA": "Ouvrir la galerie…",
+      "nl": "Galerij openen…",
+      "pt-BR": "Abrir a galeria…",
+      "pt-PT": "Abrir a galeria…"
+    },
+    "Up one folder": {
+      "de": "Einen Ordner nach oben",
+      "es": "Subir una carpeta",
+      "fr": "Remonter d’un dossier",
+      "fr-CA": "Remonter d’un dossier",
+      "nl": "Eén map omhoog",
+      "pt-BR": "Subir uma pasta",
+      "pt-PT": "Subir uma pasta"
+    },
+    "Speech recognition": {
+      "de": "Spracherkennung",
+      "es": "Reconocimiento de voz",
+      "fr": "Reconnaissance vocale",
+      "fr-CA": "Reconnaissance vocale",
+      "nl": "Spraakherkenning",
+      "pt-BR": "Reconhecimento de voz",
+      "pt-PT": "Reconhecimento de voz"
+    },
+    "The model that turns what you say into text for apps that listen through the microphone. Models are downloaded on demand and run on this device: nothing you say leaves it.": {
+      "de": "Das Modell, das für Apps, die über das Mikrofon zuhören, das, was du sagst, in Text umwandelt. Modelle werden bei Bedarf heruntergeladen und laufen auf diesem Gerät: Nichts davon verlässt es.",
+      "es": "El modelo que convierte en texto lo que dices para las apps que escuchan por el micrófono. Los modelos se descargan cuando hacen falta y funcionan en este dispositivo: nada de lo que se dice sale de él.",
+      "fr": "Le modèle qui transforme en texte ce que vous dites pour les apps qui écoutent par le microphone. Les modèles sont téléchargés au besoin et fonctionnent sur cet appareil : rien de ce que vous dites n'en sort.",
+      "fr-CA": "Le modèle qui transforme en texte ce que vous dites pour les apps qui écoutent par le microphone. Les modèles sont téléchargés au besoin et fonctionnent sur cet appareil: rien de ce que vous dites n'en sort.",
+      "nl": "Het model dat wat je zegt omzet in tekst voor apps die via de microfoon luisteren. Modellen worden gedownload wanneer nodig en draaien op dit apparaat: niets van wat gezegd wordt verlaat het.",
+      "pt-BR": "O modelo que transforma em texto o que você diz para os apps que ouvem pelo microfone. Os modelos são baixados quando necessário e funcionam neste dispositivo: nada do que se diz sai dele.",
+      "pt-PT": "O modelo que transforma em texto o que diz para as apps que ouvem pelo microfone. Os modelos são transferidos quando necessário e funcionam neste dispositivo: nada do que se diz sai dele."
+    },
+    "Multilingual": {
+      "de": "Mehrsprachig",
+      "es": "Multilingüe",
+      "fr": "Multilingue",
+      "fr-CA": "Multilingue",
+      "nl": "Meertalig",
+      "pt-BR": "Multilíngue",
+      "pt-PT": "Multilíngue"
+    },
+    "English only": {
+      "de": "Nur Englisch",
+      "es": "Solo inglés",
+      "fr": "Anglais seulement",
+      "fr-CA": "Anglais seulement",
+      "nl": "Alleen Engels",
+      "pt-BR": "Só inglês",
+      "pt-PT": "Só inglês"
+    },
+    "%@ used on this device": {
+      "de": "%@ auf diesem Gerät belegt",
+      "es": "%@ ocupados en este dispositivo",
+      "fr": "%@ utilisés sur cet appareil",
+      "fr-CA": "%@ utilisés sur cet appareil",
+      "nl": "%@ in gebruik op dit apparaat",
+      "pt-BR": "%@ ocupados neste dispositivo",
+      "pt-PT": "%@ ocupados neste dispositivo"
+    },
+    "No models downloaded.": {
+      "de": "Keine Modelle heruntergeladen.",
+      "es": "No hay modelos descargados.",
+      "fr": "Aucun modèle téléchargé.",
+      "fr-CA": "Aucun modèle téléchargé.",
+      "nl": "Geen modellen gedownload.",
+      "pt-BR": "Nenhum modelo baixado.",
+      "pt-PT": "Nenhum modelo transferido."
+    },
+    "Spoken voices (apps that talk) come from your system, not from here. The models are OpenAI's Whisper, under the MIT license.": {
+      "de": "Gesprochene Stimmen (Apps, die sprechen) kommen von deinem System, nicht von hier. Die Modelle sind OpenAIs Whisper unter der MIT-Lizenz.",
+      "es": "Las voces que hablan (las apps que leen en voz alta) vienen del sistema, no de aquí. Los modelos son Whisper de OpenAI, con licencia MIT.",
+      "fr": "Les voix qui parlent (les apps qui lisent à voix haute) viennent de votre système, pas d'ici. Les modèles sont Whisper d'OpenAI, sous licence MIT.",
+      "fr-CA": "Les voix qui parlent (les apps qui lisent à voix haute) viennent de votre système, pas d'ici. Les modèles sont Whisper d'OpenAI, sous licence MIT.",
+      "nl": "Gesproken stemmen (apps die praten) komen van het systeem, niet van hier. De modellen zijn Whisper van OpenAI, onder de MIT-licentie.",
+      "pt-BR": "As vozes que falam (os apps que leem em voz alta) vêm do sistema, não daqui. Os modelos são o Whisper da OpenAI, com licença MIT.",
+      "pt-PT": "As vozes que falam (as apps que leem em voz alta) vêm do sistema, não daqui. Os modelos são o Whisper da OpenAI, com licença MIT."
+    },
+    "%@ is %@. Download it?": {
+      "de": "%@ ist %@ groß. Herunterladen?",
+      "es": "%@ ocupa %@. ¿Descargarlo?",
+      "fr": "%@ fait %@. Le télécharger ?",
+      "fr-CA": "%@ fait %@. Le télécharger?",
+      "nl": "%@ is %@. Downloaden?",
+      "pt-BR": "%@ tem %@. Baixar?",
+      "pt-PT": "%@ tem %@. Transferir?"
+    },
+    "%@ downloaded.": {
+      "de": "%@ heruntergeladen.",
+      "es": "%@ descargado.",
+      "fr": "%@ téléchargé.",
+      "fr-CA": "%@ téléchargé.",
+      "nl": "%@ gedownload.",
+      "pt-BR": "%@ baixado.",
+      "pt-PT": "%@ transferido."
+    },
+    "Download (%@)": {
+      "de": "Herunterladen (%@)",
+      "es": "Descargar (%@)",
+      "fr": "Télécharger (%@)",
+      "fr-CA": "Télécharger (%@)",
+      "nl": "Downloaden (%@)",
+      "pt-BR": "Baixar (%@)",
+      "pt-PT": "Transferir (%@)"
+    },
+    "Resume (%lld%%)": {
+      "de": "Fortsetzen (%lld%%)",
+      "es": "Reanudar (%lld%%)",
+      "fr": "Reprendre (%lld %%)",
+      "fr-CA": "Reprendre (%lld %%)",
+      "nl": "Hervatten (%lld%%)",
+      "pt-BR": "Retomar (%lld%%)",
+      "pt-PT": "Retomar (%lld%%)"
+    },
+    "The downloaded file is not the expected one; it may have changed at its source. Nothing was kept.": {
+      "de": "Die heruntergeladene Datei ist nicht die erwartete; sie hat sich an der Quelle vielleicht geändert. Nichts wurde behalten.",
+      "es": "El archivo descargado no es el esperado; puede que haya cambiado en su origen. No se guardó nada.",
+      "fr": "Le fichier téléchargé n'est pas celui attendu ; il a peut-être changé à sa source. Rien n'a été conservé.",
+      "fr-CA": "Le fichier téléchargé n'est pas celui attendu; il a peut-être changé à sa source. Rien n'a été conservé.",
+      "nl": "Het gedownloade bestand is niet het verwachte; het is misschien bij de bron veranderd. Er is niets bewaard.",
+      "pt-BR": "O arquivo baixado não é o esperado; pode ter mudado na origem. Nada foi mantido.",
+      "pt-PT": "O ficheiro transferido não é o esperado; pode ter mudado na origem. Nada foi guardado."
+    },
+    "Could not download the speech model: %@": {
+      "de": "Das Sprachmodell konnte nicht heruntergeladen werden: %@",
+      "es": "No se pudo descargar el modelo de voz: %@",
+      "fr": "Impossible de télécharger le modèle vocal : %@",
+      "fr-CA": "Impossible de télécharger le modèle vocal: %@",
+      "nl": "Kon het spraakmodel niet downloaden: %@",
+      "pt-BR": "Não foi possível baixar o modelo de voz: %@",
+      "pt-PT": "Não foi possível transferir o modelo de voz: %@"
+    },
+    "The smallest: quick on any device, fine for clear speech, many languages.": {
+      "de": "Das kleinste: schnell auf jedem Gerät, gut für klare Sprache, viele Sprachen.",
+      "es": "El más pequeño: rápido en cualquier dispositivo, bueno para voz clara, muchos idiomas.",
+      "fr": "Le plus petit : rapide sur tout appareil, correct pour une voix claire, nombreuses langues.",
+      "fr-CA": "Le plus petit: rapide sur tout appareil, correct pour une voix claire, nombreuses langues.",
+      "nl": "Het kleinste: snel op elk apparaat, goed voor heldere spraak, veel talen.",
+      "pt-BR": "O menor: rápido em qualquer dispositivo, bom para fala clara, muitos idiomas.",
+      "pt-PT": "O menor: rápido em qualquer dispositivo, bom para fala clara, muitos idiomas."
+    },
+    "A good balance of speed and accuracy, many languages.": {
+      "de": "Eine gute Mischung aus Tempo und Genauigkeit, viele Sprachen.",
+      "es": "Un buen equilibrio entre velocidad y precisión, muchos idiomas.",
+      "fr": "Un bon équilibre entre vitesse et précision, nombreuses langues.",
+      "fr-CA": "Un bon équilibre entre vitesse et précision, nombreuses langues.",
+      "nl": "Een goede balans tussen snelheid en nauwkeurigheid, veel talen.",
+      "pt-BR": "Um bom equilíbrio entre velocidade e precisão, muitos idiomas.",
+      "pt-PT": "Um bom equilíbrio entre velocidade e precisão, muitos idiomas."
+    },
+    "Allowed domains": {
+      "de": "Erlaubte Domains",
+      "es": "Dominios permitidos",
+      "fr": "Domaines autorisés",
+      "fr-CA": "Domaines autorisés",
+      "nl": "Toegestane domeinen",
+      "pt-BR": "Domínios permitidos",
+      "pt-PT": "Domínios permitidos"
+    },
+    "The most accurate on offer, and slower; best on a recent computer or phone.": {
+      "de": "Das genaueste im Angebot, aber langsamer; am besten auf einem neueren Computer oder Handy.",
+      "es": "El más preciso de la lista, y más lento; mejor en un ordenador o móvil reciente.",
+      "fr": "Le plus précis de la liste, et plus lent ; idéal sur un ordinateur ou un téléphone récent.",
+      "fr-CA": "Le plus précis de la liste, et plus lent; idéal sur un ordinateur ou un téléphone récent.",
+      "nl": "Het nauwkeurigst van het aanbod, en trager; het best op een recente computer of telefoon.",
+      "pt-BR": "O mais preciso da lista, e mais lento; melhor em um computador ou celular recente.",
+      "pt-PT": "O mais preciso da lista, e mais lento; melhor num computador ou telemóvel recente."
+    },
+    "Tiny and English only: a little more accurate in English than the multilingual one.": {
+      "de": "Winzig und nur Englisch: auf Englisch etwas genauer als das mehrsprachige.",
+      "es": "Pequeño y solo en inglés: algo más preciso en inglés que el multilingüe.",
+      "fr": "Minuscule et en anglais seulement : un peu plus précis en anglais que le multilingue.",
+      "fr-CA": "Minuscule et en anglais seulement: un peu plus précis en anglais que le multilingue.",
+      "nl": "Klein en alleen Engels: iets nauwkeuriger in het Engels dan het meertalige.",
+      "pt-BR": "Pequeno e só em inglês: um pouco mais preciso em inglês do que o multilíngue.",
+      "pt-PT": "Pequeno e só em inglês: um pouco mais preciso em inglês do que o multilíngue."
+    },
+    "Base size and English only: the best choice for English at a small download.": {
+      "de": "Basisgröße und nur Englisch: die beste Wahl für Englisch bei kleinem Download.",
+      "es": "Tamaño base y solo en inglés: la mejor opción para inglés con una descarga pequeña.",
+      "fr": "Taille base et anglais seulement : le meilleur choix pour l'anglais avec un petit téléchargement.",
+      "fr-CA": "Taille base et anglais seulement: le meilleur choix pour l'anglais avec un petit téléchargement.",
+      "nl": "Basisformaat en alleen Engels: de beste keuze voor Engels met een kleine download.",
+      "pt-BR": "Tamanho base e só em inglês: a melhor escolha para inglês com um download pequeno.",
+      "pt-PT": "Tamanho base e só em inglês: a melhor escolha para inglês com uma transferência pequena."
+    },
+    "Checking the connection…": {
+      "de": "Verbindung wird geprüft…",
+      "es": "Comprobando la conexión…",
+      "fr": "Vérification de la connexion…",
+      "fr-CA": "Vérification de la connexion…",
+      "nl": "Verbinding controleren…",
+      "pt-BR": "Verificando a conexão…",
+      "pt-PT": "A verificar a ligação…"
+    },
+    "Classification login": {
+      "de": "Anmeldung für die Klassifizierung",
+      "es": "Inicio de sesión de clasificación",
+      "fr": "Connexion à la classification",
+      "fr-CA": "Connexion à la classification",
+      "nl": "Inloggen voor classificatie",
+      "pt-BR": "Login de classificação",
+      "pt-PT": "Início de sessão de classificação"
+    },
+    "Connect": {
+      "de": "Verbinden",
+      "es": "Conectar",
+      "fr": "Connecter",
+      "fr-CA": "Connecter",
+      "nl": "Verbinden",
+      "pt-BR": "Conectar",
+      "pt-PT": "Ligar"
+    },
+    "Connected to %@.": {
+      "de": "Mit %@ verbunden.",
+      "es": "Conectado a %@.",
+      "fr": "Connecté à %@.",
+      "fr-CA": "Connecté à %@.",
+      "nl": "Verbonden met %@.",
+      "pt-BR": "Conectado a %@.",
+      "pt-PT": "Ligado a %@."
+    },
+    "Could not connect: %@": {
+      "de": "Verbindung nicht möglich: %@",
+      "es": "No se pudo conectar: %@",
+      "fr": "Connexion impossible : %@",
+      "fr-CA": "Connexion impossible : %@",
+      "nl": "Verbinden niet gelukt: %@",
+      "pt-BR": "Não foi possível conectar: %@",
+      "pt-PT": "Não foi possível ligar: %@"
+    },
+    "You are on a mobile or metered connection. %@ may use your data plan. Download anyway?": {
+      "de": "Du bist über eine mobile oder getaktete Verbindung online. %@ kann dein Datenvolumen verbrauchen. Trotzdem herunterladen?",
+      "es": "Estás en una conexión móvil o de datos limitados. %@ puede gastar tus datos. ¿Descargar de todos modos?",
+      "fr": "Vous êtes sur une connexion mobile ou limitée. %@ peut consommer votre forfait de données. Télécharger quand même ?",
+      "fr-CA": "Vous êtes sur une connexion mobile ou limitée. %@ peut consommer votre forfait de données. Télécharger quand même?",
+      "nl": "Je gebruikt een mobiele of beperkte verbinding. %@ kan je databundel verbruiken. Toch downloaden?",
+      "pt-BR": "Você está em uma conexão móvel ou limitada. %@ pode consumir seu pacote de dados. Baixar mesmo assim?",
+      "pt-PT": "Está numa ligação móvel ou limitada. %@ pode consumir o seu plano de dados. Transferir mesmo assim?"
+    },
+    "Download “%@”?": {
+      "de": "„%@“ herunterladen?",
+      "es": "¿Descargar «%@»?",
+      "fr": "Télécharger « %@ » ?",
+      "fr-CA": "Télécharger « %@ »?",
+      "nl": "“%@” downloaden?",
+      "pt-BR": "Baixar “%@”?",
+      "pt-PT": "Transferir “%@”?"
+    },
+    "Enter the address as a web address, e.g. https://api.typesafe.ai": {
+      "de": "Gib die Adresse als Webadresse ein, z. B. https://api.typesafe.ai",
+      "es": "Escribe la dirección como dirección web, p. ej. https://api.typesafe.ai",
+      "fr": "Saisissez l’adresse sous forme d’adresse web, p. ex. https://api.typesafe.ai",
+      "fr-CA": "Saisissez l’adresse sous forme d’adresse web, p. ex. https://api.typesafe.ai",
+      "nl": "Voer het adres in als webadres, bijvoorbeeld https://api.typesafe.ai",
+      "pt-BR": "Digite o endereço como endereço da web, por exemplo https://api.typesafe.ai",
+      "pt-PT": "Introduza o endereço como endereço web, por exemplo https://api.typesafe.ai"
+    },
+    "Enter the API key.": {
+      "de": "Gib den API-Schlüssel ein.",
+      "es": "Escribe la clave API.",
+      "fr": "Saisissez la clé API.",
+      "fr-CA": "Saisissez la clé API.",
+      "nl": "Voer de API-sleutel in.",
+      "pt-BR": "Digite a chave da API.",
+      "pt-PT": "Escreva a chave da API."
+    },
+    "Forget the classification model set up on this device": {
+      "de": "Das auf diesem Gerät eingerichtete Klassifizierungsmodell vergessen",
+      "es": "Olvidar el modelo de clasificación configurado en este dispositivo",
+      "fr": "Oublier le modèle de classification configuré sur cet appareil",
+      "fr-CA": "Oublier le modèle de classification configuré sur cet appareil",
+      "nl": "Het op dit apparaat ingestelde classificatiemodel vergeten",
+      "pt-BR": "Esquecer o modelo de classificação configurado neste dispositivo",
+      "pt-PT": "Esquecer o modelo de classificação configurado neste dispositivo"
+    },
+    "Keys stay encrypted on this device. Each request's text is sent to this address, which must answer TypeSafe's /v1/systemone API.": {
+      "de": "Schlüssel bleiben verschlüsselt auf diesem Gerät. Der Text jeder Anfrage wird an diese Adresse gesendet, die die /v1/systemone-API von TypeSafe beantworten muss.",
+      "es": "Las claves se guardan cifradas en este dispositivo. El texto de cada solicitud se envía a esta dirección, que debe responder a la API /v1/systemone de TypeSafe.",
+      "fr": "Les clés restent chiffrées sur cet appareil. Le texte de chaque demande est envoyé à cette adresse, qui doit répondre à l’API /v1/systemone de TypeSafe.",
+      "fr-CA": "Les clés restent chiffrées sur cet appareil. Le texte de chaque demande est envoyé à cette adresse, qui doit répondre à l’API /v1/systemone de TypeSafe.",
+      "nl": "Sleutels blijven versleuteld op dit apparaat. De tekst van elk verzoek gaat naar dit adres, dat de /v1/systemone-API van TypeSafe moet beantwoorden.",
+      "pt-BR": "As chaves ficam criptografadas neste dispositivo. O texto de cada pedido é enviado para este endereço, que deve responder à API /v1/systemone da TypeSafe.",
+      "pt-PT": "As chaves ficam encriptadas neste dispositivo. O texto de cada pedido é enviado para este endereço, que tem de responder à API /v1/systemone da TypeSafe."
+    },
+    "Leave empty to keep the stored key": {
+      "de": "Leer lassen, um den gespeicherten Schlüssel zu behalten",
+      "es": "Déjalo vacío para conservar la clave guardada",
+      "fr": "Laissez vide pour conserver la clé enregistrée",
+      "fr-CA": "Laissez vide pour conserver la clé enregistrée",
+      "nl": "Laat leeg om de opgeslagen sleutel te behouden",
+      "pt-BR": "Deixe em branco para manter a chave salva",
+      "pt-PT": "Deixe em branco para manter a chave guardada"
+    },
+    "Log out": {
+      "de": "Abmelden",
+      "es": "Cerrar sesión",
+      "fr": "Se déconnecter",
+      "fr-CA": "Se déconnecter",
+      "nl": "Uitloggen",
+      "pt-BR": "Sair",
+      "pt-PT": "Terminar sessão"
+    },
+    "Logged out of %@.": {
+      "de": "Von %@ abgemeldet.",
+      "es": "Sesión cerrada en %@.",
+      "fr": "Déconnecté de %@.",
+      "fr-CA": "Déconnecté de %@.",
+      "nl": "Uitgelogd bij %@.",
+      "pt-BR": "Você saiu de %@.",
+      "pt-PT": "Sessão terminada em %@."
+    },
+    "Maximum steps per request": {
+      "de": "Höchstzahl an Schritten pro Anfrage",
+      "es": "Máximo de pasos por solicitud",
+      "fr": "Nombre maximal d’étapes par demande",
+      "fr-CA": "Nombre maximal d’étapes par demande",
+      "nl": "Maximaal aantal stappen per verzoek",
+      "pt-BR": "Máximo de passos por solicitação",
+      "pt-PT": "Máximo de passos por pedido"
+    },
+    "Not logged in.": {
+      "de": "Nicht angemeldet.",
+      "es": "No has iniciado sesión.",
+      "fr": "Non connecté.",
+      "fr-CA": "Non connecté.",
+      "nl": "Niet ingelogd.",
+      "pt-BR": "Você não está conectado.",
+      "pt-PT": "Sem sessão iniciada."
+    },
+    "Set the app aside (the window stays, empty)": {
+      "de": "Die App beiseitelegen (das Fenster bleibt leer)",
+      "es": "Aparcar la app (la ventana se queda vacía)",
+      "fr": "Mettre l'application de côté (la fenêtre reste vide)",
+      "fr-CA": "Mettre l'application de côté (la fenêtre reste vide)",
+      "nl": "De app opzijzetten (het venster blijft leeg)",
+      "pt-BR": "Deixar o app de lado (a janela fica vazia)",
+      "pt-PT": "Pôr a aplicação de parte (a janela fica vazia)"
+    },
+    "Set up the classification model (Jev or another provider)": {
+      "de": "Das Klassifizierungsmodell einrichten (Jev oder ein anderer Anbieter)",
+      "es": "Configurar el modelo de clasificación (Jev u otro proveedor)",
+      "fr": "Configurer le modèle de classification (Jev ou un autre fournisseur)",
+      "fr-CA": "Configurer le modèle de classification (Jev ou un autre fournisseur)",
+      "nl": "Het classificatiemodel instellen (Jev of een andere provider)",
+      "pt-BR": "Configurar o modelo de classificação (Jev ou outro provedor)",
+      "pt-PT": "Configurar o modelo de classificação (Jev ou outro fornecedor)"
+    },
+    "The address changed: enter the API key again.": {
+      "de": "Die Adresse hat sich geändert: Gib den API-Schlüssel erneut ein.",
+      "es": "La dirección ha cambiado: escribe la clave API de nuevo.",
+      "fr": "L’adresse a changé : saisissez de nouveau la clé API.",
+      "fr-CA": "L’adresse a changé : saisissez de nouveau la clé API.",
+      "nl": "Het adres is gewijzigd: voer de API-sleutel opnieuw in.",
+      "pt-BR": "O endereço mudou: digite a chave da API novamente.",
+      "pt-PT": "O endereço mudou: escreva novamente a chave da API."
+    },
+    "the connection ended after %lld of %lld bytes.": {
+      "de": "die Verbindung wurde nach %lld von %lld Bytes beendet.",
+      "es": "la conexión terminó tras %lld de %lld bytes.",
+      "fr": "la connexion s'est interrompue après %lld octets sur %lld.",
+      "fr-CA": "la connexion s'est interrompue après %lld octets sur %lld.",
+      "nl": "de verbinding werd verbroken na %lld van %lld bytes.",
+      "pt-BR": "a conexão terminou após %lld de %lld bytes.",
+      "pt-PT": "a ligação terminou após %lld de %lld bytes."
+    },
+    "The model that reads each request first, to pick the questions, the prompt and the tools.": {
+      "de": "Das Modell, das jede Anfrage zuerst liest, um die Fragen, den Prompt und die Werkzeuge zu wählen.",
+      "es": "El modelo que lee primero cada petición, para elegir las preguntas, el prompt y las herramientas.",
+      "fr": "Le modèle qui lit d’abord chaque demande, pour choisir les questions, le prompt et les outils.",
+      "fr-CA": "Le modèle qui lit d’abord chaque demande, pour choisir les questions, le prompt et les outils.",
+      "nl": "Het model dat elk verzoek als eerste leest, om de vragen, de prompt en de tools te kiezen.",
+      "pt-BR": "O modelo que lê primeiro cada pedido, para escolher as perguntas, o prompt e as ferramentas.",
+      "pt-PT": "O modelo que lê primeiro cada pedido, para escolher as perguntas, o prompt e as ferramentas."
+    },
+    "Web requests and pages on these hosts open without asking.": {
+      "de": "Webanfragen und Seiten dieser Hosts werden ohne Nachfrage geöffnet.",
+      "es": "Las peticiones web y las páginas de estos hosts se abren sin preguntar.",
+      "fr": "Les requêtes web et les pages de ces hôtes s'ouvrent sans demander.",
+      "fr-CA": "Les requêtes Web et les pages de ces hôtes s'ouvrent sans demander.",
+      "nl": "Webverzoeken en pagina's van deze hosts worden geopend zonder te vragen.",
+      "pt-BR": "Os solicitações da web e as páginas destes hosts abrem sem perguntar.",
+      "pt-PT": "Os pedidos Web e as páginas destes anfitriões abrem sem perguntar."
+    },
+    "Your server": {
+      "de": "Dein Server",
+      "es": "Tu servidor",
+      "fr": "Votre serveur",
+      "fr-CA": "Votre serveur",
+      "nl": "Je server",
+      "pt-BR": "Seu servidor",
+      "pt-PT": "O seu servidor"
+    },
+    "Your server gives you no model login yet. On the server, add one with tinker-cli model-logins add and confirm your address with tinker-cli users verify.": {
+      "de": "Dein Server gibt dir noch keinen Modell-Login. Füge auf dem Server mit tinker-cli model-logins add einen hinzu und bestätige deine Adresse mit tinker-cli users verify.",
+      "es": "Tu servidor aún no te da un inicio de sesión de modelo. En el servidor, añade uno con tinker-cli model-logins add y confirma tu dirección con tinker-cli users verify.",
+      "fr": "Votre serveur ne vous donne pas encore de connexion à un modèle. Sur le serveur, ajoutez-en une avec tinker-cli model-logins add et confirmez votre adresse avec tinker-cli users verify.",
+      "fr-CA": "Votre serveur ne vous donne pas encore de connexion à un modèle. Sur le serveur, ajoutez-en une avec tinker-cli model-logins add et confirmez votre adresse avec tinker-cli users verify.",
+      "nl": "Je server geeft je nog geen modellogin. Voeg er op de server een toe met tinker-cli model-logins add en bevestig je adres met tinker-cli users verify.",
+      "pt-BR": "Seu servidor ainda não oferece um login de modelo. No servidor, adicione um com tinker-cli model-logins add e confirme seu endereço com tinker-cli users verify.",
+      "pt-PT": "O seu servidor ainda não lhe dá um início de sessão de modelo. No servidor, adicione um com tinker-cli model-logins add e confirme o seu endereço com tinker-cli users verify."
+    },
+    "You are on a mobile or metered connection. This download may use your data plan. Download anyway?": {
+      "de": "Du bist über eine mobile oder getaktete Verbindung online. Dieser Download kann dein Datenvolumen verbrauchen. Trotzdem herunterladen?",
+      "es": "Estás en una conexión móvil o de datos limitados. Esta descarga puede gastar tus datos. ¿Descargar de todos modos?",
+      "fr": "Vous êtes sur une connexion mobile ou limitée. Ce téléchargement peut consommer votre forfait de données. Télécharger quand même ?",
+      "fr-CA": "Vous êtes sur une connexion mobile ou limitée. Ce téléchargement peut consommer votre forfait de données. Télécharger quand même?",
+      "nl": "Je gebruikt een mobiele of beperkte verbinding. Deze download kan je databundel verbruiken. Toch downloaden?",
+      "pt-BR": "Você está em uma conexão móvel ou limitada. Este download pode consumir seu pacote de dados. Baixar mesmo assim?",
+      "pt-PT": "Está numa ligação móvel ou limitada. Esta transferência pode consumir o seu plano de dados. Transferir mesmo assim?"
+    },
+    "This device's encrypted store": {
+      "de": "Verschlüsselter Speicher dieses Geräts",
+      "es": "Almacén cifrado de este dispositivo",
+      "fr": "Stockage chiffré de cet appareil",
+      "fr-CA": "Stockage chiffré de cet appareil",
+      "nl": "Versleutelde opslag van dit apparaat",
+      "pt-BR": "Armazenamento criptografado deste dispositivo",
+      "pt-PT": "Armazenamento encriptado deste dispositivo"
+    },
+    "Connector passwords and tokens are sealed with a key kept encrypted on this device. Set a password to open them on your other devices and on the desktop too.": {
+      "de": "Passwörter und Tokens der Konnektoren werden mit einem Schlüssel versiegelt, der verschlüsselt auf diesem Gerät liegt. Lege ein Passwort fest, um sie auch auf deinen anderen Geräten und am Desktop zu öffnen.",
+      "es": "Las contraseñas y los tokens de los conectores se sellan con una clave guardada cifrada en este dispositivo. Pon una contraseña para abrirlos también en tus otros dispositivos y en el escritorio.",
+      "fr": "Les mots de passe et jetons des connecteurs sont scellés avec une clé conservée chiffrée sur cet appareil. Définissez un mot de passe pour les ouvrir aussi sur vos autres appareils et sur l’ordinateur.",
+      "fr-CA": "Les mots de passe et jetons des connecteurs sont scellés avec une clé conservée chiffrée sur cet appareil. Définissez un mot de passe pour les ouvrir aussi sur vos autres appareils et sur l’ordinateur.",
+      "nl": "Wachtwoorden en tokens van connectoren worden verzegeld met een sleutel die versleuteld op dit apparaat staat. Stel een wachtwoord in om ze ook op je andere apparaten en op de desktop te openen.",
+      "pt-BR": "As senhas e os tokens dos conectores são selados com uma chave guardada criptografada neste dispositivo. Defina uma senha para abri-los também nos seus outros dispositivos e no computador.",
+      "pt-PT": "As palavras-passe e os tokens dos conectores são selados com uma chave guardada encriptada neste dispositivo. Defina uma palavra-passe para os abrir também nos seus outros dispositivos e no computador."
+    },
+    "Secrets are sealed with this device's key again.": {
+      "de": "Geheimnisse werden wieder mit dem Schlüssel dieses Geräts versiegelt.",
+      "es": "Los secretos vuelven a sellarse con la clave de este dispositivo.",
+      "fr": "Les secrets sont de nouveau scellés avec la clé de cet appareil.",
+      "fr-CA": "Les secrets sont de nouveau scellés avec la clé de cet appareil.",
+      "nl": "Geheimen worden weer verzegeld met de sleutel van dit apparaat.",
+      "pt-BR": "Os segredos voltam a ser selados com a chave deste dispositivo.",
+      "pt-PT": "Os segredos voltam a ser selados com a chave deste dispositivo."
+    },
+    "Protect the connectors' saved passwords: this device's key, or a password": {
+      "de": "Die gespeicherten Passwörter der Konnektoren schützen: mit dem Schlüssel dieses Geräts oder einem Passwort",
+      "es": "Proteger las contraseñas guardadas de los conectores: con la clave de este dispositivo o con una contraseña",
+      "fr": "Protéger les mots de passe enregistrés des connecteurs : la clé de cet appareil, ou un mot de passe",
+      "fr-CA": "Protéger les mots de passe enregistrés des connecteurs : la clé de cet appareil, ou un mot de passe",
+      "nl": "De opgeslagen wachtwoorden van connectoren beschermen: met de sleutel van dit apparaat of een wachtwoord",
+      "pt-BR": "Proteger as senhas salvas dos conectores: com a chave deste dispositivo ou uma senha",
+      "pt-PT": "Proteger as palavras-passe guardadas dos conectores: com a chave deste dispositivo ou uma palavra-passe"
+    },
+    "Leave app pictures out of the context": {
+      "de": "App-Bilder aus dem Kontext lassen",
+      "es": "Dejar las imágenes de la app fuera del contexto",
+      "fr": "Laisser les images de l'app hors du contexte",
+      "fr-CA": "Laisser les images de l'app hors du contexte",
+      "nl": "App-afbeeldingen buiten de context laten",
+      "pt-BR": "Deixar as imagens do app fora do contexto",
+      "pt-PT": "Deixar as imagens da app fora do contexto"
+    },
+    "Pictures written into an app's code go to the assistant as short placeholders and are put back when the app is shown, so large apps use far less of its context. The assistant cannot see these pictures either way.": {
+      "de": "Bilder im Code einer App gehen als kurze Platzhalter an den Assistenten und werden beim Anzeigen der App wieder eingesetzt. So brauchen große Apps viel weniger Kontext. Sehen kann der Assistent diese Bilder so oder so nicht.",
+      "es": "Las imágenes escritas en el código de una app llegan al asistente como marcadores cortos y se vuelven a poner al mostrar la app, así las apps grandes usan mucho menos contexto. El asistente no puede ver esas imágenes de todos modos.",
+      "fr": "Les images écrites dans le code d'une app sont envoyées à l'assistant sous forme de courts repères, puis remises en place quand l'app s'affiche : les grandes apps utilisent bien moins de contexte. L'assistant ne peut de toute façon pas voir ces images.",
+      "fr-CA": "Les images écrites dans le code d'une app sont envoyées à l'assistant sous forme de courts repères, puis remises en place quand l'app s'affiche : les grandes apps utilisent bien moins de contexte. L'assistant ne peut de toute façon pas voir ces images.",
+      "nl": "Afbeeldingen in de code van een app gaan als korte plaatshouders naar de assistent en worden teruggezet wanneer de app wordt getoond, zodat grote apps veel minder context gebruiken. De assistent kan deze afbeeldingen hoe dan ook niet zien.",
+      "pt-BR": "As imagens escritas no código de um app vão para o assistente como marcadores curtos e são recolocadas quando o app é exibido, então apps grandes usam muito menos contexto. O assistente não consegue ver essas imagens de qualquer jeito.",
+      "pt-PT": "As imagens escritas no código de uma app vão para o assistente como marcadores curtos e são repostas quando a app é mostrada, por isso as apps grandes usam muito menos contexto. O assistente não consegue ver estas imagens de qualquer forma."
+    },
+    "Largest web picture for the assistant (KB)": {
+      "de": "Größtes Webbild für den Assistenten (KB)",
+      "es": "Imagen web más grande para el asistente (KB)",
+      "fr": "Image web la plus grande pour l'assistant (Ko)",
+      "fr-CA": "Image web la plus grande pour l'assistant (Ko)",
+      "nl": "Grootste webafbeelding voor de assistent (KB)",
+      "pt-BR": "Maior imagem da web para o assistente (KB)",
+      "pt-PT": "Maior imagem da web para o assistente (KB)"
+    },
+    "Pictures the assistant fetches from the web are scaled down to fit this size before they go into its context. Smaller uses less of it; at most 150 KB.": {
+      "de": "Bilder, die der Assistent aus dem Web lädt, werden auf diese Größe verkleinert, bevor er sie liest. Kleiner spart Kontext; höchstens 150 KB.",
+      "es": "Las imágenes que el asistente trae de la web se reducen a este tamaño antes de que las lea. Menos ahorra contexto; como máximo 150 KB.",
+      "fr": "Les images que l'assistant récupère sur le web sont réduites à cette taille avant qu'il les lise. Plus petit économise du contexte ; 150 Ko au maximum.",
+      "fr-CA": "Les images que l'assistant récupère sur le web sont réduites à cette taille avant qu'il les lise. Plus petit économise du contexte; 150 Ko au maximum.",
+      "nl": "Afbeeldingen die de assistent van het web haalt, worden tot deze grootte verkleind voordat hij ze leest. Kleiner spaart context; hoogstens 150 KB.",
+      "pt-BR": "As imagens que o assistente busca na web são reduzidas a este tamanho antes de ele lê-las. Menor economiza contexto; no máximo 150 KB.",
+      "pt-PT": "As imagens que o assistente vai buscar à web são reduzidas a este tamanho antes de as ler. Menor poupa contexto; no máximo 150 KB."
+    },
+    "Invite code": {
+      "de": "Einladungscode",
+      "es": "Código de invitación",
+      "fr": "Code d’invitation",
+      "fr-CA": "Code d’invitation",
+      "nl": "Uitnodigingscode",
+      "pt-BR": "Código de convite",
+      "pt-PT": "Código de convite"
+    },
+    "Welcome! Your invite makes you a power user, with model credit to start.": {
+      "de": "Willkommen! Mit deiner Einladung bist du Power-User und hast Modellguthaben für den Anfang.",
+      "es": "¡Bienvenido! Con tu invitación eres usuario avanzado y tienes crédito del modelo para empezar.",
+      "fr": "Bienvenue ! Grâce à votre invitation, vous êtes utilisateur avancé, avec du crédit de modèle pour commencer.",
+      "fr-CA": "Bienvenue! Grâce à votre invitation, vous êtes utilisateur avancé, avec du crédit de modèle pour commencer.",
+      "nl": "Welkom! Met je uitnodiging ben je power-user, met modeltegoed om mee te beginnen.",
+      "pt-BR": "Boas-vindas! Com seu convite, você é usuário avançado, com crédito do modelo para começar.",
+      "pt-PT": "Bem-vindo! Com o seu convite, é utilizador avançado, com crédito do modelo para começar."
+    },
+    "That invite code does not exist. Check it for typos.": {
+      "de": "Diesen Einladungscode gibt es nicht. Prüfe ihn auf Tippfehler.",
+      "es": "Ese código de invitación no existe. Revisa que esté bien escrito.",
+      "fr": "Ce code d’invitation n’existe pas. Vérifiez qu’il n’y a pas de faute de frappe.",
+      "fr-CA": "Ce code d’invitation n’existe pas. Vérifiez qu’il n’y a pas de faute de frappe.",
+      "nl": "Die uitnodigingscode bestaat niet. Controleer hem op typfouten.",
+      "pt-BR": "Esse código de convite não existe. Confira se está escrito certo.",
+      "pt-PT": "Esse código de convite não existe. Verifique se está bem escrito."
+    },
+    "That invite code has already been used.": {
+      "de": "Dieser Einladungscode wurde schon verwendet.",
+      "es": "Ese código de invitación ya se ha usado.",
+      "fr": "Ce code d’invitation a déjà été utilisé.",
+      "fr-CA": "Ce code d’invitation a déjà été utilisé.",
+      "nl": "Die uitnodigingscode is al gebruikt.",
+      "pt-BR": "Esse código de convite já foi usado.",
+      "pt-PT": "Esse código de convite já foi usado."
+    },
+    "That invite code has expired.": {
+      "de": "Dieser Einladungscode ist abgelaufen.",
+      "es": "Ese código de invitación ha caducado.",
+      "fr": "Ce code d’invitation a expiré.",
+      "fr-CA": "Ce code d’invitation est expiré.",
+      "nl": "Die uitnodigingscode is verlopen.",
+      "pt-BR": "Esse código de convite expirou.",
+      "pt-PT": "Esse código de convite expirou."
+    },
+    "That invite code has been withdrawn.": {
+      "de": "Dieser Einladungscode wurde zurückgezogen.",
+      "es": "Ese código de invitación se ha retirado.",
+      "fr": "Ce code d’invitation a été retiré.",
+      "fr-CA": "Ce code d’invitation a été retiré.",
+      "nl": "Die uitnodigingscode is ingetrokken.",
+      "pt-BR": "Esse código de convite foi retirado.",
+      "pt-PT": "Esse código de convite foi retirado."
+    },
+    "Edit source…": {
+      "de": "Quelltext bearbeiten…",
+      "es": "Editar código fuente…",
+      "fr": "Modifier le code source…",
+      "fr-CA": "Modifier le code source…",
+      "nl": "Broncode bewerken…",
+      "pt-BR": "Editar código-fonte…",
+      "pt-PT": "Editar código-fonte…"
+    },
+    "View source…": {
+      "de": "Quelltext anzeigen…",
+      "es": "Ver código fuente…",
+      "fr": "Voir le code source…",
+      "fr-CA": "Voir le code source…",
+      "nl": "Broncode bekijken…",
+      "pt-BR": "Ver código-fonte…",
+      "pt-PT": "Ver código-fonte…"
+    },
+    "Source of “%@”": {
+      "de": "Quelltext von „%@“",
+      "es": "Código fuente de «%@»",
+      "fr": "Code source de « %@ »",
+      "fr-CA": "Code source de « %@ »",
+      "nl": "Broncode van “%@”",
+      "pt-BR": "Código-fonte de “%@”",
+      "pt-PT": "Código-fonte de “%@”"
+    },
+    "%lld lines": {
+      "de": "%lld Zeilen",
+      "es": "%lld líneas",
+      "fr": "%lld lignes",
+      "fr-CA": "%lld lignes",
+      "nl": "%lld regels",
+      "pt-BR": "%lld linhas",
+      "pt-PT": "%lld linhas"
+    },
+    "Explain": {
+      "de": "Erklären",
+      "es": "Explicar",
+      "fr": "Expliquer",
+      "fr-CA": "Expliquer",
+      "nl": "Uitleggen",
+      "pt-BR": "Explicar",
+      "pt-PT": "Explicar"
+    },
+    "Hide explanation": {
+      "de": "Erklärung ausblenden",
+      "es": "Ocultar explicación",
+      "fr": "Masquer l’explication",
+      "fr-CA": "Masquer l’explication",
+      "nl": "Uitleg verbergen",
+      "pt-BR": "Ocultar explicação",
+      "pt-PT": "Ocultar explicação"
+    },
+    "Reading the code…": {
+      "de": "Lese den Code…",
+      "es": "Leyendo el código…",
+      "fr": "Lecture du code…",
+      "fr-CA": "Lecture du code…",
+      "nl": "De code lezen…",
+      "pt-BR": "Lendo o código…",
+      "pt-PT": "A ler o código…"
+    },
+    "Copied": {
+      "de": "Kopiert",
+      "es": "Copiado",
+      "fr": "Copié",
+      "fr-CA": "Copié",
+      "nl": "Gekopieerd",
+      "pt-BR": "Copiado",
+      "pt-PT": "Copiado"
+    },
+    "Could not show the source: %@": {
+      "de": "Der Quelltext konnte nicht angezeigt werden: %@",
+      "es": "No se pudo mostrar el código fuente: %@",
+      "fr": "Impossible d’afficher le code source : %@",
+      "fr-CA": "Impossible d’afficher le code source : %@",
+      "nl": "De broncode kon niet worden getoond: %@",
+      "pt-BR": "Não foi possível mostrar o código-fonte: %@",
+      "pt-PT": "Não foi possível mostrar o código-fonte: %@"
+    },
+    "Processing image…": {
+      "de": "Bild wird verarbeitet…",
+      "es": "Procesando imagen…",
+      "fr": "Traitement de l’image…",
+      "fr-CA": "Traitement de l’image…",
+      "nl": "Afbeelding verwerken…",
+      "pt-BR": "Processando imagem…",
+      "pt-PT": "A processar a imagem…"
+    },
+    "Processing images…": {
+      "de": "Bilder werden verarbeitet…",
+      "es": "Procesando imágenes…",
+      "fr": "Traitement des images…",
+      "fr-CA": "Traitement des images…",
+      "nl": "Afbeeldingen verwerken…",
+      "pt-BR": "Processando imagens…",
+      "pt-PT": "A processar as imagens…"
+    },
+    "from the web": {
+      "de": "aus dem Web",
+      "es": "de la web",
+      "fr": "du Web",
+      "fr-CA": "du Web",
+      "nl": "van het web",
+      "pt-BR": "da web",
+      "pt-PT": "da web"
+    },
+    "One picture this app showed comes from a shared folder or the web. A page cannot carry those yet, so it will be missing there.": {
+      "de": "Ein Bild, das diese App gezeigt hat, stammt aus einem freigegebenen Ordner oder aus dem Web. Solche Bilder kann eine Seite noch nicht mitnehmen, daher fehlt es dort.",
+      "es": "Una imagen que mostró esta app viene de una carpeta compartida o de la web. Una página aún no puede llevarlas, así que faltará en ella.",
+      "fr": "Une image affichée par cette app vient d’un dossier partagé ou du Web. Une page ne peut pas encore les emporter : elle y manquera.",
+      "fr-CA": "Une image affichée par cette app vient d’un dossier partagé ou du Web. Une page ne peut pas encore les emporter : elle y manquera.",
+      "nl": "Eén afbeelding die deze app toonde, komt uit een gedeelde map of van het web. Een pagina kan die nog niet meenemen, dus daar ontbreekt hij.",
+      "pt-BR": "Uma imagem que este app mostrou vem de uma pasta compartilhada ou da web. Uma página ainda não consegue levá-las, então ela vai faltar lá.",
+      "pt-PT": "Uma imagem que esta app mostrou vem de uma pasta partilhada ou da web. Uma página ainda não as consegue levar, por isso vai faltar lá."
+    },
+    "%lld pictures this app showed come from shared folders or the web. A page cannot carry those yet, so they will be missing there.": {
+      "de": "%lld Bilder, die diese App gezeigt hat, stammen aus freigegebenen Ordnern oder aus dem Web. Solche Bilder kann eine Seite noch nicht mitnehmen, daher fehlen sie dort.",
+      "es": "%lld imágenes que mostró esta app vienen de carpetas compartidas o de la web. Una página aún no puede llevarlas, así que faltarán en ella.",
+      "fr": "%lld images affichées par cette app viennent de dossiers partagés ou du Web. Une page ne peut pas encore les emporter : elles y manqueront.",
+      "fr-CA": "%lld images affichées par cette app viennent de dossiers partagés ou du Web. Une page ne peut pas encore les emporter : elles y manqueront.",
+      "nl": "%lld afbeeldingen die deze app toonde, komen uit gedeelde mappen of van het web. Een pagina kan die nog niet meenemen, dus daar ontbreken ze.",
+      "pt-BR": "%lld imagens que este app mostrou vêm de pastas compartilhadas ou da web. Uma página ainda não consegue levá-las, então elas vão faltar lá.",
+      "pt-PT": "%lld imagens que esta app mostrou vêm de pastas partilhadas ou da web. Uma página ainda não as consegue levar, por isso vão faltar lá."
+    },
+    "“%@”: this server cannot carry pictures from shared folders or the web. Untick it.": {
+      "de": "„%@“: Dieser Server kann keine Bilder aus freigegebenen Ordnern oder aus dem Web mitnehmen. Entferne das Häkchen.",
+      "es": "«%@»: este servidor no puede llevar imágenes de carpetas compartidas ni de la web. Desmárcala.",
+      "fr": "« %@ » : ce serveur ne peut pas emporter d’images de dossiers partagés ou du Web. Décochez-la.",
+      "fr-CA": "« %@ » : ce serveur ne peut pas emporter d’images de dossiers partagés ou du Web. Décochez-la.",
+      "nl": "‘%@’: deze server kan geen afbeeldingen uit gedeelde mappen of van het web meenemen. Vink hem uit.",
+      "pt-BR": "“%@”: este servidor não consegue levar imagens de pastas compartilhadas ou da web. Desmarque-a.",
+      "pt-PT": "“%@”: este servidor não consegue levar imagens de pastas partilhadas ou da web. Desmarque-a."
+    },
+    "My account": {
+      "de": "Mein Konto",
+      "es": "Mi cuenta",
+      "fr": "Mon compte",
+      "fr-CA": "Mon compte",
+      "nl": "Mijn account",
+      "pt-BR": "Minha conta",
+      "pt-PT": "A minha conta"
+    },
+    "Your account: credit, usage and your data": {
+      "de": "Dein Konto: Guthaben, Nutzung und deine Daten",
+      "es": "Tu cuenta: crédito, uso y tus datos",
+      "fr": "Votre compte : crédit, utilisation et vos données",
+      "fr-CA": "Votre compte: crédit, utilisation et vos données",
+      "nl": "Je account: tegoed, gebruik en je gegevens",
+      "pt-BR": "Sua conta: crédito, uso e seus dados",
+      "pt-PT": "A sua conta: crédito, utilização e os seus dados",
+      "de-formal": "Ihr Konto: Guthaben, Nutzung und Ihre Daten",
+      "es-formal": "Su cuenta: crédito, uso y sus datos",
+      "nl-formal": "Uw account: tegoed, gebruik en uw gegevens",
+      "pt-informal": "A tua conta: crédito, utilização e os teus dados"
+    },
+    "Credit": {
+      "de": "Guthaben",
+      "es": "Crédito",
+      "fr": "Crédit",
+      "fr-CA": "Crédit",
+      "nl": "Tegoed",
+      "pt-BR": "Crédito",
+      "pt-PT": "Crédito"
+    },
+    "Usage": {
+      "de": "Nutzung",
+      "es": "Uso",
+      "fr": "Utilisation",
+      "fr-CA": "Utilisation",
+      "nl": "Gebruik",
+      "pt-BR": "Uso",
+      "pt-PT": "Utilização"
+    },
+    "Your data": {
+      "de": "Deine Daten",
+      "es": "Tus datos",
+      "fr": "Vos données",
+      "fr-CA": "Vos données",
+      "nl": "Je gegevens",
+      "pt-BR": "Seus dados",
+      "pt-PT": "Os seus dados",
+      "de-formal": "Ihre Daten",
+      "es-formal": "Sus datos",
+      "nl-formal": "Uw gegevens",
+      "pt-informal": "Os teus dados"
+    },
+    "No account": {
+      "de": "Kein Konto",
+      "es": "Sin cuenta",
+      "fr": "Aucun compte",
+      "fr-CA": "Aucun compte",
+      "nl": "Geen account",
+      "pt-BR": "Sem conta",
+      "pt-PT": "Sem conta"
+    },
+    "Counting…": {
+      "de": "Wird gezählt…",
+      "es": "Contando…",
+      "fr": "Calcul en cours…",
+      "fr-CA": "Calcul en cours…",
+      "nl": "Bezig met tellen…",
+      "pt-BR": "Contando…",
+      "pt-PT": "A contar…"
+    },
+    "Add credit": {
+      "de": "Guthaben aufladen",
+      "es": "Añadir crédito",
+      "fr": "Ajouter du crédit",
+      "fr-CA": "Ajouter du crédit",
+      "nl": "Tegoed toevoegen",
+      "pt-BR": "Adicionar crédito",
+      "pt-PT": "Adicionar crédito"
+    },
+    "This month": {
+      "de": "Dieser Monat",
+      "es": "Este mes",
+      "fr": "Ce mois-ci",
+      "fr-CA": "Ce mois-ci",
+      "nl": "Deze maand",
+      "pt-BR": "Este mês",
+      "pt-PT": "Este mês"
+    },
+    "Last 7 days": {
+      "de": "Letzte 7 Tage",
+      "es": "Últimos 7 días",
+      "fr": "7 derniers jours",
+      "fr-CA": "7 derniers jours",
+      "nl": "Afgelopen 7 dagen",
+      "pt-BR": "Últimos 7 dias",
+      "pt-PT": "Últimos 7 dias"
+    },
+    "%1$@ tokens in, %2$@ out": {
+      "de": "%1$@ Tokens hinein, %2$@ heraus",
+      "es": "%1$@ tokens de entrada, %2$@ de salida",
+      "fr": "%1$@ jetons en entrée, %2$@ en sortie",
+      "fr-CA": "%1$@ jetons en entrée, %2$@ en sortie",
+      "nl": "%1$@ tokens in, %2$@ uit",
+      "pt-BR": "%1$@ tokens de entrada, %2$@ de saída",
+      "pt-PT": "%1$@ tokens de entrada, %2$@ de saída"
+    },
+    "Earlier months": {
+      "de": "Frühere Monate",
+      "es": "Meses anteriores",
+      "fr": "Mois précédents",
+      "fr-CA": "Mois précédents",
+      "nl": "Eerdere maanden",
+      "pt-BR": "Meses anteriores",
+      "pt-PT": "Meses anteriores"
+    },
+    "What went through the Tinker server. A model provider you set up yourself bills you directly.": {
+      "de": "Was über den Tinker-Server lief. Ein Modellanbieter, den du selbst eingerichtet hast, rechnet direkt mit dir ab.",
+      "es": "Lo que pasó por el servidor de Tinker. Un proveedor de modelos que hayas configurado tú te factura directamente.",
+      "fr": "Ce qui est passé par le serveur Tinker. Un fournisseur de modèle que vous avez configuré vous-même vous facture directement.",
+      "fr-CA": "Ce qui est passé par le serveur Tinker. Un fournisseur de modèle que vous avez configuré vous-même vous facture directement.",
+      "nl": "Wat via de Tinker-server ging. Een modelaanbieder die je zelf hebt ingesteld, factureert je rechtstreeks.",
+      "pt-BR": "O que passou pelo servidor do Tinker. Um provedor de modelos que você mesmo configurou cobra diretamente de você.",
+      "pt-PT": "O que passou pelo servidor do Tinker. Um fornecedor de modelos que configurou o próprio cobra-lhe diretamente.",
+      "de-formal": "Was über den Tinker-Server lief. Ein Modellanbieter, den Sie selbst eingerichtet haben, rechnet direkt mit Ihnen ab.",
+      "es-formal": "Lo que pasó por el servidor de Tinker. Un proveedor de modelos que haya configurado usted le factura directamente.",
+      "nl-formal": "Wat via de Tinker-server ging. Een modelaanbieder die u zelf hebt ingesteld, factureert u rechtstreeks.",
+      "pt-informal": "O que passou pelo servidor do Tinker. Um fornecedor de modelos que configuraste tu próprio cobra-te diretamente."
+    },
+    "This server does not count usage.": {
+      "de": "Dieser Server zählt keine Nutzung.",
+      "es": "Este servidor no cuenta el uso.",
+      "fr": "Ce serveur ne compte pas l'utilisation.",
+      "fr-CA": "Ce serveur ne compte pas l'utilisation.",
+      "nl": "Deze server telt geen gebruik.",
+      "pt-BR": "Este servidor não conta o uso.",
+      "pt-PT": "Este servidor não conta a utilização."
+    },
+    "Download my data": {
+      "de": "Meine Daten herunterladen",
+      "es": "Descargar mis datos",
+      "fr": "Télécharger mes données",
+      "fr-CA": "Télécharger mes données",
+      "nl": "Mijn gegevens downloaden",
+      "pt-BR": "Baixar meus dados",
+      "pt-PT": "Transferir os meus dados"
+    },
+    "A ZIP with your whole library and everything the server keeps about you.": {
+      "de": "Eine ZIP-Datei mit deiner ganzen Bibliothek und allem, was der Server über dich speichert.",
+      "es": "Un ZIP con toda tu biblioteca y todo lo que el servidor guarda sobre ti.",
+      "fr": "Un ZIP avec toute votre bibliothèque et tout ce que le serveur conserve sur vous.",
+      "fr-CA": "Un ZIP avec toute votre bibliothèque et tout ce que le serveur conserve sur vous.",
+      "nl": "Een ZIP met je hele bibliotheek en alles wat de server over je bewaart.",
+      "pt-BR": "Um ZIP com toda a sua biblioteca e tudo o que o servidor guarda sobre você.",
+      "pt-PT": "Um ZIP com toda a sua biblioteca e tudo o que o servidor guarda sobre si.",
+      "de-formal": "Eine ZIP-Datei mit Ihrer ganzen Bibliothek und allem, was der Server über Sie speichert.",
+      "es-formal": "Un ZIP con toda su biblioteca y todo lo que el servidor guarda sobre usted.",
+      "nl-formal": "Een ZIP met uw hele bibliotheek en alles wat de server over u bewaart.",
+      "pt-informal": "Um ZIP com toda a tua biblioteca e tudo o que o servidor guarda sobre ti."
+    },
+    "A ZIP with your whole library.": {
+      "de": "Eine ZIP-Datei mit deiner ganzen Bibliothek.",
+      "es": "Un ZIP con toda tu biblioteca.",
+      "fr": "Un ZIP avec toute votre bibliothèque.",
+      "fr-CA": "Un ZIP avec toute votre bibliothèque.",
+      "nl": "Een ZIP met je hele bibliotheek.",
+      "pt-BR": "Um ZIP com toda a sua biblioteca.",
+      "pt-PT": "Um ZIP com toda a sua biblioteca.",
+      "de-formal": "Eine ZIP-Datei mit Ihrer ganzen Bibliothek.",
+      "es-formal": "Un ZIP con toda su biblioteca.",
+      "nl-formal": "Een ZIP met uw hele bibliotheek.",
+      "pt-informal": "Um ZIP com toda a tua biblioteca."
+    },
+    "Gathering your data…": {
+      "de": "Daten werden gesammelt…",
+      "es": "Reuniendo tus datos…",
+      "fr": "Collecte de vos données…",
+      "fr-CA": "Collecte de vos données…",
+      "nl": "Je gegevens worden verzameld…",
+      "pt-BR": "Reunindo seus dados…",
+      "pt-PT": "A reunir os seus dados…",
+      "es-formal": "Reuniendo sus datos…",
+      "nl-formal": "Uw gegevens worden verzameld…",
+      "pt-informal": "A reunir os teus dados…"
+    },
+    "See what was sent to the model while a database had privacy on": {
+      "de": "Ansehen, was an das Modell gesendet wurde, während eine Datenbank Datenschutz aktiviert hatte",
+      "es": "Ver lo que se envió al modelo mientras una base de datos tenía la privacidad activada",
+      "fr": "Voir ce qui a été envoyé au modèle pendant qu’une base de données avait la confidentialité activée",
+      "fr-CA": "Voir ce qui a été envoyé au modèle pendant qu’une base de données avait la confidentialité activée",
+      "nl": "Bekijken wat naar het model is gestuurd terwijl een database privacy aan had",
+      "pt-BR": "Ver o que foi enviado ao modelo enquanto um banco de dados estava com a privacidade ativada",
+      "pt-PT": "Ver o que foi enviado ao modelo enquanto uma base de dados tinha a privacidade ativada"
+    },
+    "Errors go to your server so its administrator can fix what went wrong: only the error, where it happened, the app's version and the system, never your apps or data.": {
+      "de": "Fehler gehen an deinen Server, damit sein Administrator beheben kann, was schiefgelaufen ist: nur der Fehler, wo er auftrat, die App-Version und das System, nie deine Apps oder Daten.",
+      "es": "Los errores van a tu servidor para que su administrador pueda arreglar lo que falló: solo el error, dónde ocurrió, la versión de la app y el sistema, nunca tus apps ni tus datos.",
+      "fr": "Les erreurs vont à votre serveur pour que son administrateur puisse corriger le problème : seulement l’erreur, où elle s’est produite, la version de l’app et le système, jamais vos apps ni vos données.",
+      "fr-CA": "Les erreurs vont à votre serveur pour que son administrateur puisse corriger le problème : seulement l’erreur, où elle s’est produite, la version de l’app et le système, jamais vos apps ni vos données.",
+      "nl": "Fouten gaan naar je server zodat de beheerder kan oplossen wat er misging: alleen de fout, waar die gebeurde, de versie van de app en het systeem, nooit je apps of gegevens.",
+      "pt-BR": "Os erros vão para o seu servidor para que o administrador possa corrigir o que deu errado: só o erro, onde aconteceu, a versão do app e o sistema, nunca os seus apps nem os seus dados.",
+      "pt-PT": "Os erros vão para o seu servidor para que o administrador possa corrigir o que correu mal: só o erro, onde aconteceu, a versão da app e o sistema, nunca as suas apps nem os seus dados.",
+      "de-formal": "Fehler gehen an Ihren Server, damit sein Administrator beheben kann, was schiefgelaufen ist: nur der Fehler, wo er auftrat, die App-Version und das System, nie Ihre Apps oder Daten.",
+      "es-formal": "Los errores van a su servidor para que su administrador pueda arreglar lo que falló: solo el error, dónde ocurrió, la versión de la app y el sistema, nunca sus apps ni sus datos.",
+      "nl-formal": "Fouten gaan naar uw server zodat de beheerder kan oplossen wat er misging: alleen de fout, waar die gebeurde, de versie van de app en het systeem, nooit uw apps of gegevens.",
+      "pt-informal": "Os erros vão para o teu servidor para que o administrador possa corrigir o que correu mal: só o erro, onde aconteceu, a versão da app e o sistema, nunca as tuas apps nem os teus dados."
+    },
+    "Under the GDPR you may see, take away and erase your data.": {
+      "de": "Nach der DSGVO darfst du deine Daten einsehen, mitnehmen und löschen.",
+      "es": "Según el RGPD, puedes ver, llevarte y borrar tus datos.",
+      "fr": "Le RGPD vous permet de consulter, d'emporter et d'effacer vos données.",
+      "fr-CA": "Le RGPD vous permet de consulter, d'emporter et d'effacer vos données.",
+      "nl": "Volgens de AVG mag je je gegevens inzien, meenemen en wissen.",
+      "pt-BR": "Pelo RGPD e pela LGPD, você pode ver, levar e apagar seus dados.",
+      "pt-PT": "Pelo RGPD, pode ver, levar e apagar os seus dados.",
+      "de-formal": "Nach der DSGVO dürfen Sie Ihre Daten einsehen, mitnehmen und löschen.",
+      "es-formal": "Según el RGPD, puede ver, llevarse y borrar sus datos.",
+      "nl-formal": "Volgens de AVG mag u uw gegevens inzien, meenemen en wissen.",
+      "pt-informal": "Pelo RGPD, podes ver, levar e apagar os teus dados."
+    },
+    "Delete all my apps": {
+      "de": "Alle meine Apps löschen",
+      "es": "Eliminar todas mis apps",
+      "fr": "Supprimer toutes mes applications",
+      "fr-CA": "Supprimer toutes mes applications",
+      "nl": "Al mijn apps verwijderen",
+      "pt-BR": "Excluir todos os meus apps",
+      "pt-PT": "Eliminar todas as minhas aplicações"
+    },
+    "Delete everything?": {
+      "de": "Wirklich alles löschen?",
+      "es": "¿Eliminar todo?",
+      "fr": "Tout supprimer ?",
+      "fr-CA": "Tout supprimer?",
+      "nl": "Alles verwijderen?",
+      "pt-BR": "Excluir tudo?",
+      "pt-PT": "Eliminar tudo?"
+    },
+    "This will permanently delete all %lld saved apps. They cannot be recovered. They are gone forever, with no undo and no trash. Your prompt history is kept.": {
+      "de": "Dadurch werden alle %lld gespeicherten Apps endgültig gelöscht. Sie können nicht wiederhergestellt werden. Sie sind für immer weg, ohne Rückgängig und ohne Papierkorb. Dein Eingabeverlauf bleibt erhalten.",
+      "es": "Se eliminarán de forma permanente las %lld apps guardadas. No se pueden recuperar. Desaparecen para siempre, sin deshacer y sin papelera. Tu historial de peticiones se conserva.",
+      "fr": "Les %lld applications enregistrées seront supprimées définitivement. Elles sont irrécupérables : perdues pour toujours, sans annulation ni corbeille. L'historique de vos requêtes est conservé.",
+      "fr-CA": "Les %lld applications enregistrées seront supprimées définitivement. Elles sont irrécupérables : perdues pour toujours, sans annulation ni corbeille. L'historique de vos requêtes est conservé.",
+      "nl": "Alle %lld opgeslagen apps worden definitief verwijderd. Ze kunnen niet worden hersteld. Ze zijn voor altijd weg, zonder ongedaan maken en zonder prullenbak. De geschiedenis van je verzoeken blijft behouden.",
+      "pt-BR": "Todos os %lld apps salvos serão excluídos permanentemente. Não podem ser recuperados. Somem para sempre, sem desfazer e sem lixeira. O histórico dos seus pedidos é mantido.",
+      "pt-PT": "As %lld aplicações guardadas serão eliminadas permanentemente. Não podem ser recuperadas. Desaparecem para sempre, sem anular e sem reciclagem. O histórico dos seus pedidos é mantido.",
+      "de-formal": "Dadurch werden alle %lld gespeicherten Apps endgültig gelöscht. Sie können nicht wiederhergestellt werden. Sie sind für immer weg, ohne Rückgängig und ohne Papierkorb. Ihr Eingabeverlauf bleibt erhalten.",
+      "es-formal": "Se eliminarán de forma permanente las %lld apps guardadas. No se pueden recuperar. Desaparecen para siempre, sin deshacer y sin papelera. Su historial de peticiones se conserva.",
+      "nl-formal": "Alle %lld opgeslagen apps worden definitief verwijderd. Ze kunnen niet worden hersteld. Ze zijn voor altijd weg, zonder ongedaan maken en zonder prullenbak. De geschiedenis van uw verzoeken blijft behouden.",
+      "pt-informal": "As %lld aplicações guardadas serão eliminadas permanentemente. Não podem ser recuperadas. Desaparecem para sempre, sem anular e sem reciclagem. O histórico dos teus pedidos é mantido."
+    },
+    "Delete my account": {
+      "de": "Mein Konto löschen",
+      "es": "Eliminar mi cuenta",
+      "fr": "Supprimer mon compte",
+      "fr-CA": "Supprimer mon compte",
+      "nl": "Mijn account verwijderen",
+      "pt-BR": "Excluir minha conta",
+      "pt-PT": "Eliminar a minha conta"
+    },
+    "Your account and everything that is yours on the server, for good.": {
+      "de": "Dein Konto und alles, was dir auf dem Server gehört, endgültig.",
+      "es": "Tu cuenta y todo lo tuyo en el servidor, para siempre.",
+      "fr": "Votre compte et tout ce qui vous appartient sur le serveur, définitivement.",
+      "fr-CA": "Votre compte et tout ce qui vous appartient sur le serveur, définitivement.",
+      "nl": "Je account en alles wat van jou is op de server, voorgoed.",
+      "pt-BR": "Sua conta e tudo o que é seu no servidor, para sempre.",
+      "pt-PT": "A sua conta e tudo o que é seu no servidor, para sempre.",
+      "de-formal": "Ihr Konto und alles, was Ihnen auf dem Server gehört, endgültig.",
+      "es-formal": "Su cuenta y todo lo suyo en el servidor, para siempre.",
+      "nl-formal": "Uw account en alles wat van u is op de server, voorgoed.",
+      "pt-informal": "A tua conta e tudo o que é teu no servidor, para sempre."
+    },
+    "Delete account": {
+      "de": "Konto löschen",
+      "es": "Eliminar la cuenta",
+      "fr": "Supprimer le compte",
+      "fr-CA": "Supprimer le compte",
+      "nl": "Account verwijderen",
+      "pt-BR": "Excluir conta",
+      "pt-PT": "Eliminar conta"
+    },
+    "Delete your account?": {
+      "de": "Dein Konto löschen?",
+      "es": "¿Eliminar tu cuenta?",
+      "fr": "Supprimer votre compte ?",
+      "fr-CA": "Supprimer votre compte?",
+      "nl": "Je account verwijderen?",
+      "pt-BR": "Excluir sua conta?",
+      "pt-PT": "Eliminar a sua conta?",
+      "de-formal": "Ihr Konto löschen?",
+      "es-formal": "¿Eliminar su cuenta?",
+      "nl-formal": "Uw account verwijderen?",
+      "pt-informal": "Eliminar a tua conta?"
+    },
+    "This permanently deletes the account %@ and everything that is yours on the server: apps, files, published pages, groups and sign-ins. Unspent credit is lost. It cannot be undone. Records of what you paid and used are kept for accounting.": {
+      "de": "Damit werden das Konto %@ und alles, was dir auf dem Server gehört, endgültig gelöscht: Apps, Dateien, veröffentlichte Seiten, Gruppen und Anmeldungen. Nicht verbrauchtes Guthaben verfällt. Das lässt sich nicht rückgängig machen. Aufzeichnungen über Zahlungen und Nutzung werden für die Buchhaltung aufbewahrt.",
+      "es": "Esto elimina para siempre la cuenta %@ y todo lo tuyo en el servidor: apps, archivos, páginas publicadas, grupos e inicios de sesión. El crédito no gastado se pierde. No se puede deshacer. Los registros de lo que pagaste y usaste se conservan para la contabilidad.",
+      "fr": "Cette action supprime définitivement le compte %@ et tout ce qui vous appartient sur le serveur : apps, fichiers, pages publiées, groupes et connexions. Le crédit non utilisé est perdu. C'est irréversible. Les traces de ce que vous avez payé et utilisé sont conservées pour la comptabilité.",
+      "fr-CA": "Cette action supprime définitivement le compte %@ et tout ce qui vous appartient sur le serveur: apps, fichiers, pages publiées, groupes et connexions. Le crédit non utilisé est perdu. C'est irréversible. Les traces de ce que vous avez payé et utilisé sont conservées pour la comptabilité.",
+      "nl": "Hiermee worden het account %@ en alles wat van jou is op de server voorgoed verwijderd: apps, bestanden, gepubliceerde pagina's, groepen en aanmeldingen. Ongebruikt tegoed gaat verloren. Dit kan niet ongedaan worden gemaakt. Gegevens over wat je betaalde en gebruikte worden bewaard voor de boekhouding.",
+      "pt-BR": "Isto exclui para sempre a conta %@ e tudo o que é seu no servidor: apps, arquivos, páginas publicadas, grupos e logins. O crédito não usado é perdido. Não pode ser desfeito. Os registros do que você pagou e usou são mantidos para a contabilidade.",
+      "pt-PT": "Isto elimina para sempre a conta %@ e tudo o que é seu no servidor: apps, ficheiros, páginas publicadas, grupos e inícios de sessão. O crédito não usado perde-se. Não pode ser anulado. Os registos do que pagou e usou são guardados para a contabilidade.",
+      "de-formal": "Damit werden das Konto %@ und alles, was Ihnen auf dem Server gehört, endgültig gelöscht: Apps, Dateien, veröffentlichte Seiten, Gruppen und Anmeldungen. Nicht verbrauchtes Guthaben verfällt. Das lässt sich nicht rückgängig machen. Aufzeichnungen über Zahlungen und Nutzung werden für die Buchhaltung aufbewahrt.",
+      "es-formal": "Esto elimina para siempre la cuenta %@ y todo lo suyo en el servidor: apps, archivos, páginas publicadas, grupos e inicios de sesión. El crédito no gastado se pierde. No se puede deshacer. Los registros de lo que pagó y usó se conservan para la contabilidad.",
+      "nl-formal": "Hiermee worden het account %@ en alles wat van u is op de server voorgoed verwijderd: apps, bestanden, gepubliceerde pagina's, groepen en aanmeldingen. Ongebruikt tegoed gaat verloren. Dit kan niet ongedaan worden gemaakt. Gegevens over wat u betaalde en gebruikte worden bewaard voor de boekhouding.",
+      "pt-informal": "Isto elimina para sempre a conta %@ e tudo o que é teu no servidor: apps, ficheiros, páginas publicadas, grupos e inícios de sessão. O crédito não usado perde-se. Não pode ser anulado. Os registos do que pagaste e usaste são guardados para a contabilidade."
+    },
+    "Type your email address to confirm": {
+      "de": "Gib zur Bestätigung deine E-Mail-Adresse ein",
+      "es": "Escribe tu dirección de correo para confirmar",
+      "fr": "Tapez votre adresse e-mail pour confirmer",
+      "fr-CA": "Tapez votre adresse courriel pour confirmer",
+      "nl": "Typ je e-mailadres om te bevestigen",
+      "pt-BR": "Digite seu endereço de e-mail para confirmar",
+      "pt-PT": "Escreva o seu endereço de e-mail para confirmar",
+      "de-formal": "Geben Sie zur Bestätigung Ihre E-Mail-Adresse ein",
+      "es-formal": "Escriba su dirección de correo para confirmar",
+      "nl-formal": "Typ uw e-mailadres om te bevestigen",
+      "pt-informal": "Escreve o teu endereço de e-mail para confirmar"
+    },
+    "Your account was deleted.": {
+      "de": "Dein Konto wurde gelöscht.",
+      "es": "Tu cuenta se ha eliminado.",
+      "fr": "Votre compte a été supprimé.",
+      "fr-CA": "Votre compte a été supprimé.",
+      "nl": "Je account is verwijderd.",
+      "pt-BR": "Sua conta foi excluída.",
+      "pt-PT": "A sua conta foi eliminada.",
+      "de-formal": "Ihr Konto wurde gelöscht.",
+      "es-formal": "Su cuenta se ha eliminado.",
+      "nl-formal": "Uw account is verwijderd.",
+      "pt-informal": "A tua conta foi eliminada."
+    },
+    "Plan": {
+      "de": "Tarif",
+      "es": "Plan",
+      "fr": "Forfait",
+      "fr-CA": "Forfait",
+      "nl": "Abonnement",
+      "pt-BR": "Plano",
+      "pt-PT": "Plano"
+    },
+    "Pay as you go": {
+      "de": "Nach Verbrauch",
+      "es": "Pago por uso",
+      "fr": "Paiement à l’usage",
+      "fr-CA": "Paiement à l’utilisation",
+      "nl": "Betalen naar gebruik",
+      "pt-BR": "Pagamento por uso",
+      "pt-PT": "Pagamento por utilização"
+    },
+    "%1$@, renews on %2$@": {
+      "de": "%1$@, verlängert sich am %2$@",
+      "es": "%1$@, se renueva el %2$@",
+      "fr": "%1$@, renouvelé le %2$@",
+      "fr-CA": "%1$@, renouvelé le %2$@",
+      "nl": "%1$@, wordt verlengd op %2$@",
+      "pt-BR": "%1$@, renova em %2$@",
+      "pt-PT": "%1$@, renova a %2$@"
+    },
+    "%1$@, ends on %2$@": {
+      "de": "%1$@, endet am %2$@",
+      "es": "%1$@, termina el %2$@",
+      "fr": "%1$@, se termine le %2$@",
+      "fr-CA": "%1$@, se termine le %2$@",
+      "nl": "%1$@, stopt op %2$@",
+      "pt-BR": "%1$@, termina em %2$@",
+      "pt-PT": "%1$@, termina a %2$@"
+    },
+    "%@, paused": {
+      "de": "%@, pausiert",
+      "es": "%@, en pausa",
+      "fr": "%@, en pause",
+      "fr-CA": "%@, en pause",
+      "nl": "%@, gepauzeerd",
+      "pt-BR": "%@, pausado",
+      "pt-PT": "%@, em pausa"
+    },
+    "%@: the last payment did not go through": {
+      "de": "%@: Die letzte Zahlung ist nicht durchgegangen",
+      "es": "%@: el último pago no se completó",
+      "fr": "%@ : le dernier paiement n’est pas passé",
+      "fr-CA": "%@ : le dernier paiement n’est pas passé",
+      "nl": "%@: de laatste betaling is niet gelukt",
+      "pt-BR": "%@: o último pagamento não foi concluído",
+      "pt-PT": "%@: o último pagamento não foi concluído"
+    },
+    "%1$@ from your plan, until it renews, and %2$@ bought.": {
+      "de": "%1$@ aus deinem Tarif bis zur Verlängerung und %2$@ gekauft.",
+      "es": "%1$@ de tu plan, hasta que se renueve, y %2$@ comprado.",
+      "fr": "%1$@ de votre forfait, jusqu’à son renouvellement, et %2$@ acheté.",
+      "fr-CA": "%1$@ de votre forfait, jusqu’à son renouvellement, et %2$@ acheté.",
+      "nl": "%1$@ van je abonnement, tot het wordt verlengd, en %2$@ gekocht.",
+      "pt-BR": "%1$@ do seu plano, até renovar, e %2$@ comprado.",
+      "pt-PT": "%1$@ do seu plano, até renovar, e %2$@ comprado.",
+      "de-formal": "%1$@ aus Ihrem Tarif bis zur Verlängerung und %2$@ gekauft.",
+      "es-formal": "%1$@ de su plan, hasta que se renueve, y %2$@ comprado.",
+      "nl-formal": "%1$@ van uw abonnement, tot het wordt verlengd, en %2$@ gekocht.",
+      "pt-informal": "%1$@ do teu plano, até renovar, e %2$@ comprado."
+    },
+    "Your credit has run out": {
+      "de": "Dein Guthaben ist leider aufgebraucht",
+      "es": "Se te ha acabado el crédito",
+      "fr": "Votre crédit est épuisé",
+      "fr-CA": "Votre crédit est épuisé",
+      "nl": "Je tegoed is helaas op",
+      "pt-BR": "Seu crédito acabou",
+      "pt-PT": "O seu crédito esgotou-se",
+      "de-formal": "Ihr Guthaben ist leider aufgebraucht",
+      "es-formal": "Se le ha acabado el crédito",
+      "nl-formal": "Uw tegoed is helaas op",
+      "pt-informal": "O teu crédito esgotou-se"
+    },
+    "Sorry for the interruption. Please add some credit and you can carry on right where you left off. Here is what you used over the last week.": {
+      "de": "Entschuldige die Unterbrechung. Bitte lade Guthaben auf, dann kannst du genau dort weitermachen, wo du aufgehört hast. Hier siehst du, was du in der letzten Woche genutzt hast.",
+      "es": "Perdona la interrupción. Por favor, añade crédito y podrás seguir justo donde lo dejaste. Aquí tienes lo que has usado en la última semana.",
+      "fr": "Désolé pour l’interruption. Veuillez ajouter du crédit, et vous pourrez reprendre là où vous en étiez. Voici ce que vous avez utilisé cette dernière semaine.",
+      "fr-CA": "Désolé pour l’interruption. Veuillez ajouter du crédit, et vous pourrez reprendre là où vous en étiez. Voici ce que vous avez utilisé cette dernière semaine.",
+      "nl": "Sorry voor de onderbreking. Vul alsjeblieft je tegoed aan, dan kun je verdergaan waar je gebleven was. Hier zie je wat je de afgelopen week hebt gebruikt.",
+      "pt-BR": "Desculpe a interrupção. Por favor, adicione crédito e você poderá continuar exatamente de onde parou. Veja o que você usou na última semana.",
+      "pt-PT": "Pedimos desculpa pela interrupção. Por favor, adicione crédito e poderá continuar exatamente onde parou. Aqui está o que utilizou na última semana.",
+      "de-formal": "Entschuldigen Sie die Unterbrechung. Bitte laden Sie Guthaben auf, dann können Sie genau dort weitermachen, wo Sie aufgehört haben. Hier sehen Sie, was Sie in der letzten Woche genutzt haben.",
+      "es-formal": "Disculpe la interrupción. Por favor, añada crédito y podrá seguir justo donde lo dejó. Aquí tiene lo que ha usado en la última semana.",
+      "nl-formal": "Excuses voor de onderbreking. Vul alstublieft uw tegoed aan, dan kunt u verdergaan waar u gebleven was. Hier ziet u wat u de afgelopen week hebt gebruikt.",
+      "pt-informal": "Desculpa a interrupção. Por favor, adiciona crédito e podes continuar exatamente onde paraste. Aqui está o que usaste na última semana."
+    },
+    "1 request": {
+      "de": "1 Anfrage",
+      "es": "1 petición",
+      "fr": "1 requête",
+      "fr-CA": "1 requête",
+      "nl": "1 verzoek",
+      "pt-BR": "1 pedido",
+      "pt-PT": "1 pedido"
+    },
+    "%lld requests": {
+      "de": "%lld Anfragen",
+      "es": "%lld peticiones",
+      "fr": "%lld requêtes",
+      "fr-CA": "%lld requêtes",
+      "nl": "%lld verzoeken",
+      "pt-BR": "%lld pedidos",
+      "pt-PT": "%lld pedidos"
+    },
+    "Administrator": {
+      "de": "Administrator",
+      "es": "Administrador",
+      "fr": "Administrateur",
+      "fr-CA": "Administrateur",
+      "nl": "Beheerder",
+      "pt-BR": "Administrador",
+      "pt-PT": "Administrador"
+    },
+    "Power user": {
+      "de": "Power-User",
+      "es": "Usuario avanzado",
+      "fr": "Utilisateur avancé",
+      "fr-CA": "Utilisateur avancé",
+      "nl": "Gevorderde gebruiker",
+      "pt-BR": "Usuário avançado",
+      "pt-PT": "Utilizador avançado"
+    },
+    "Verified user": {
+      "de": "Verifizierter Benutzer",
+      "es": "Usuario verificado",
+      "fr": "Utilisateur vérifié",
+      "fr-CA": "Utilisateur vérifié",
+      "nl": "Geverifieerde gebruiker",
+      "pt-BR": "Usuário verificado",
+      "pt-PT": "Utilizador verificado"
+    },
+    "User": {
+      "de": "Benutzer",
+      "es": "Usuario",
+      "fr": "Utilisateur",
+      "fr-CA": "Utilisateur",
+      "nl": "Gebruiker",
+      "pt-BR": "Usuário",
+      "pt-PT": "Utilizador"
+    },
+    "Guest": {
+      "de": "Gast",
+      "es": "Invitado",
+      "fr": "Invité",
+      "fr-CA": "Invité",
+      "nl": "Gast",
+      "pt-BR": "Convidado",
+      "pt-PT": "Convidado"
+    },
+    "Sorry, your Tinker credit has run out. Please add some more in My account.": {
+      "de": "Leider ist dein Tinker-Guthaben aufgebraucht. Bitte lade unter Mein Konto neues auf.",
+      "de-formal": "Leider ist Ihr Tinker-Guthaben aufgebraucht. Bitte laden Sie unter Mein Konto neues auf.",
+      "es": "Lo sentimos, se te ha acabado el crédito de Tinker. Por favor, añade más en Mi cuenta.",
+      "es-formal": "Lo sentimos, se le ha acabado el crédito de Tinker. Por favor, añada más en Mi cuenta.",
+      "fr": "Désolé, votre crédit Tinker est épuisé. Veuillez en ajouter dans Mon compte.",
+      "fr-CA": "Désolé, votre crédit Tinker est épuisé. Veuillez en ajouter dans Mon compte.",
+      "nl": "Sorry, je Tinker-tegoed is op. Vul het alsjeblieft aan via Mijn account.",
+      "nl-formal": "Excuses, uw Tinker-tegoed is op. Vul het alstublieft aan via Mijn account.",
+      "pt-PT": "Lamentamos, o seu crédito Tinker esgotou-se. Por favor, adicione mais em A minha conta.",
+      "pt-BR": "Desculpe, seu crédito Tinker acabou. Por favor, adicione mais em Minha conta.",
+      "pt-informal": "Desculpa, o teu crédito Tinker esgotou-se. Por favor, adiciona mais em A minha conta."
+    },
+    "Choose how much credit to add.": {
+      "de": "Wähle, wie viel Guthaben du aufladen möchtest.",
+      "de-formal": "Wählen Sie, wie viel Guthaben Sie aufladen möchten.",
+      "es": "Elige cuánto crédito quieres añadir.",
+      "es-formal": "Elija cuánto crédito quiere añadir.",
+      "fr": "Choisissez le crédit à ajouter.",
+      "fr-CA": "Choisissez le crédit à ajouter.",
+      "nl": "Kies hoeveel tegoed je wilt toevoegen.",
+      "nl-formal": "Kies hoeveel tegoed u wilt toevoegen.",
+      "pt-PT": "Escolha quanto crédito quer adicionar.",
+      "pt-BR": "Escolha quanto crédito você quer adicionar.",
+      "pt-informal": "Escolhe quanto crédito queres adicionar."
+    },
+    "%@ of credit": {
+      "de": "%@ Guthaben",
+      "es": "%@ de crédito",
+      "fr": "%@ de crédit",
+      "fr-CA": "%@ de crédit",
+      "nl": "%@ tegoed",
+      "pt-PT": "%@ de crédito",
+      "pt-BR": "%@ de crédito"
+    },
+    "Credit is in US dollars and never expires.": {
+      "de": "Das Guthaben ist in US-Dollar und verfällt nie.",
+      "es": "El crédito está en dólares estadounidenses y nunca caduca.",
+      "fr": "Le crédit est en dollars américains et n’expire jamais.",
+      "fr-CA": "Le crédit est en dollars américains et n’expire jamais.",
+      "nl": "Het tegoed is in Amerikaanse dollars en verloopt nooit.",
+      "pt-PT": "O crédito é em dólares americanos e nunca expira.",
+      "pt-BR": "O crédito é em dólares americanos e nunca expira."
+    },
+    "%@ of credit added. Thank you!": {
+      "de": "%@ Guthaben aufgeladen. Danke!",
+      "de-formal": "%@ Guthaben aufgeladen. Vielen Dank!",
+      "es": "Se han añadido %@ de crédito. ¡Gracias!",
+      "es-formal": "Se han añadido %@ de crédito. ¡Muchas gracias!",
+      "fr": "%@ de crédit ajouté. Merci !",
+      "fr-CA": "%@ de crédit ajouté. Merci!",
+      "nl": "%@ tegoed toegevoegd. Dank je!",
+      "nl-formal": "%@ tegoed toegevoegd. Hartelijk dank!",
+      "pt-PT": "Foram adicionados %@ de crédito. Obrigado!",
+      "pt-BR": "%@ de crédito adicionados. Obrigado!"
+    },
+    "Your purchase is waiting for approval. The credit is added once it goes through.": {
+      "de": "Dein Kauf wartet auf Freigabe. Das Guthaben wird aufgeladen, sobald er durch ist.",
+      "de-formal": "Ihr Kauf wartet auf Freigabe. Das Guthaben wird aufgeladen, sobald er durch ist.",
+      "es": "Tu compra está pendiente de aprobación. El crédito se añadirá en cuanto se complete.",
+      "es-formal": "Su compra está pendiente de aprobación. El crédito se añadirá en cuanto se complete.",
+      "fr": "Votre achat attend une approbation. Le crédit sera ajouté dès qu’il sera validé.",
+      "fr-CA": "Votre achat attend une approbation. Le crédit sera ajouté dès qu’il sera validé.",
+      "nl": "Je aankoop wacht op goedkeuring. Het tegoed wordt toegevoegd zodra die rond is.",
+      "nl-formal": "Uw aankoop wacht op goedkeuring. Het tegoed wordt toegevoegd zodra die rond is.",
+      "pt-PT": "A sua compra aguarda aprovação. O crédito é adicionado assim que for concluída.",
+      "pt-BR": "Sua compra está aguardando aprovação. O crédito será adicionado assim que ela for concluída.",
+      "pt-informal": "A tua compra aguarda aprovação. O crédito é adicionado assim que for concluída."
+    },
+    "Purchases aren't available on this device.": {
+      "de": "Käufe sind auf diesem Gerät nicht möglich.",
+      "es": "Las compras no están disponibles en este dispositivo.",
+      "fr": "Les achats ne sont pas disponibles sur cet appareil.",
+      "fr-CA": "Les achats ne sont pas disponibles sur cet appareil.",
+      "nl": "Aankopen zijn op dit apparaat niet beschikbaar.",
+      "pt-PT": "As compras não estão disponíveis neste dispositivo.",
+      "pt-BR": "As compras não estão disponíveis neste dispositivo."
+    },
+    "Buying…": {
+      "de": "Wird gekauft…",
+      "es": "Comprando…",
+      "fr": "Achat en cours…",
+      "fr-CA": "Achat en cours…",
+      "nl": "Bezig met kopen…",
+      "pt-PT": "A comprar…",
+      "pt-BR": "Comprando…"
+    },
+    "The library is on this device. Nothing about you is kept on a server.": {
+      "de": "Die Bibliothek liegt auf diesem Gerät. Auf keinem Server wird etwas über dich gespeichert.",
+      "de-formal": "Die Bibliothek liegt auf diesem Gerät. Auf keinem Server wird etwas über Sie gespeichert.",
+      "es": "La biblioteca está en este dispositivo. No se guarda nada sobre ti en ningún servidor.",
+      "es-formal": "La biblioteca está en este dispositivo. No se guarda nada sobre usted en ningún servidor.",
+      "fr": "La bibliothèque est sur cet appareil. Rien sur vous n'est conservé sur un serveur.",
+      "fr-CA": "La bibliothèque est sur cet appareil. Rien sur vous n'est conservé sur un serveur.",
+      "nl": "De bibliotheek staat op dit apparaat. Er wordt niets over jou op een server bewaard.",
+      "nl-formal": "De bibliotheek staat op dit apparaat. Er wordt niets over u op een server bewaard.",
+      "pt-PT": "A biblioteca está neste dispositivo. Nada sobre si é guardado num servidor.",
+      "pt-BR": "A biblioteca está neste dispositivo. Nada sobre você fica guardado em um servidor.",
+      "pt-informal": "A biblioteca está neste dispositivo. Nada sobre ti é guardado num servidor."
+    },
+    "Picture": {
+      "de": "Bild",
+      "es": "Foto",
+      "fr": "Photo",
+      "fr-CA": "Photo",
+      "nl": "Foto",
+      "pt-BR": "Foto",
+      "pt-PT": "Fotografia"
+    },
+    "That picture could not be read.": {
+      "de": "Dieses Bild konnte nicht gelesen werden.",
+      "es": "No se ha podido leer esa imagen.",
+      "fr": "Impossible de lire cette image.",
+      "fr-CA": "Impossible de lire cette image.",
+      "nl": "Die afbeelding kon niet worden gelezen.",
+      "pt-BR": "Não foi possível ler essa imagem.",
+      "pt-PT": "Não foi possível ler essa imagem."
+    },
+    "Your initials show when there is no picture.": {
+      "de": "Ohne Bild werden deine Initialen gezeigt.",
+      "es": "Sin foto, se muestran tus iniciales.",
+      "fr": "Sans photo, vos initiales s’affichent.",
+      "fr-CA": "Sans photo, vos initiales s’affichent.",
+      "nl": "Zonder foto worden je initialen getoond.",
+      "pt-BR": "Sem foto, aparecem suas iniciais.",
+      "pt-PT": "Sem fotografia, aparecem as suas iniciais.",
+      "de-formal": "Ohne Bild werden Ihre Initialen gezeigt.",
+      "es-formal": "Sin foto, se muestran sus iniciales.",
+      "nl-formal": "Zonder foto worden uw initialen getoond.",
+      "pt-informal": "Sem fotografia, aparecem as tuas iniciais."
+    }
+  }
+}

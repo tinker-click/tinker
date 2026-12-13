@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- A great wave curling over, foam claws, spray and a small distant peak: fixed colours, a background image. -->
+  <path d="M0 480 L0 330 C40 300 70 250 110 200 C150 150 210 120 270 130 C320 138 350 170 330 200 C310 180 280 175 250 190 C210 210 190 260 200 310 C210 370 260 400 300 420 C340 440 380 450 400 450 L400 480 Z" fill="#1f3a78"/>
+  <path d="M0 480 L0 400 C60 370 120 380 170 410 C220 440 300 450 400 430 L400 480 Z" fill="#4d7fb5"/>
+  <!-- foam crest -->
+  <path d="M110 200 C150 150 210 120 270 130 C320 138 350 170 330 200 C340 150 300 120 250 125 C190 130 140 170 110 200 Z" fill="#f3ecd9"/>
+  <g fill="#f3ecd9">
+    <path d="M330 200 q22 -6 20 -26 q-14 8 -26 6 q10 14 6 20 Z"/>
+    <path d="M300 160 q18 -14 12 -32 q-14 14 -22 16 q8 8 10 16 Z"/>
+    <path d="M270 130 q10 -18 -4 -32 q-8 16 -16 22 q12 2 20 10 Z"/>
+    <path d="M235 140 q2 -20 -14 -28 q-2 18 -10 26 q12 -2 24 2 Z"/>
+  </g>
+  <!-- spray -->
+  <g fill="#f3ecd9">
+    <circle cx="360" cy="240" r="3"/><circle cx="345" cy="262" r="2.5"/><circle cx="372" cy="280" r="2"/>
+    <circle cx="330" cy="285" r="2"/><circle cx="355" cy="310" r="3"/><circle cx="380" cy="330" r="2"/>
+    <circle cx="320" cy="320" r="2.5"/><circle cx="300" cy="260" r="2"/>
+  </g>
+  <!-- foam at the base -->
+  <path d="M0 440 C30 425 50 440 80 428 C110 416 130 440 170 432 L170 480 L0 480 Z" fill="#f3ecd9" opacity=".9"/>
+  <!-- the distant mountain -->
+  <polygon points="300,455 335,400 370,455" fill="#2a4a86"/>
+  <polygon points="325,415 335,400 345,415 336,411" fill="#f3ecd9"/>
+</svg>

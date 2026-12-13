@@ -1,0 +1,111 @@
+# The voice models the Speech card (/speech) offers: Kokoro and Piper, run by sherpa-onnx.
+# None is shipped: each archive is downloaded from `url`, must have exactly `size`
+# bytes and this `sha256` (the digest GitHub lists for the asset), and is unpacked
+# into a folder. The release tag moves, so the checksum is what pins the file.
+# Kokoro is hexgrad's, under the Apache 2.0 license. `languages` lists what the
+# archive's dictionaries can say: other languages stay with the system's voices.
+
+[[model]]
+id = "kokoro-int8"
+name = "Kokoro"
+about = "Natural voices at a modest download. The one to start with."
+size = 132353410
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2"
+sha256 = "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+license = "Apache-2.0"
+languages = "en,zh"
+
+[[model]]
+id = "kokoro"
+name = "Kokoro (full)"
+about = "The same voices with a little more detail, for a much larger download."
+size = 349886476
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2"
+sha256 = "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4"
+license = "Apache-2.0"
+languages = "en,zh"
+
+# Piper voices: one voice each, most in a language Kokoro cannot say here. The archives
+# come from the same sherpa-onnx release. `languages` is the voice's language. Their
+# licences differ, voice by voice: each is the one on the voice's model card
+# (rhasspy/piper-voices), and only voices free to use for any purpose are offered.
+
+[[model]]
+id = "piper-en-us-ljspeech"
+name = "Piper LJSpeech"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67169893
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium.tar.bz2"
+sha256 = "3dfb4b759d8be032a4903a9538d128b0fda2a06ab1de6cbc2d93a97e2dd83dba"
+license = "Public domain"
+languages = "en-US"
+
+[[model]]
+id = "piper-en-gb-cori"
+name = "Piper Cori"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67257412
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-cori-medium.tar.bz2"
+sha256 = "49c9a5361bbdd95d7ca9687c4de11e5908481f65e7c7c368960df79949fdac2b"
+license = "Public domain"
+languages = "en-GB"
+
+[[model]]
+id = "piper-de-thorsten"
+name = "Piper Thorsten"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67214254
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-de_DE-thorsten-medium.tar.bz2"
+sha256 = "50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714"
+license = "CC0"
+languages = "de-DE"
+
+[[model]]
+id = "piper-es-davefx"
+name = "Piper Davefx"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67184952
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-davefx-medium.tar.bz2"
+sha256 = "a3f6beb54a9cb893279f72978a22f807a4d9fc9c7848157b524d5cc7b7f58b22"
+license = "CC0"
+languages = "es-ES"
+
+[[model]]
+id = "piper-fr-siwis"
+name = "Piper Siwis"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67207459
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2"
+sha256 = "375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b"
+license = "CC-BY-4.0"
+languages = "fr-FR"
+
+[[model]]
+id = "piper-nl-nathalie"
+name = "Piper Nathalie"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67226472
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-nl_BE-nathalie-medium.tar.bz2"
+sha256 = "c7484313abea395243e872196bc75181c07aad8120b8a61e0f6f4b3863b6a7c8"
+license = "CC0"
+languages = "nl-BE"
+
+[[model]]
+id = "piper-pt-br-faber"
+name = "Piper Faber"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67183065
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-faber-medium.tar.bz2"
+sha256 = "7add3f923ad6bc25ca8a192805fd1a64d1b3893e4611c4a9719545a825039a83"
+license = "CC0"
+languages = "pt-BR"
+
+[[model]]
+id = "piper-pt-pt-tugao"
+name = "Piper Tugão"
+about = "One small voice, with no dictionary limits: it says any word of its language."
+size = 67195014
+url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_PT-tugao-medium.tar.bz2"
+sha256 = "6b4f0a7bfc957bef26d6ac0703a8fa1ba659c8ab2df8b294f20206551859070c"
+license = "CC0"
+languages = "pt-PT"

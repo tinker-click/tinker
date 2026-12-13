@@ -1,0 +1,11 @@
+# Time and time zone conversion, through the reference MCP time server.
+# Needs uv (uvx). Nothing to set up. Try: "A world clock for London, Lisbon,
+# New York and Tokyo, with a meeting-time finder."
+id = "clock"
+name = "Time zones"
+description = "Tells the time in any time zone and converts between zones."
+publisher = "Example"
+version = "1"
+command = "uvx"
+args = ["mcp-server-time"]
+guide = "Use it for the current time in a place and for converting a time between time zones."

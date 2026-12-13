@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The data host for the iOS and Android apps: a hidden web view loads this page from the
+     app bundle and sends it calls (datahost.js). No app runs here and it shows nothing. The
+     apps copy it with GUN and the data host bundle when they build. -->
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Only the files beside it run here: Android serves it over https, iOS as tinker-data://host/.
+     Connecting is left open, since the relay is the server's own. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src *">
+<script src="gun.js"></script>
+<script src="sea.js"></script>
+<script src="radix.js"></script>
+<script src="radisk.js"></script>
+<script src="store.js"></script>
+<script src="rindexed.js"></script>
+<script src="tinker-data-host.js"></script>
+<script src="datahost.js"></script>
+</head>
+<body></body>
+</html>

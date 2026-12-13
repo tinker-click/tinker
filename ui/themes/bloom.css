@@ -1,0 +1,32 @@
+/* Bloom -- mid-century: cream, deep teal, coral, mustard, and a flat flower. */
+html[data-theme="bloom"] {
+  --bg: #f7f3e8; --surface: #fcf9f1; --surface-2: #f1ebdb; --fg: #14323a; --muted: #5f6f6c; --border: #e4dcc7;
+  --accent: #d53d12; --accent-fg: #ffffff; --danger: #c8412a; --shadow: none;
+  --font: "Poppins", "Montserrat", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --serif: var(--font);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="bloom"] {
+    --bg: #0f2328; --surface: #142c32; --surface-2: #1a353c; --fg: #f4efe2; --muted: #a4b0ab; --border: #22434a;
+    --accent: #f5805f; --accent-fg: #0f2328; --danger: #ff8a70;
+  }
+  html[data-theme="bloom"] body::after { opacity: .85; }
+}
+html[data-theme="bloom"] #app { z-index: 1; }
+html[data-theme="bloom"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("bloom-flower.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="bloom"] body::after { width: 220px; height: 264px; } }
+html[data-theme="bloom"] #title { font-weight: 800; color: var(--accent); letter-spacing: -.01em; }
+html[data-theme="bloom"] #app.active #title { font-size: 17px; }
+html[data-theme="bloom"] #composer { border-radius: 999px; padding-left: 22px; border-width: 2px; }
+html[data-theme="bloom"] #send, html[data-theme="bloom"] .actions button { border-radius: 999px; }
+html[data-theme="bloom"] #card { border-radius: 26px; }
+html[data-theme="bloom"] .choice, html[data-theme="bloom"] #slash, html[data-theme="bloom"] #suggest { border-radius: 20px; }
+html[data-theme="bloom"] .choice .n { border-radius: 50%; }
+html[data-theme="bloom"] #send { background: #f6b01e; color: #14323a; }
+html[data-theme="bloom"] .actions button.primary { background: var(--accent); }
+html[data-theme="bloom"] { --fire: #ef6a45; --fire-2: #f6b01e; }
+@media (prefers-color-scheme: dark) { html[data-theme="bloom"] { --fire: #f5805f; --fire-2: #f6c04a; } }
+html[data-theme="bloom"] { --slot-radius: 28px; } /* matches the composer */

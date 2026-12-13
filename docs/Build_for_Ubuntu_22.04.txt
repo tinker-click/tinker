@@ -1,0 +1,39 @@
+Building a .deb on Ubuntu 22.04, from a newer system
+
+The release workflow builds its Linux installers on ubuntu-22.04, for the older glibc, so a tagged release
+already does this. To do it locally, build in a 22.04 container with distrobox. scripts/build-linux.sh
+builds the other Linux packages (Arch, .rpm, AppImage, Flatpak).
+
+Setup
+
+  sudo apt install -y distrobox podman
+  distrobox create --name jammy --image ubuntu:22.04
+  distrobox enter jammy
+
+Inside the container, which is now your 22.04 shell:
+
+  sudo apt update
+  sudo apt install -y build-essential curl wget file pkg-config libssl-dev cmake libclang-dev \
+    libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev libasound2-dev
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  . ~/.cargo/env
+  cargo install tauri-cli --version "^2" --locked
+
+  cd ~/tinker-click/src-tauri
+  cargo tauri build --bundles deb
+
+  - Separate target directory: a build on your own system already uses target/, and mixing the two causes
+    link errors and stale builds. Inside the container, run export CARGO_TARGET_DIR=$HOME/target-jammy first,
+    or build from a separate clone.
+  - Testing the .deb: install it in the container with sudo apt install ./Tinker.click_<version>_amd64.deb and
+    run tinkerclick. The window appears on your desktop.
+  - Clean-install test: distrobox create --name jammy-clean --image ubuntu:22.04 gives you a fresh container
+    with no build tools. Install only the .deb there to check that its dependencies resolve.
+
+Alternatives
+
+  - LXD (sudo snap install lxd) behaves more like a real machine, with its own init system and networking.
+    It's a good fit for testing the installed app and its services.
+  - A VM (GNOME Boxes or virt-manager) is the most faithful option, with a real 22.04 desktop session. It's
+    also the heaviest, and only worth it if you need to test the installer and desktop integration, such as
+    the menu entry and icon.

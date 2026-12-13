@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- A cubist face in flat planes with dark green outlines: fixed colours, a background image. -->
+  <g stroke="#14401f" stroke-width="4" stroke-linejoin="round">
+    <polygon points="400,0 400,200 300,150 330,0" fill="#f2b81c"/>
+    <polygon points="400,170 400,480 330,480 340,260" fill="#8d2f67"/>
+    <polygon points="400,330 400,480 360,480" fill="#9fd8b4"/>
+    <polygon points="90,480 40,250 200,170 270,330 220,480" fill="#f08a24"/>
+    <polygon points="40,250 120,190 200,300 130,420" fill="#5ab0e0"/>
+    <polygon points="120,190 200,170 190,260" fill="#1f7a4a"/>
+    <polygon points="200,300 270,330 230,480 170,440" fill="#e8481e"/>
+    <polygon points="0,480 0,300 70,330 90,480" fill="#8cc63f"/>
+    <polygon points="230,480 300,400 340,480" fill="#c62f26"/>
+    <polygon points="110,90 160,20 210,100" fill="#e88a2a"/>
+    <polygon points="140,100 195,60 210,110" fill="#f2d03a"/>
+  </g>
+  <!-- the profile eye and the almond eye -->
+  <circle cx="290" cy="120" r="30" fill="#2a8aa8" stroke="#14401f" stroke-width="5"/>
+  <circle cx="285" cy="122" r="13" fill="#1a2a8a"/><circle cx="283" cy="120" r="5" fill="#101010"/>
+  <path d="M70 215 Q110 185 150 215 Q110 245 70 215 Z" fill="#a82f9a" stroke="#14401f" stroke-width="4"/>
+  <circle cx="110" cy="215" r="9" fill="#101010"/>
+  <!-- pink mouth -->
+  <polygon points="130,370 190,350 175,400" fill="#e95aa0" stroke="#14401f" stroke-width="3"/>
+</svg>

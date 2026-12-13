@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- View source on Android (ViewSource.kt): an app's code, colored and numbered, and the model's explanation beside it
+     (below it on a phone). The dialog around it has the title and the buttons; it drives this page through
+     window.viewSource. The coloring and the Markdown are the desktop's own files (ui/js/core), copied in by Gradle. -->
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6e6d68; --surface-2: #f1efe9; --border: #e3e1da; --accent: #bc5736;
+    --mono: ui-monospace, "Roboto Mono", "Droid Sans Mono", monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  /* Find, at the top: the box, how many matches, and its button. Matches are CSS highlights (find.js). */
+  .find { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 8px; }
+  .find input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; outline: none; }
+  .find input:focus { border-color: var(--accent); }
+  .find .count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .find .count.none { color: #c0392b; }
+  .find[hidden] { display: none; }
+  .find button { flex: none; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--accent); font: inherit; font-weight: 500; }
+  ::highlight(find-all) { background-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+  ::highlight(find-current) { background-color: var(--accent); color: var(--bg); }
+  .split { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; padding: 0 12px 4px; }
+  body.explaining .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  @media (max-width: 599px) {
+    body.explaining .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  .source { position: relative; display: flex; align-items: flex-start; height: 100%; overflow: auto; background: var(--surface-2); border-radius: 10px; }
+  .source pre { margin: 0; padding: 12px 14px; white-space: pre; font: 12.5px/1.5 var(--mono); }
+  .gutter { position: sticky; left: 0; z-index: 1; flex: none; padding-right: 10px; text-align: right; user-select: none;
+    color: color-mix(in srgb, var(--muted) 75%, var(--surface-2)); background: var(--surface-2); border-right: 1px solid var(--border); }
+  .code { flex: 1; padding-left: 12px; }
+  /* Edited in place: no focus ring, and it fills the pane so a tap below the last line lands in it. */
+  .code[contenteditable] { align-self: stretch; min-height: 100%; outline: none; caret-color: var(--accent); }
+  .line-mark { position: absolute; z-index: 2; left: 0; min-width: 100%; pointer-events: none; background: color-mix(in srgb, var(--accent) 20%, transparent); transition: opacity .6s; }
+  .line-mark.fading { opacity: 0; }
+
+  .explanation { height: 100%; overflow: auto; padding: 4px 16px 12px; border: 1px solid var(--border); border-radius: 10px; line-height: 1.6; }
+  .explanation[hidden] { display: none; }
+  .explanation p { margin: 12px 0; }
+  .explanation code { font: 12.5px var(--mono); padding: 1px 4px; border-radius: 4px; background: var(--surface-2); }
+  .explanation pre { overflow: auto; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+  .explanation .lines { cursor: pointer; color: var(--accent); }
+  .explanation.thinking { color: var(--muted); padding-top: 14px; animation: pulse 1.4s ease-in-out infinite; }
+  .explanation.failed { color: #c0392b; padding-top: 14px; }
+  .explanation.streaming > :last-child::after { content: "\258D"; margin-left: 2px; color: var(--accent); animation: caret 1s steps(1) infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  .hl-tag { color: color-mix(in srgb, #2563eb 70%, var(--fg)); }
+  .hl-attr { color: color-mix(in srgb, #9333ea 65%, var(--fg)); }
+  .hl-string { color: color-mix(in srgb, #16a34a 70%, var(--fg)); }
+  .hl-number, .hl-literal { color: color-mix(in srgb, #d97706 75%, var(--fg)); }
+  .hl-keyword { color: color-mix(in srgb, #db2777 70%, var(--fg)); }
+  .hl-fn { color: color-mix(in srgb, #0891b2 70%, var(--fg)); }
+  .hl-comment, .hl-meta { color: var(--muted); font-style: italic; }
+  .hl-punct { color: var(--muted); }
+  /* The same colors as CSS highlights (highlight.js's paintCode), which keep the code fast to edit; no italics there. */
+  .code::highlight(hl-tag) { color: color-mix(in srgb, #2563eb 70%, var(--fg)); }
+  .code::highlight(hl-attr) { color: color-mix(in srgb, #9333ea 65%, var(--fg)); }
+  .code::highlight(hl-string) { color: color-mix(in srgb, #16a34a 70%, var(--fg)); }
+  .code::highlight(hl-number), .code::highlight(hl-literal) { color: color-mix(in srgb, #d97706 75%, var(--fg)); }
+  .code::highlight(hl-keyword) { color: color-mix(in srgb, #db2777 70%, var(--fg)); }
+  .code::highlight(hl-fn) { color: color-mix(in srgb, #0891b2 70%, var(--fg)); }
+  .code::highlight(hl-comment), .code::highlight(hl-meta), .code::highlight(hl-punct) { color: var(--muted); }
+</style>
+</head>
+<body>
+  <form class="find" role="search"><input type="search" enterkeyhint="search" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <span class="count" aria-live="polite"></span><button type="button" class="prev"></button><button type="submit" class="go"></button></form>
+  <form class="find replace" hidden><input type="text" enterkeyhint="done" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button type="submit" class="rep"></button><button type="button" class="all"></button></form>
+  <div class="split">
+    <div class="source"><pre class="gutter" aria-hidden="true"></pre><pre class="code"></pre></div>
+    <section class="explanation" aria-live="polite" hidden></section>
+  </div>
+  <script type="module" src="viewsource.js"></script>
+</body>
+</html>

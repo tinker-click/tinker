@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The Mac App Store build (tauri.appstore.conf.json): the App Sandbox, plus what Tinker needs inside it. -->
+<plist version="1.0">
+<dict>
+	<!-- Must match the provisioning profile, or TestFlight and App Review reject the build. -->
+	<key>com.apple.application-identifier</key>
+	<string>TEAMID0000.com.gepsoft.tinker</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>TEAMID0000</string>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- The model, the library server, connectors and web requests. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Files and folders the person picks in an Open or Save dialog. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- To keep access to shared folders across launches (security-scoped bookmarks). -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+	<key>com.apple.security.device.camera</key>
+	<true/>
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<!-- MIDI devices (midi.rs). -->
+	<key>com.apple.security.device.usb</key>
+	<true/>
+</dict>
+</plist>

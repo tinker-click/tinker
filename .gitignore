@@ -1,0 +1,27 @@
+/target/
+**/*.rs.bk
+/src-tauri/gen/
+/node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+tenkts.env
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+tmp
+
+# iOS: the engine built by scripts/build-ios-core.sh
+/ios/build/
+.env.macos
+/dist/
+/eval-out/
+# The web demo's own library and accounts (run-web.sh)
+/web-demo-data/
+# The Mac App Store provisioning profile (docs/MACOS_APPSTORE.md)
+/src-tauri/embedded.provisionprofile
+scripts/__pycache__/
+/gun-node/node_modules/
+/gun-node/.dev-data/

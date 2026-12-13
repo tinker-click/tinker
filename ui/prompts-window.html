@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tinker.click</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+      body {
+        color: var(--tk-fg, #222);
+        font: 14px/1.45 var(--tk-font, system-ui, sans-serif);
+        user-select: none;
+      }
+      /* macOS: the window itself cannot be transparent (see prompts_window.rs). */
+      body.opaque { background: var(--tk-surface, #fff); }
+      /* It starts past the window's right edge, the main window's too, which cuts it off. */
+      #panel {
+        box-sizing: border-box; height: 100%; padding: 18px 16px 14px;
+        display: flex; flex-direction: column; gap: 12px;
+        background: var(--tk-surface, #fff);
+        border: 1px solid var(--tk-border, #ddd);
+        transform: translateX(100%);
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      #panel.in { transform: none; }
+      body.reduced #panel { transition-duration: 0.01ms; }
+      h2 { margin: 0; font: 600 20px/1.25 var(--tk-font-display, inherit); overflow-wrap: anywhere; }
+      .sub { margin: 4px 0 0; color: var(--tk-muted, #666); font-size: 13px; }
+      ul {
+        list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: auto;
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      li {
+        display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+        padding: 9px 12px; border-radius: 10px;
+      }
+      li:hover { background: var(--tk-surface-2, #f0f0f0); }
+      li.follow { margin-left: 20px; border-left: 2px solid var(--tk-border, #ddd); border-radius: 0 10px 10px 0; }
+      li.credit { padding: 10px 12px 2px; color: var(--tk-muted, #666); font-size: 12px; }
+      li.credit:hover { background: none; }
+      .p { flex: 0 0 100%; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+      button { font: inherit; cursor: pointer; }
+      li button {
+        padding: 4px 12px; border: 1px solid var(--tk-border, #ddd); border-radius: 8px;
+        background: transparent; color: var(--tk-muted, #666); font-size: 13px;
+      }
+      li button:hover { color: var(--tk-accent, #2563eb); border-color: var(--tk-accent, #2563eb); }
+      .actions { display: flex; justify-content: flex-end; }
+      .done {
+        padding: 7px 16px; border: 1px solid var(--tk-accent, #2563eb); border-radius: var(--tk-radius, 8px);
+        background: var(--tk-accent, #2563eb); color: var(--tk-accent-fg, #fff);
+      }
+      .done:hover { filter: brightness(1.05); }
+    </style>
+  </head>
+  <body>
+    <div id="panel">
+      <div><h2></h2><p class="sub"></p></div>
+      <ul></ul>
+      <div class="actions"><button type="button" class="done"></button></div>
+    </div>
+    <script type="module" src="js/prompts-window.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tinker.click
+Comment=Ask for a tool, get a tool.
+Exec=tinkerclick
+Icon=com.gepsoft.tinker
+Terminal=false
+Categories=Utility;Office;

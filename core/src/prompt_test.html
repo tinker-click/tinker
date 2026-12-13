@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Prompt test</title>
+<style>
+body { display: block; min-height: 0; margin: 0; padding: 24px 20px 48px; color: var(--tk-fg); font: 14px/1.5 var(--tk-font); }
+main { max-width: 1280px; margin: 0 auto; }
+h1 { font: 600 20px/1.3 var(--tk-font-display); margin: 0 0 4px; }
+h2 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; }
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.request { font-size: 16px; margin: 4px 0; }
+.meta, .note { color: var(--tk-muted); font-size: 12.5px; }
+.note { margin: 6px 0 0; }
+.card { background: var(--tk-surface); border: var(--tk-border-width) solid var(--tk-border); border-radius: var(--tk-radius); padding: 14px 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--tk-border); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--tk-muted); font-size: 12.5px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.better { color: var(--tk-success); font-weight: 600; }
+.worse { color: var(--tk-danger); font-weight: 600; }
+.bar { height: 8px; background: var(--tk-accent); border-radius: 4px; margin: 4px 0 12px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+iframe { width: 100%; height: 560px; border: 1px solid var(--tk-border); border-radius: 8px; background: #fff; display: block; }
+pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.45 var(--tk-mono); background: var(--tk-surface-2); border-radius: 8px; padding: 10px; margin: 6px 0 0; max-height: 600px; overflow: auto; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--tk-accent); }
+.error { color: var(--tk-danger); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chip { font: 11.5px var(--tk-mono); background: var(--tk-surface-2); border-radius: 4px; padding: 1px 6px; }
+.dec { font: 12px/1.6 var(--tk-mono); }
+.off { color: var(--tk-muted); }
+.p { display: inline-block; width: 3.2em; text-align: right; margin-right: 8px; }
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script>
+const D = /*DATA*/null;
+const $ = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+};
+const [M, A] = D.sides;
+const chars = (s) => [...(s || "")].length;
+const n = (x) => (x === null || x === undefined ? "–" : Math.round(x).toLocaleString());
+const sec = (ms) => (ms === null || ms === undefined ? "–" : (ms / 1000).toFixed(ms < 10000 ? 2 : 1) + " s");
+const msf = (ms) => (ms === null || ms === undefined ? "–" : Math.round(ms).toLocaleString() + " ms");
+const root = document.getElementById("root");
+
+root.append(
+  $("h1", {}, "Manual vs automatic prompt"),
+  $("div", { class: "request" }, `“${D.request}”`),
+  $("div", { class: "meta" }, `${D.prompt} · model ${D.model} · prompt clarifier ${D.clarifier || "none"} · ${D.parallel ? "sent at the same time" : "sent one after the other, manual first"}`),
+);
+
+// The numbers, and the automatic side's change against the manual one (lower is better).
+const rows = [
+  ["Prompt", (s) => s.prompt, null],
+  ["System prompt (characters)", (s) => chars(s.system), n],
+  ["System prompt (≈ tokens, characters ÷ 4)", (s) => chars(s.system) / 4, n],
+  ["Tools offered", (s) => s.tools.length, n],
+  ["Tool definitions (characters)", (s) => s.tools_chars, n],
+  ["Input tokens (the model's count)", (s) => s.input_tokens, n],
+  ["… read from the cache", (s) => s.cache_read_tokens, n],
+  ["Building the prompt", (s) => s.prompt_ms, msf],
+  ["First text from the model", (s) => s.first_text_ms, sec],
+  ["Model call", (s) => s.model_ms, sec],
+  ["Total", (s) => s.total_ms, sec],
+  ["Output tokens", (s) => s.output_tokens, n],
+  ["Stop", (s) => s.error || s.stop, null],
+];
+const change = (m, a) => {
+  if (typeof m !== "number" || typeof a !== "number" || !m) return "";
+  const pct = ((a - m) / m) * 100;
+  if (Math.abs(pct) < 0.5) return "same";
+  return $("span", { class: pct < 0 ? "better" : "worse" }, `${pct > 0 ? "+" : ""}${pct.toFixed(0)}%`);
+};
+const table = $("table", {}, $("tr", {}, $("th", {}, ""), $("th", { class: "num" }, M.name), $("th", { class: "num" }, A.name), $("th", { class: "num" }, "Automatic vs manual")));
+for (const [label, get, fmt] of rows) {
+  const m = get(M), a = get(A);
+  table.append($("tr", {},
+    $("td", {}, label),
+    $("td", { class: "num" }, fmt ? fmt(m) : m || "–"),
+    $("td", { class: "num" }, fmt ? fmt(a) : a || "–"),
+    $("td", { class: "num" }, fmt ? change(m, a) : "")));
+}
+root.append($("h2", {}, "Summary"), $("div", { class: "card" }, table));
+
+// What each side sent the model, to scale.
+const scale = Math.max(...D.sides.map((s) => chars(s.system) + s.tools_chars), 1);
+root.append($("h2", {}, "What each side sent"), $("div", { class: "card" }, D.sides.map((s) => {
+  const total = chars(s.system) + s.tools_chars;
+  return [$("div", { class: "meta" }, `${s.name}: ${n(total)} characters (prompt ${n(chars(s.system))} + tools ${n(s.tools_chars)})`),
+    $("div", { class: "bar", style: `width:${(total / scale) * 100}%` })];
+})));
+
+// The apps.
+const app = (s) => {
+  const box = $("div", { class: "card" }, $("h3", {}, `${s.name}${s.app_title ? " · " + s.app_title : ""}`));
+  if (s.error) box.append($("p", { class: "error" }, s.error));
+  if (s.app_page) box.append($("iframe", { sandbox: "allow-scripts allow-forms allow-modals", srcdoc: s.app_page }));
+  else if (!s.error) box.append($("p", { class: "note" }, "No app: the model answered in words or called another tool first."));
+  if (s.app_source) box.append($("details", {}, $("summary", {}, s.openui ? "its openui-lang program" : "its HTML"), $("pre", {}, s.app_source)));
+  if (s.text.trim()) box.append($("p", { class: "note" }, "Said: ", s.text.trim()));
+  if (s.calls.length) box.append($("p", { class: "note" }, "Also called (not run: one model call only):"), $("pre", {}, s.calls.join("\n")));
+  return box;
+};
+root.append($("h2", {}, "The apps"), $("div", { class: "cols" }, app(M), app(A)));
+
+// What each side kept: the manual side's marked parts, the prompt clarifier's decisions on the automatic side.
+const decision = (x) => $("div", { class: x.kept ? "" : "off" },
+  x.kept ? "✓ " : "✗ ", $("span", { class: "p" }, x.p === null ? "" : x.p.toFixed(2)), x.name, `  — ${x.why}`);
+const kept = (s) => {
+  const box = $("div", { class: "card" }, $("h3", {}, s.name));
+  const d = s.decisions;
+  if (d && d.parts) {
+    box.append($("p", { class: "note" }, d.why),
+      $("details", { open: true }, $("summary", {}, `parts: ${d.parts.filter((p) => p.kept).length} of ${d.parts.length} sent`), $("div", { class: "dec" }, d.parts.map(decision))),
+      $("details", { open: true }, $("summary", {}, `tools: ${d.offered} of ${d.tools.length} offered`), $("div", { class: "dec" }, d.tools.map(decision))));
+  } else {
+    box.append($("div", { class: "dec" },
+      s.sections.map((t) => $("div", {}, "✓ ", t)),
+      s.left_out.map((t) => $("div", { class: "off" }, "✗ ", t, "  — none of its tools is offered"))));
+    if (!s.sections.length && !s.left_out.length) box.append($("p", { class: "note" }, "The whole prompt was sent."));
+  }
+  return box;
+};
+root.append($("h2", {}, "What each side kept"), $("div", { class: "cols" }, kept(M), kept(A)));
+
+// The prompts and tools themselves.
+const prompt = (s) => $("div", { class: "card" },
+  $("h3", {}, `${s.name} · ${n(chars(s.system))} characters`),
+  $("div", { class: "chips" }, s.tools.length ? s.tools.map((t) => $("span", { class: "chip" }, t)) : $("span", { class: "note" }, "no tools")),
+  $("details", {}, $("summary", {}, "system prompt"), $("pre", {}, s.system)));
+root.append($("h2", {}, "The prompts"), $("div", { class: "cols" }, prompt(M), prompt(A)));
+</script>
+</body>
+</html>

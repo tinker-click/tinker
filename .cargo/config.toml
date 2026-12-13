@@ -1,0 +1,4 @@
+# macOS: sign the debug build of TenKts with a stable identity before running
+# it, so the keychain stops asking after every rebuild (scripts/dev-sign.sh).
+[target.'cfg(target_os = "macos")']
+runner = "scripts/dev-sign.sh"

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.gepsoft.tinker</id>
+  <name>Tinker.click</name>
+  <summary>Ask for a tool, get a tool</summary>
+  <developer id="com.gepsoft">
+    <name>Jose Simas</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <launchable type="desktop-id">com.gepsoft.tinker.desktop</launchable>
+  <description>
+    <p>
+      Tinker.click is a full-screen desktop agent. The screen shows only a title and an
+      input box. Describe what you need, such as a pomodoro timer or a chart of your disk
+      usage, and the model builds a small, purpose-made interface on the fly.
+    </p>
+    <ul>
+      <li>Works with Anthropic, OpenAI, local models and any OpenAI-compatible endpoint</li>
+      <li>API keys are stored in the system keychain</li>
+      <li>Generated interfaces run in an isolated frame; file access, web requests and commands need your approval</li>
+      <li>Saves the apps it builds in a library, so you can reopen and reuse them</li>
+    </ul>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A generated tool in the center of the screen</caption>
+      <image>https://raw.githubusercontent.com/josesimas/ten-thousand-tokens-per-second/main/docs/images/widget.png</image>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://tinker.click</url>
+  <content_rating type="oars-1.1" />
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <releases>
+    <release version="0.9.4" date="2026-12-10" />
+    <release version="0.9.3" date="2026-11-21" />
+    <release version="0.9.2" date="2026-11-18" />
+    <release version="0.9.1" date="2026-11-12" />
+    <release version="0.9.0" date="2026-11-05" />
+    <release version="0.8.0" date="2026-11-01" />
+    <release version="0.5.0" date="2026-10-23" />
+  </releases>
+</component>

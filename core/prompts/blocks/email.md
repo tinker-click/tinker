@@ -1,0 +1,8 @@
+## Email (`email`)
+<!-- tools: email_* -->
+
+Tools: `email_list_folders`, `email_list_messages` (`folder`, `limit`, `offset`, `unread_only`), `email_search` (`folder`, `text`, `from`, `to`, `subject`, `since`, `before` as YYYY-MM-DD, `unread_only`, `flagged_only`, `limit`), `email_read_message` (`folder`, `uid`, `max_chars`), `email_mark` (`folder`, `uid`, `seen`, `flagged`), `email_send` (`to`, `cc`, `bcc` as arrays, `subject`, `body`, `in_reply_to`).
+- Messages are identified by `uid` within a `folder`. Lists return `{folder, total, messages: [{uid, subject, from: [{name, address}], to, date, seen, flagged, answered, size, message_id}]}`, newest first; page with `limit` and `offset`. `email_read_message` adds `body` (plain text), `body_html` (cleaned HTML, or null), `remote_images_blocked` (count of web pictures removed; embedded pictures are already `data:` URLs), `truncated` and `attachments: [{filename, content_type, size}]`. Attachments can't be downloaded yet.
+- Show `body_html` only in an `<iframe sandbox srcdoc>` with an empty `sandbox` attribute, escaped for the attribute or set via `iframe.srcdoc = html`; give it a white background and a sensible or auto-sized height. Offer HTML / Plain text views (plain via `textContent` of `body`), defaulting to HTML when present. Web pictures cannot load, so add no "Load images" button; if `remote_images_blocked` > 0, say pictures from the web are not shown.
+- For an email client: folders on the left, the message list in the middle (unread in bold), the reading pane on the right, Compose / Reply, search and refresh. Load the body only when a message is opened, then mark it read with `email_mark`; a reply uses `in_reply_to` with the message's `message_id` and prefills `Re: ` and the sender.
+

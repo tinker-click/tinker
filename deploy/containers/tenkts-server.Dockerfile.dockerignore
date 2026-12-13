@@ -1,0 +1,20 @@
+# Only what building tenkts-server needs: the workspace (every member's manifest, so that
+# Cargo can read the workspace), the files its crates include, and the web host page.
+*
+!Cargo.toml
+!Cargo.lock
+!.cargo
+!core
+!store
+!server
+!tui
+!eval
+!site-tui
+!ffi
+!src-tauri
+!vendor
+!examples
+!ui
+**/target
+**/node_modules
+src-tauri/gen

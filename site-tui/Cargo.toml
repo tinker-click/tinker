@@ -1,0 +1,15 @@
+[package]
+name = "tinker-site-tui"
+version = "0.1.0"
+description = "A terminal UI to look after the tinker.click landing page: service state, errors, the visitors' log and a pull from GitHub"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[[bin]]
+name = "tinker-site-tui"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"

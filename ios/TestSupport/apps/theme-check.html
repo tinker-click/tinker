@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>Theme check</title></head><body style="display:block;padding:24px;background:var(--tk-bg);color:var(--tk-fg)">
+<h1 style="font-family:var(--tk-font-display)">Theme check</h1><p id="accent" style="font-size:22px">accent ?</p>
+<button style="background:var(--tk-accent);color:var(--tk-accent-fg);border:0;border-radius:var(--tk-radius);padding:12px 20px;font-size:18px">Accent button</button>
+<script>
+const show = () => { document.getElementById('accent').textContent = 'accent ' + getComputedStyle(document.documentElement).getPropertyValue('--tk-accent').trim(); };
+window.addEventListener('tenkts-theme', show); setTimeout(show, 300); setInterval(show, 1000);
+</script></body></html>

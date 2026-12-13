@@ -1,0 +1,16 @@
+{
+  "name": "tinker-gun",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Tinker super node: a GUN relay that keeps shared app data, checks it and decides claims.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test --test-timeout=120000 test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "gun": "0.2020.1241"
+  }
+}

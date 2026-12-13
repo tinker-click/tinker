@@ -1,0 +1,34 @@
+/* Picasso -- cubist planes: flat saturated colour, heavy dark-green outlines, a grey-lilac ground. */
+html[data-theme="picasso"] {
+  --bg: #d6d2d9; --surface: #ebe8ec; --surface-2: #c9c4cf; --fg: #14291c; --muted: #5d5a66; --border: #14401f;
+  --accent: #8d2f67; --accent-fg: #f6f0f4; --danger: #c62f26; --shadow: none;
+  --font: "Gill Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --serif: "Gill Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="picasso"] {
+    --bg: #1b1a22; --surface: #25232e; --surface-2: #302d3b; --fg: #f1ead8; --muted: #a9a4b8; --border: #7fc27a;
+    --accent: #f2b81c; --accent-fg: #1b1a22; --danger: #ee7a6f;
+  }
+  html[data-theme="picasso"] body::after { opacity: .8; }
+}
+/* Faint tilted colour planes behind the page. */
+html[data-theme="picasso"] body {
+  background-image:
+    linear-gradient(115deg, color-mix(in srgb, #f2b81c 18%, transparent) 0 18%, transparent 18%),
+    linear-gradient(245deg, color-mix(in srgb, #5ab0e0 16%, transparent) 0 14%, transparent 14%);
+  background-attachment: fixed;
+}
+html[data-theme="picasso"] #app { z-index: 1; }
+html[data-theme="picasso"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("picasso-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="picasso"] body::after { width: 220px; height: 264px; } }
+html[data-theme="picasso"] #title { font-weight: 800; letter-spacing: .01em; }
+html[data-theme="picasso"] #composer, html[data-theme="picasso"] #card { border-width: 3px; border-radius: 0; }
+html[data-theme="picasso"] #send { background: #f2b81c; color: #14291c; border: 3px solid #14401f; border-radius: 0; clip-path: polygon(0 0, 100% 14%, 86% 100%, 8% 88%); }
+html[data-theme="picasso"] .actions button.primary { background: #8d2f67; color: #f6f0f4; border-color: #14401f; }
+html[data-theme="picasso"] .actions button { border-width: 3px; border-radius: 0; font-weight: 700; }
+html[data-theme="picasso"] { --fire: #f08a24; --fire-2: #8d2f67; --slot-radius: 0px; } /* slot radius matches the composer */
+@media (prefers-color-scheme: dark) { html[data-theme="picasso"] { --fire: #f2b81c; --fire-2: #5ab0e0; } }

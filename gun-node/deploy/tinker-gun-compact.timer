@@ -1,0 +1,10 @@
+# Compact the super node's store weekly, early on Sunday (see tinker-gun-compact.service).
+[Unit]
+Description=Compact the Tinker super node's store weekly
+
+[Timer]
+OnCalendar=Sun 04:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

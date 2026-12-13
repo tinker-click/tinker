@@ -1,0 +1,45 @@
+TINKER DESKTOP MENU BAR - GUEST
+================================
+
+A guest browses the gallery and copies apps; runs, renames and deletes their
+copies; changes settings. No model, so no Edit, App, Share, Tools or Model
+menu.
+
+Source: ui/js/menu.js (built per role) and ui/js/commands/registry.js
+(isAvailable, GUEST_COMMANDS). On macOS the "Tinker.click" app menu comes
+first, Edit holds only Cut/Copy/Paste/Select All, and File has no Exit or Settings (Settings is in the app menu).
+
+File
+ |-- Open my apps...                Ctrl+O
+ |-- Open the Gallery...            Ctrl+G
+ |-- ------------------------------
+ |-- Recent apps                 >  (the last 10 apps opened)
+ |-- ------------------------------
+ |-- Tinker login...                (not with --host-local)
+ |-- Tinker logout                  (not with --host-local)
+ |-- ------------------------------
+ |-- Current theme               >  (one checked item per built-in or own theme; pick only)
+ |-- Settings                       Ctrl+,
+ |-- ------------------------------
+ `-- Exit                           Ctrl+Q
+
+View
+ |-- Toggle full screen             F11
+ |-- Show the app full screen       F10      [app]
+ |-- ------------------------------
+ |-- Layouts...
+ |-- ------------------------------
+ |-- Allowed domains...
+ |-- ------------------------------
+ `-- My account...
+
+Help
+ |-- Show help                      F1
+ |-- Show onboarding
+ |-- Send feedback...
+ |-- ------------------------------
+ |-- Status
+ |-- ------------------------------
+ `-- Check for updates
+
+[app] = greyed out unless an app is on screen.

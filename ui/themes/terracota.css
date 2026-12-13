@@ -1,0 +1,38 @@
+/* Rich Terracota -- from a colour study around #B96247: warm cream stock,
+   deep cocoa ink, terracotta accent, amber highlights, sun-baked glow. */
+html[data-theme="terracota"] {
+  --bg: #f6ece1; --surface: #fcf5ec; --surface-2: #efdfcf; --fg: #3b1f16; --muted: #8a6657; --border: #e3cdb9;
+  --accent: #a95439; --accent-fg: #ffffff; --danger: #b3261e;
+  --shadow: 0 6px 28px rgba(122, 52, 30, .14);
+  --font: "Poppins", "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --serif: "Playfair Display", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --fire: #b96247; --fire-2: #e9a23b;
+  --slot-radius: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="terracota"] {
+    --bg: #2a1410; --surface: #351a14; --surface-2: #43231a; --fg: #f6e6d6; --muted: #c5a18f; --border: #532c20;
+    --accent: #d9805f; --accent-fg: #2a1410; --danger: #ff9a86;
+    --shadow: 0 6px 28px rgba(0, 0, 0, .55);
+    --fire: #d9805f; --fire-2: #f0b04c;
+  }
+}
+/* A warm sun-glow behind the content, like light on a terracotta wall. */
+html[data-theme="terracota"] #app { z-index: 1; }
+html[data-theme="terracota"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(60% 50% at 88% 100%, color-mix(in srgb, #e9a23b 28%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 0% 0%, color-mix(in srgb, #b96247 16%, transparent), transparent 70%);
+}
+html[data-theme="terracota"] #title, html[data-theme="terracota"] h1, html[data-theme="terracota"] h2 {
+  font-family: var(--serif); color: var(--accent); letter-spacing: -.01em;
+}
+html[data-theme="terracota"] #composer { border-radius: 28px; padding-left: 22px; border-width: 1.5px; } /* not 999px: widgets inherit this as --tk-radius */
+html[data-theme="terracota"] #send, html[data-theme="terracota"] .actions button { border-radius: 999px; }
+html[data-theme="terracota"] #card { border-radius: 22px; }
+html[data-theme="terracota"] .choice, html[data-theme="terracota"] #slash,
+html[data-theme="terracota"] #suggest { border-radius: 16px; }
+html[data-theme="terracota"] #send { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="terracota"] .actions button.primary { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="terracota"] :focus-visible { outline: 3px solid color-mix(in srgb, #e9a23b 70%, transparent); outline-offset: 2px; }

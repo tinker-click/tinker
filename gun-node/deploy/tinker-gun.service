@@ -1,0 +1,22 @@
+# The Tinker super node (gun-node/). Install: see gun-node/README.md.
+[Unit]
+Description=Tinker super node (GUN relay for shared app data)
+After=network.target
+
+[Service]
+User=tinkergun
+Group=tinkergun
+WorkingDirectory=/opt/tinker-gun
+EnvironmentFile=/etc/tinker-gun.env
+ExecStart=/usr/bin/node /opt/tinker-gun/gun-node/src/main.js
+Restart=on-failure
+RestartSec=5
+MemoryMax=1G
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/tinker-gun
+
+[Install]
+WantedBy=multi-user.target

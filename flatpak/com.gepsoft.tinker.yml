@@ -1,0 +1,72 @@
+# Flatpak manifest for Tinker.click. Built by scripts/build-linux.sh flatpak.
+#
+# Compiles from source inside the GNOME SDK, so the binary matches the runtime's
+# glibc (a binary built on the host may not start inside the sandbox).
+# The build fetches crates from the network, which is fine for local builds; a
+# Flathub submission needs offline sources instead (flatpak-cargo-generator.py).
+id: com.gepsoft.tinker
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang, for bindgen in whisper-rs-sys.
+  - org.freedesktop.Sdk.Extension.llvm21
+command: tinkerclick
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Sound output, and /dev/snd for MIDI devices (midi.rs, through ALSA).
+  - --socket=pulseaudio
+  - --device=all
+  # Secret Service, for API keys kept in the OS keychain (keyring crate).
+  - --talk-name=org.freedesktop.secrets
+  # Generated apps read and write the user's files (with a permission prompt).
+  - --filesystem=home
+modules:
+  # The tray icon (desktop widgets) loads libayatana-appindicator3 at startup;
+  # the GNOME runtime lacks it. Copied from github.com/flathub/shared-modules.
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+  - name: tinker
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm21/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm21/lib
+      # The SDK's default CFLAGS (-O2, _FORTIFY_SOURCE) reach cc-rs and break
+      # aws-lc-sys: its jitterentropy source must be compiled at -O0.
+      cflags: ''
+      cflags-override: true
+      cxxflags: ''
+      cxxflags-override: true
+      build-args:
+        - --share=network
+      env:
+        CARGO_HOME: /run/build/tinker/cargo
+        LIBCLANG_PATH: /usr/lib/sdk/llvm21/lib
+    build-commands:
+      # tauri/custom-protocol embeds ui/ in the binary, as `tauri build` does.
+      # The SDK's CFLAGS (and their per-target copies) end in -O2, which cc-rs adds after
+      # a crate's own flags; aws-lc-sys builds jitterentropy at -O0 and it #errors otherwise.
+      - unset $(env | sed -n 's/^\(CFLAGS[A-Za-z0-9_]*\)=.*/\1/p'); cargo build --release --locked -p tenkts --features tauri/custom-protocol
+      - install -Dm755 target/release/tinkerclick /app/bin/tinkerclick
+      - install -Dm644 flatpak/com.gepsoft.tinker.desktop /app/share/applications/com.gepsoft.tinker.desktop
+      - install -Dm644 flatpak/com.gepsoft.tinker.metainfo.xml /app/share/metainfo/com.gepsoft.tinker.metainfo.xml
+      - install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/com.gepsoft.tinker.png
+      - install -Dm644 src-tauri/icons/128x128@2x.png /app/share/icons/hicolor/256x256/apps/com.gepsoft.tinker.png
+      - install -Dm644 src-tauri/icons/icon.png /app/share/icons/hicolor/512x512/apps/com.gepsoft.tinker.png
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - target
+          - dist
+          - tmp
+          - eval-out
+          - android
+          - ios
+          - docs
+          - .flatpak-builder

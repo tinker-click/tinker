@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The languages Tinker is in (Strings.kt), for Settings → Apps → Tinker → Language. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="de" />
+    <locale android:name="es" />
+    <locale android:name="fr" />
+    <locale android:name="fr-CA" />
+    <locale android:name="nl" />
+    <locale android:name="pt-BR" />
+    <locale android:name="pt-PT" />
+</locale-config>

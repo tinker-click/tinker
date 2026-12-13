@@ -1,0 +1,41 @@
+/* Tinker.click -- the tinker.click look: warm cream paper, near-black ink, electric
+   blue accent, the thinking orb in the corner. Ported from the "Tinker.click" custom
+   theme (create_theme), as theme.js customCss rendered it. */
+html[data-theme="tinker"] {
+  --bg: #eee9e2; --surface: #ffffff; --surface-2: #e5dfd6; --fg: #121212; --muted: #4b4842; --border: #d5cfc5;
+  --accent: #2b4dff; --accent-fg: #ffffff; --danger: #c8321e;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .08);
+  --font: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--font);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fire: #2b4dff; --fire-2: color-mix(in srgb, #2b4dff 60%, white);
+  --slot-radius: 26px;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="tinker"] {
+    --bg: #0e0e0f; --surface: #171718; --surface-2: #232326; --fg: #eee9e2; --muted: #b3aea6; --border: #34312e;
+    --accent: #7590ff; --accent-fg: #0e0e0f; --danger: #ff7a66;
+    --shadow: 0 4px 24px rgba(0, 0, 0, .6);
+    --fire: #7590ff; --fire-2: color-mix(in srgb, #7590ff 60%, white);
+  }
+}
+html[data-theme="tinker"] #composer, html[data-theme="tinker"] #card,
+html[data-theme="tinker"] .choice, html[data-theme="tinker"] #browser-view { border-radius: 20px; }
+html[data-theme="tinker"] #card input, html[data-theme="tinker"] #card .prompt-edit,
+html[data-theme="tinker"] #browser-url, html[data-theme="tinker"] .lib-list li,
+html[data-theme="tinker"] .diff, html[data-theme="tinker"] .md pre,
+html[data-theme="tinker"] .actions button { border-radius: 14px; }
+html[data-theme="tinker"] #title, html[data-theme="tinker"] h1, html[data-theme="tinker"] h2 { font-family: var(--serif); }
+html[data-theme="tinker"] #send, html[data-theme="tinker"] .actions button.primary { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="tinker"] :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+/* The thinking orb, small and tucked into the bottom-right corner (as /art
+   sets it: -12px in, 45% size). */
+html[data-theme="tinker"] body::after {
+  content: ""; position: fixed; right: -12px; bottom: -12px; box-sizing: border-box; padding: 24px;
+  width: min(560px, 46vw); height: min(340px, 34vh); pointer-events: none; z-index: 0; opacity: .25;
+  background: url("tinker-orb.svg") no-repeat right bottom / contain; background-origin: content-box;
+  transform: scale(.45); transform-origin: right bottom;
+}
+@media (max-width: 960px) {
+  html[data-theme="tinker"] body::after { width: min(300px, 60vw); height: min(180px, 24vh); }
+}

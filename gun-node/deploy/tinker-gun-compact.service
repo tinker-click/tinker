@@ -1,0 +1,24 @@
+# Rebuild the super node's radata/ with only what it still keeps (src/compact.js): the
+# node stops for the few seconds it takes. Started weekly by tinker-gun-compact.timer.
+[Unit]
+Description=Compact the Tinker super node's store
+Conflicts=tinker-gun.service
+After=tinker-gun.service
+
+[Service]
+Type=oneshot
+User=tinkergun
+Group=tinkergun
+WorkingDirectory=/opt/tinker-gun
+EnvironmentFile=/etc/tinker-gun.env
+ExecStart=/usr/bin/node /opt/tinker-gun/gun-node/src/compact.js
+# The store from before: kept one run, in case something went wrong.
+ExecStartPost=/bin/sh -c 'ls -d "$TINKER_GUN_DIR"/radata.before-* | sort | head -n -1 | xargs -r rm -rf'
+# --no-block: tinker-gun conflicts with this unit, which is still stopping here; waiting for that
+# start would cancel it and leave the node down. Runs after a failed compaction too.
+ExecStopPost=+/bin/systemctl --no-block start tinker-gun.service
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/tinker-gun

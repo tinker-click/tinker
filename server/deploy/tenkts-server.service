@@ -1,0 +1,29 @@
+[Unit]
+Description=TenKts library server
+After=network.target
+
+[Service]
+User=tenkts
+Group=tenkts
+ExecStart=/usr/local/bin/tenkts-server
+Environment=TENKTS_SERVER_BIND=127.0.0.1:8787
+Environment=TENKTS_SERVER_DATA=/var/lib/tenkts
+# TENKTS_SERVER_PUBLIC_URL, TENKTS_SERVER_ALLOW and the Google / GitHub client ids and secrets (docs/SERVER.md, step 3);
+# TENKTS_SERVER_SMTP_* and TENKTS_SERVER_MAIL_FROM to send email for people (docs/SERVER.md, Sending email)
+EnvironmentFile=/etc/tenkts/server.env
+Restart=on-failure
+RestartSec=3
+
+# Lock the service down: it only needs its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/tenkts
+
+[Install]
+WantedBy=multi-user.target

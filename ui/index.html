@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tinker.click</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/tasks.css" />
+    <link rel="stylesheet" href="css/windows.css" />
+    <link rel="stylesheet" href="css/orb.css" />
+    <link rel="stylesheet" href="css/rail.css" />
+    <link rel="stylesheet" href="css/browser.css" />
+    <link rel="stylesheet" href="css/choices.css" />
+    <link rel="stylesheet" href="css/dock.css" />
+    <link rel="stylesheet" href="css/replies.css" />
+    <link rel="stylesheet" href="css/menus.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/signin.css" />
+    <link rel="stylesheet" href="css/card-parts.css" />
+    <link rel="stylesheet" href="css/card-lists.css" />
+    <link rel="stylesheet" href="css/card-forms.css" />
+    <link rel="stylesheet" href="css/explorer.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/ratings.css" />
+    <link rel="stylesheet" href="css/publish.css" />
+    <link rel="stylesheet" href="css/groups.css" />
+    <link rel="stylesheet" href="css/onboarding.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+    <link rel="stylesheet" href="css/avatar.css" />
+    <link rel="stylesheet" href="css/coach.css" />
+    <link rel="stylesheet" href="css/feedback.css" />
+    <link rel="stylesheet" href="css/layouts.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <script src="theme.js"></script>
+    <script src="first-start.js"></script>
+    <script src="i18n.js"></script>
+    <script src="locales/en/core.js"></script>
+    <script src="locales/en/messages.js"></script>
+    <script src="locales/en/account.js"></script>
+    <script src="locales/en/settings.js"></script>
+    <script src="locales/en/library.js"></script>
+    <script src="locales/en/publish.js"></script>
+    <script src="locales/en/data.js"></script>
+    <script src="locales/en/help.js"></script>
+    <script src="locales/en/groups.js"></script>
+    <script src="fire.js" defer></script>
+    <!-- In a browser (not Tauri) this stands in for the desktop host; inside the app it does
+         nothing. It must come before app.js, which reads window.__TAURI__ as it evaluates. -->
+    <script src="js/web/tauri-shim.js"></script>
+    <!-- GUN for shared data (ui/js/data/), pinned and copied by scripts/vendor-gun.sh. -->
+    <script src="vendor/gun/gun.js"></script>
+    <script src="vendor/gun/sea.js"></script>
+    <script src="vendor/gun/radix.js"></script>
+    <script src="vendor/gun/radisk.js"></script>
+    <script src="vendor/gun/store.js"></script>
+    <script src="vendor/gun/rindexed.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="booting">
+      <aside id="rail" hidden aria-label="Parked tasks" data-i18n-aria-label="rail.aria">
+        <button type="button" id="rail-new" title="New task (Ctrl+N)" data-i18n-title="rail.new.title" data-i18n="rail.new">＋ New task</button>
+        <div id="rail-list"></div>
+      </aside>
+      <div id="tasks"></div>
+      <h1 id="title"><svg class="wordmark" viewBox="0 0 6783 1766" role="img" aria-label="Tinker Click"><path class="wm-tinker" d="M209 1760V338H0V0H770V338H561V1760ZM827.4 1760V0H1167.4V1760ZM1282.8 1760V0H1644.8L1806.8 843V0H2146.8V1760H1802.8L1626.8 880V1760ZM2278.3 1760V0H2626.3V705L2790.3 0H3144.3L2947.3 806L3185.3 1760H2820.3L2628.3 908V1760ZM3220.7 1760V0H3924.7V340H3578.7V683H3910.7V1014H3578.7V1417H3947.7V1760ZM4039.1 1760V0H4579.1Q4714.1 0 4783.1 61.5Q4852.1 123 4875.6 233.5Q4899.1 344 4899.1 493Q4899.1 637 4862.6 723Q4826.1 809 4725.1 842Q4808.1 859 4841.6 924.5Q4875.1 990 4875.1 1094V1760H4528.1V1071Q4528.1 994 4496.6 975.5Q4465.1 957 4395.1 957V1760ZM4397.1 652H4482.1Q4555.1 652 4555.1 493Q4555.1 390 4539.1 358Q4523.1 326 4479.1 326H4397.1Z"/><path class="wm-click" d="M5230.6 1766.4Q5154.2 1766.4 5107.6 1718.8Q5061 1671.2 5061 1585.6V1260.8Q5061 1158.4 5101.6 1104Q5142.2 1049.6 5233.8 1049.6Q5283.8 1049.6 5322.8 1068Q5361.8 1086.4 5384.2 1123Q5406.6 1159.6 5406.6 1215.2V1336.8H5266.6V1232.8Q5266.6 1201.2 5258.6 1190.2Q5250.6 1179.2 5233.8 1179.2Q5214.2 1179.2 5207.4 1193.4Q5200.6 1207.6 5200.6 1231.2V1583.6Q5200.6 1612.8 5209.2 1624.8Q5217.8 1636.8 5233.8 1636.8Q5251.8 1636.8 5259.2 1622Q5266.6 1607.2 5266.6 1583.6V1456.8H5408.2V1590Q5408.2 1682.8 5361.4 1724.6Q5314.6 1766.4 5230.6 1766.4ZM5471.4 1760V1056H5612.2V1640H5757V1760ZM5807 1760V1056H5943V1760ZM6179.4 1766.4Q6103 1766.4 6056.4 1718.8Q6009.8 1671.2 6009.8 1585.6V1260.8Q6009.8 1158.4 6050.4 1104Q6091 1049.6 6182.6 1049.6Q6232.6 1049.6 6271.6 1068Q6310.6 1086.4 6333 1123Q6355.4 1159.6 6355.4 1215.2V1336.8H6215.4V1232.8Q6215.4 1201.2 6207.4 1190.2Q6199.4 1179.2 6182.6 1179.2Q6163 1179.2 6156.2 1193.4Q6149.4 1207.6 6149.4 1231.2V1583.6Q6149.4 1612.8 6158 1624.8Q6166.6 1636.8 6182.6 1636.8Q6200.6 1636.8 6208 1622Q6215.4 1607.2 6215.4 1583.6V1456.8H6357V1590Q6357 1682.8 6310.2 1724.6Q6263.4 1766.4 6179.4 1766.4ZM6420.2 1760V1056H6559.4V1338L6625 1056H6766.6L6687.8 1378.4L6783 1760H6637L6560.2 1419.2V1760Z"/></svg></h1>
+
+      <main id="stage" aria-live="polite">
+        <div id="thinker" aria-hidden="true">
+          <canvas id="fire" width="440" height="440"></canvas>
+        </div>
+        <div id="remark"></div>
+        <button type="button" id="peek" hidden><svg data-sf="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="composer.peek">Continue processing but let me see the application</span></button>
+        <section id="browser" hidden aria-label="Browser" data-i18n-aria-label="browser.aria">
+          <div class="browser-bar">
+            <button type="button" data-nav="back" title="Back" aria-label="Back" data-i18n-title="browser.back" data-i18n-aria-label="browser.back"><span data-sf="chevron.backward" aria-hidden="true">←</span></button>
+            <button type="button" data-nav="forward" title="Forward" aria-label="Forward" data-i18n-title="browser.forward" data-i18n-aria-label="browser.forward"><span data-sf="chevron.forward" aria-hidden="true">→</span></button>
+            <button type="button" data-nav="reload" title="Reload" aria-label="Reload" data-i18n-title="browser.reload" data-i18n-aria-label="browser.reload"><span data-sf="arrow.clockwise" aria-hidden="true">↻</span></button>
+            <form id="browser-form" autocomplete="off">
+              <input id="browser-url" spellcheck="false" placeholder="Address or search" aria-label="Address" data-i18n-placeholder="browser.address.placeholder" data-i18n-aria-label="browser.address" />
+            </form>
+            <button type="button" id="browser-close" title="Close browser" aria-label="Close browser" data-i18n-title="browser.close" data-i18n-aria-label="browser.close"><span data-sf="xmark" aria-hidden="true">✕</span> <span data-i18n="browser.close.label">Close</span></button>
+          </div>
+          <div id="browser-view"></div>
+        </section>
+      </main>
+
+      <div id="dock">
+        <div id="caption" hidden>
+          <span class="spinner" role="button" aria-expanded="false" title="Show what the model is saying" aria-label="Show what the model is saying" data-i18n-title="chatter.title" data-i18n-aria-label="chatter.title"></span>
+          <span class="activity"></span>
+          <div class="text"></div>
+        </div>
+        <div id="chatter" hidden></div>
+        <div class="composer-wrap">
+          <ul id="slash" role="listbox" hidden></ul>
+          <ul id="suggest" role="listbox" hidden></ul>
+          <ul id="cmdmenu" role="listbox" hidden></ul>
+          <div id="panelmenu" role="menu" hidden></div>
+          <div id="sharemenu" role="menu" hidden></div>
+          <form id="composer" autocomplete="off">
+            <button id="menu-btn" type="button" aria-label="Commands" aria-haspopup="listbox" aria-expanded="false" title="Commands" data-i18n-aria-label="menu.aria" data-i18n-title="menu.aria">
+              <svg data-sf="line.3.horizontal" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+            <textarea id="input" rows="1" placeholder="Make something new today…" aria-label="Message" data-i18n-placeholder="composer.placeholder" data-i18n-aria-label="composer.aria" autofocus></textarea>
+            <button id="share" type="button" hidden aria-haspopup="menu" aria-expanded="false">
+              <svg data-sf="square.and.arrow.up" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
+            </button>
+            <button id="send" type="submit" aria-label="Send" data-i18n-aria-label="composer.send" disabled>
+              <svg class="icon-send" data-sf="arrow.up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+              <svg class="icon-stop" data-sf="stop.fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /></svg>
+            </button>
+          </form>
+          <div id="appbox">
+            <button type="button" id="appprompts" hidden title="This app's prompts" aria-label="This app's prompts" data-i18n-title="appprompts.title" data-i18n-aria-label="appprompts.title">
+              <svg data-sf="doc.text" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
+            </button>
+            <button type="button" id="askchat" hidden title="Ask a question" aria-label="Ask a question" data-i18n-title="chat.heading" data-i18n-aria-label="chat.heading">
+              <svg data-sf="questionmark.bubble" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5z" /><path d="M10.2 9.4a2 2 0 1 1 2.6 1.9c-.5.2-.8.6-.8 1.1v.4" /><path d="M12 15.2v.1" /></svg>
+            </button>
+            <button type="button" id="present" hidden title="Show the app full screen (F10)" aria-label="Full screen app" data-i18n-title="present.title" data-i18n-aria-label="present.aria">
+              <svg data-sf="arrow.up.left.and.arrow.down.right" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+            </button>
+            <button type="button" id="pause" hidden title="Set this task aside and start a new one (Ctrl+N)" aria-label="Set this task aside and start a new one (Ctrl+N)" data-i18n-title="pause.title" data-i18n-aria-label="pause.title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7v-4h11V9H10z" /></svg>
+            </button>
+            <button type="button" id="closeapp" hidden title="Close the app (Ctrl+W)" aria-label="Close the app" data-i18n-title="closeapp.title" data-i18n-aria-label="closeapp.title">
+              <svg data-sf="xmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="meta">
+          <span class="meta-left">
+            <span id="rate" hidden>
+              <span class="rate-label"></span>
+              <span class="rate-pick" role="radiogroup"></span>
+              <span class="rate-avg"></span>
+              <button type="button" class="rate-comment link"></button>
+              <span class="rate-by" hidden><span class="rate-by-label"></span> <button type="button" class="rate-author link"></button></span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="unpresent" hidden title="Exit full screen (Esc)" aria-label="Exit full screen" data-i18n-title="unpresent.title" data-i18n-aria-label="unpresent.aria">
+      <svg data-sf="arrow.down.right.and.arrow.up.left" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
+    </button>
+
+    <div id="overlay" hidden>
+      <div id="card" role="dialog" aria-modal="true"></div>
+    </div>
+  </body>
+</html>

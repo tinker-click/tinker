@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+<title>Loan Calculator</title>
+<style>
+  .tk-app { gap: 20px; }
+  .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .tk-field input[type="range"] { width: 100%; accent-color: var(--tk-accent); }
+  .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { padding: 14px 16px; }
+  .stat .tk-big { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--tk-muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  canvas { width: 100%; height: 240px; display: block; }
+  .tip { position: fixed; pointer-events: none; padding: 6px 10px; font-size: 12px; border-radius: 8px;
+    background: var(--tk-surface); border: var(--tk-border-width) solid var(--tk-border); box-shadow: var(--tk-shadow); }
+  .tip[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="tk-app">
+  <div class="inputs">
+    <label class="tk-field">Amount <span class="val" id="amountV"></span>
+      <input type="range" id="amount" min="5000" max="1000000" step="5000" value="250000"></label>
+    <label class="tk-field">Interest rate <span class="val" id="rateV"></span>
+      <input type="range" id="rate" min="0.5" max="12" step="0.05" value="4.5"></label>
+    <label class="tk-field">Term <span class="val" id="yearsV"></span>
+      <input type="range" id="years" min="1" max="40" step="1" value="25"></label>
+  </div>
+  <div class="stats">
+    <div class="tk-card stat"><div class="tk-muted">Monthly payment</div><div class="tk-big" id="monthly"></div></div>
+    <div class="tk-card stat"><div class="tk-muted">Total interest</div><div class="tk-big" id="interest"></div></div>
+    <div class="tk-card stat"><div class="tk-muted">Total paid</div><div class="tk-big" id="total"></div></div>
+  </div>
+  <div class="tk-card">
+    <div class="tk-row" style="justify-content:space-between;margin-bottom:10px">
+      <strong>Balance over time</strong>
+      <span class="legend"><span><i id="lp"></i>Principal paid</span><span><i id="li"></i>Interest paid</span><span><i id="lb"></i>Balance</span></span>
+    </div>
+    <canvas id="chart"></canvas>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money2 = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" });
+const compact = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
+let rows = [];
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function compute() {
+  const P = +$("amount").value, r = +$("rate").value / 100 / 12, n = +$("years").value * 12;
+  const pay = r ? (P * r) / (1 - Math.pow(1 + r, -n)) : P / n;
+  rows = [{ year: 0, balance: P, principal: 0, interest: 0 }];
+  let bal = P, paidP = 0, paidI = 0;
+  for (let m = 1; m <= n; m++) {
+    const i = bal * r, p = pay - i;
+    bal = Math.max(0, bal - p); paidP += p; paidI += i;
+    if (m % 12 === 0) rows.push({ year: m / 12, balance: bal, principal: paidP, interest: paidI });
+  }
+  $("amountV").textContent = money.format(P);
+  $("rateV").textContent = (+$("rate").value).toFixed(2) + "%";
+  $("yearsV").textContent = $("years").value + " years";
+  $("monthly").textContent = money2.format(pay);
+  $("interest").textContent = money.format(paidI);
+  $("total").textContent = money.format(P + paidI);
+  draw();
+}
+
+function draw() {
+  const cv = $("chart"), dpr = devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const accent = css("--tk-accent"), muted = css("--tk-muted"), border = css("--tk-border"), fg = css("--tk-fg");
+  const colI = "#e0a43a";
+  $("lp").style.background = accent; $("li").style.background = colI; $("lb").style.background = fg;
+  const pad = { l: 56, r: 10, t: 8, b: 24 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+  const max = Math.max(...rows.map((d) => d.principal + d.interest), rows[0].balance) * 1.05;
+  const X = (y) => pad.l + (y / rows.at(-1).year) * cw, Y = (v) => pad.t + ch - (v / max) * ch;
+  ctx.font = "11px " + css("--tk-font"); ctx.fillStyle = muted; ctx.strokeStyle = border; ctx.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const v = (max / 4) * k, y = Y(v);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.textAlign = "right"; ctx.fillText(compact.format(v), pad.l - 6, y + 4);
+  }
+  const step = Math.ceil(rows.length / 8);
+  ctx.textAlign = "center";
+  const lastI = rows.length - 1;
+  rows.forEach((d, i) => {
+    // Every few years, and the final year unless it would crowd the label before it.
+    if (i % step === 0 ? lastI - i >= step / 2 || i === lastI : i === lastI) ctx.fillText("Y" + d.year, X(d.year), h - 6);
+  });
+  const area = (f, color) => {
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+    rows.forEach((d) => ctx.lineTo(X(d.year), Y(f(d))));
+    ctx.lineTo(X(rows.at(-1).year), Y(0)); ctx.closePath();
+    ctx.globalAlpha = 0.8; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1;
+  };
+  area((d) => d.principal + d.interest, colI);
+  area((d) => d.principal, accent);
+  ctx.beginPath(); rows.forEach((d, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, X(d.year), Y(d.balance)));
+  ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.stroke();
+  draw.X = X; draw.pad = pad; draw.cw = cw;
+}
+
+tk.on($("chart"), "pointermove", (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const year = Math.round(((e.clientX - r.left - draw.pad.l) / draw.cw) * rows.at(-1).year);
+  const d = rows[tk.clamp(year, 0, rows.length - 1)];
+  const tip = $("tip");
+  tip.hidden = false;
+  tip.textContent = `Year ${d.year} · balance ${money.format(d.balance)} · interest so far ${money.format(d.interest)}`;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = e.clientY - 36 + "px";
+}, "showing a year");
+$("chart").addEventListener("pointerleave", () => ($("tip").hidden = true));
+for (const id of ["amount", "rate", "years"]) tk.on($(id), "input", compute, "recalculating");
+addEventListener("resize", tk.debounce(tk.safe("redrawing the chart", draw), 80));
+addEventListener("tinker-theme", tk.safe("redrawing the chart", draw));
+tk.safe("starting up", compute)();
+</script>
+</body>
+</html>

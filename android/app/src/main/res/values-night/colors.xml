@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The wordmark's colours (scripts/brand-wordmark.py). -->
+<resources>
+    <color name="wordmark_tinker">#EEE9E2</color>
+    <color name="wordmark_click">#7590FF</color>
+</resources>

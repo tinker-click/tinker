@@ -1,0 +1,172 @@
+/* Parts of overlay cards: lists, details, action buttons, /help. */
+.list { list-style: none; margin: 0; padding: 0; overflow: auto; max-height: 50vh; }
+.list li .label { flex: 1; }
+.list li .check { color: var(--accent); }
+.list li .swatch { flex: none; align-self: center; width: 56px; height: 24px; }
+.list li .remove { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-size: 14px; line-height: 1; padding: 4px 8px; border-radius: 6px; }
+.list li .remove:hover, .list li .remove:focus-visible { color: var(--danger); background: var(--surface); }
+#card pre.detail {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 13px/1.5 var(--mono);
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+#card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+#card dt { color: var(--muted); }
+#card dd { margin: 0; word-break: break-all; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.actions button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+.actions button:hover { background: var(--surface-2); }
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.actions button.primary:hover { filter: brightness(1.05); }
+.actions .action-link { margin-right: auto; align-self: center; color: var(--accent); text-decoration: underline; cursor: pointer; }
+#card:focus { outline: none; }
+#card.wide { width: min(1240px, 100%); }
+/* View source: the line numbers and the code scroll together; the numbers stay put when it scrolls sideways. */
+/* The card fills the window but for the overlay's margin, and follows it when the window is resized: the code (and
+   the explanation) take whatever height the title and buttons leave. */
+#card.view-source { width: 100%; height: calc(100vh - 32px); overflow: hidden; }
+#card.view-source .source { position: relative; display: flex; align-items: flex-start; height: 100%; overflow: auto; background: var(--surface-2); border-radius: 10px; }
+/* The lines an explanation's "Lines 12–40" points at, marked for a moment (it scrolls with the code). */
+#card.view-source .line-mark { position: absolute; z-index: 2; left: 0; min-width: 100%; pointer-events: none; background: color-mix(in srgb, var(--accent) 20%, transparent); transition: opacity .6s; }
+#card.view-source .line-mark.fading { opacity: 0; }
+#card.view-source .source pre { margin: 0; padding: 12px 14px; white-space: pre; font: 12.5px/1.5 var(--mono); }
+#card.view-source .source .gutter { position: sticky; left: 0; flex: none; padding-right: 10px; z-index: 1; text-align: right; color: color-mix(in srgb, var(--muted) 75%, var(--surface-2)); background: var(--surface-2); border-right: 1px solid var(--border); user-select: none; }
+#card.view-source .source .code { flex: 1; padding-left: 12px; }
+/* Find, at the top beside the title: the box, how many matches, and its button. Matches are CSS highlights
+   (ui/js/core/find.js), the current one stronger. */
+#card.view-source .source-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+#card.view-source .source-head > :first-child { flex: 1 1 240px; min-width: 0; }
+#card.view-source .find { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+#card.view-source .find .find-q { width: min(260px, 30vw); padding: 7px 10px; }
+/* Replace, beside Find (on a line of its own when the window is narrow). */
+#card.view-source .find .replace:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
+#card.view-source .find .find-r { width: min(200px, 24vw); padding: 7px 10px; }
+#card.view-source .find-count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#card.view-source .find-count.none { color: var(--danger, #c0392b); }
+/* No search, no count: the box and its buttons sit together. */
+#card.view-source .find-count:empty { display: none; }
+::highlight(find-all) { background-color: color-mix(in srgb, var(--accent) 28%, transparent); }
+::highlight(find-current) { background-color: var(--accent); color: var(--accent-fg, #fff); }
+/* The code is edited in place: no focus ring around it, and it fills the pane so a click below the last line lands in it. */
+#card.view-source .source .code[contenteditable] { align-self: stretch; min-height: 100%; outline: none; caret-color: var(--fg); }
+/* Explain: the code and the explanation side by side, each scrolling on its own; one above the other when narrow. */
+#card.view-source .source-split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 12px; }
+#card.view-source.explaining .source-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#card.view-source .explanation { height: 100%; overflow: auto; padding: 4px 16px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; line-height: 1.6; }
+#card.view-source .explanation p { margin: 12px 0; }
+#card.view-source .explanation code { font: 12.5px var(--mono); padding: 1px 4px; border-radius: 4px; background: var(--surface-2); }
+#card.view-source .explanation .lines { cursor: pointer; color: var(--accent); }
+#card.view-source .explanation .lines:hover { text-decoration: underline; }
+#card.view-source .explanation.thinking { color: var(--muted); padding-top: 14px; animation: source-pulse 1.4s ease-in-out infinite; }
+#card.view-source .explanation.failed { color: var(--danger, #c0392b); padding-top: 14px; }
+@keyframes source-pulse { 50% { opacity: .5; } }
+/* While it is written: a blinking caret after the last word. */
+#card.view-source .explanation.streaming > :last-child::after { content: "▍"; margin-left: 2px; color: var(--accent); animation: source-caret 1s steps(1) infinite; }
+@keyframes source-caret { 50% { opacity: 0; } }
+#card.view-source .actions .explain { margin-right: auto; }
+/* A picker that ticks several (Export apps): "Select all" sits apart, on the left. */
+#card .actions button.all { margin-right: auto; }
+#card.picker-multi { width: min(820px, 100%); }
+#card.picker-multi .list li { align-items: center; }
+#card.picker-multi .list li input[type=checkbox] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#card.picker-multi .list li .label { flex: 0 1 34%; min-width: 0; }
+#card.picker-multi .list li .detail { flex: 1; min-width: 0; }
+#card.picker-multi .list li .check { display: none; }
+#card.view-source .actions .explain[aria-pressed="true"] { background: var(--surface-2); }
+@media (max-width: 760px) {
+  #card.view-source.explaining .source-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* Code colors: fixed hues mixed with the theme's text color, so they read on light and dark themes alike. */
+#card.view-source .hl-tag { color: color-mix(in srgb, #2563eb 70%, var(--fg)); }
+:is(#card.view-source, .plog-text) .hl-attr { color: color-mix(in srgb, #9333ea 65%, var(--fg)); }
+:is(#card.view-source, .plog-text) .hl-string { color: color-mix(in srgb, #16a34a 70%, var(--fg)); }
+:is(#card.view-source, .plog-text) :is(.hl-number, .hl-literal) { color: color-mix(in srgb, #d97706 75%, var(--fg)); }
+#card.view-source .hl-keyword { color: color-mix(in srgb, #db2777 70%, var(--fg)); }
+#card.view-source .hl-fn { color: color-mix(in srgb, #0891b2 70%, var(--fg)); }
+#card.view-source .hl-comment, #card.view-source .hl-meta { color: var(--muted); font-style: italic; }
+:is(#card.view-source, .plog-text) .hl-punct { color: var(--muted); }
+/* The same colors on the code as CSS highlights (highlight.js's paintCode), which keep it fast to edit; no italics there. */
+#card.view-source .code::highlight(hl-tag) { color: color-mix(in srgb, #2563eb 70%, var(--fg)); }
+#card.view-source .code::highlight(hl-attr) { color: color-mix(in srgb, #9333ea 65%, var(--fg)); }
+#card.view-source .code::highlight(hl-string) { color: color-mix(in srgb, #16a34a 70%, var(--fg)); }
+#card.view-source .code::highlight(hl-number), #card.view-source .code::highlight(hl-literal) { color: color-mix(in srgb, #d97706 75%, var(--fg)); }
+#card.view-source .code::highlight(hl-keyword) { color: color-mix(in srgb, #db2777 70%, var(--fg)); }
+#card.view-source .code::highlight(hl-fn) { color: color-mix(in srgb, #0891b2 70%, var(--fg)); }
+#card.view-source .code::highlight(hl-comment), #card.view-source .code::highlight(hl-meta), #card.view-source .code::highlight(hl-punct) { color: var(--muted); }
+#card .help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 56px; padding: 8px 4px; overflow-y: auto; min-height: 0; align-content: start; }
+#card .help section { min-width: 0; }
+#card .help h3 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+#card .help dl { gap: 12px 18px; }
+#card .help dd { word-break: normal; }
+#card .help .keys-sec { grid-column: 1 / -1; }
+#card .help .keys { grid-template-columns: auto 1fr auto 1fr; gap: 14px 24px; }
+/* /model-tools: one column, group by group, a switch in front of each tool. */
+#card.model-tools-card { width: min(640px, 100%); }
+#card .model-tools { display: flex; flex-direction: column; gap: 28px; padding: 8px 4px; overflow-y: auto; min-height: 0; }
+#card .model-tools h3 { margin: 0 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+#card .model-tools ul { list-style: none; margin: 0; padding: 0; }
+#card .model-tools li { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; }
+#card .model-tools li > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#card .model-tools code { font-size: 13px; }
+#card .model-tools .note { margin: 0; }
+#card .model-tools .danger { color: var(--danger); }
+/* The review cards: what the prompt clarifier said of each tool or part. */
+#card .model-tools .said { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#card .switch { appearance: none; flex: none; position: relative; width: 34px; height: 20px; margin: 1px 0 0; border-radius: 10px; background: var(--border); cursor: pointer; transition: background .15s; }
+#card .switch::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform .15s; }
+#card .switch:checked { background: var(--accent); }
+#card .switch:checked::before { transform: translateX(14px); }
+#card .switch:indeterminate { background: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+#card .switch:indeterminate::before { transform: translateX(7px); }
+#card .model-tools h3 { display: flex; align-items: center; gap: 14px; }
+#card .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1000px) {
+  #card .help { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  #card .help { grid-template-columns: 1fr; }
+  #card .help .keys { grid-template-columns: auto 1fr; }
+}
+
+/* /status: sections of rows, spaced out. */
+#card.status-card { width: min(720px, 100%); gap: 24px; padding: 32px 36px; }
+#card .status { display: grid; gap: 28px; overflow-y: auto; min-height: 0; }
+#card .status h3 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+#card .status dl { grid-template-columns: 140px 1fr; gap: 12px 24px; font-size: 14px; line-height: 1.4; }
+#card .status dd { word-break: break-word; }
+@media (max-width: 560px) {
+  #card.status-card { padding: 22px 20px; }
+  #card .status dl { grid-template-columns: 1fr; gap: 2px; }
+  #card .status dd { margin-bottom: 10px; }
+}
+
+/* Icon-only buttons: the show-password eye in a field, the reload and folder buttons of /connectors. */
+#card .icon-btn { display: inline-flex; padding: 2px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 6px; }
+#card .icon-btn:hover:not(:disabled) { color: var(--accent); }
+#card .icon-btn:focus-visible { color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+#card .icon-btn:disabled { opacity: 0.4; cursor: default; }
+#card .conn-where { margin: 0; } /* the path labels the list below it, so it hugs the list */
+.icon-btns { display: flex; gap: 6px; }
+#card .icon-btns .icon-btn { padding: 6px; }
+#card .icon-btns .icon-btn:hover:not(:disabled) { background: var(--surface-2); }
+/* An instant tooltip for an icon-only button: the text in data-tip sits above the button, left-aligned, so a bottom row never clips it. */
+#card .icon-btn[data-tip] { position: relative; }
+#card .icon-btn[data-tip]::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 6px); padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--fg); font-size: 12px; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; z-index: 1; }
+#card .icon-btn[data-tip]:hover::after, #card .icon-btn[data-tip]:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #card .icon-btn[data-tip]::after, #card .switch, #card .switch::before { transition: none; } }
+/* The eye sits inside the field's right edge; the input keeps room for it. */
+.pw-wrap { position: relative; display: block; }
+#card .pw-wrap input.text { display: block; padding-right: 40px; }
+#card .pw-wrap .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 4px; }

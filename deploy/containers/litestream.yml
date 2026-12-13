@@ -1,0 +1,19 @@
+# Litestream: every change to tinker.sqlite, sent to R2 (or any S3) within seconds.
+# The values come from litestream.env. To restore onto a new machine, before starting `api`:
+#
+#   docker compose run --rm litestream restore -o /var/lib/tenkts/tinker.sqlite /var/lib/tenkts/tinker.sqlite
+#
+# The key that seals the model logins (`model-logins.key` beside the database, or
+# TENKTS_SERVER_SECRET) is not in the replica: keep it with the other secrets, or the API keys
+# of the model logins cannot be opened after a restore.
+dbs:
+  - path: /var/lib/tenkts/tinker.sqlite
+    replicas:
+      - type: s3
+        endpoint: ${LITESTREAM_ENDPOINT}
+        bucket: ${LITESTREAM_BUCKET}
+        path: tinker.sqlite
+        region: auto
+        access-key-id: ${LITESTREAM_ACCESS_KEY_ID}
+        secret-access-key: ${LITESTREAM_SECRET_ACCESS_KEY}
+        retention: 336h

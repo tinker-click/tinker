@@ -1,0 +1,56 @@
+# The speech models the Speech card (/speech) offers. None is shipped: each is
+# downloaded from `url` and must have exactly `size` bytes and this `sha256`
+# (both from the LFS pointer of the file at that commit). `url` is pinned to a
+# commit of ggerganov/whisper.cpp on Hugging Face, never `main`, so the file
+# never changes under the checksum. Whisper is OpenAI's, under the MIT license.
+# `languages` is "multilingual" or "en" (English only).
+
+[[model]]
+id = "whisper-tiny"
+name = "Whisper Tiny"
+about = "The smallest: quick on any device, fine for clear speech, many languages."
+size = 32152673
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin"
+sha256 = "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+license = "MIT"
+languages = "multilingual"
+
+[[model]]
+id = "whisper-base"
+name = "Whisper Base"
+about = "A good balance of speed and accuracy, many languages."
+size = 59707625
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base-q5_1.bin"
+sha256 = "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+license = "MIT"
+languages = "multilingual"
+
+[[model]]
+id = "whisper-small"
+name = "Whisper Small"
+about = "The most accurate on offer, and slower; best on a recent computer or phone."
+size = 190085487
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin"
+sha256 = "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+license = "MIT"
+languages = "multilingual"
+
+[[model]]
+id = "whisper-tiny-en"
+name = "Whisper Tiny (English)"
+about = "Tiny and English only: a little more accurate in English than the multilingual one."
+size = 32166155
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en-q5_1.bin"
+sha256 = "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b"
+license = "MIT"
+languages = "en"
+
+[[model]]
+id = "whisper-base-en"
+name = "Whisper Base (English)"
+about = "Base size and English only: the best choice for English at a small download."
+size = 59721011
+url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en-q5_1.bin"
+sha256 = "4baf70dd0d7c4247ba2b81fafd9c01005ac77c2f9ef064e00dcf195d0e2fdd2f"
+license = "MIT"
+languages = "en"

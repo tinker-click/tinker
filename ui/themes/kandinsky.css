@@ -1,0 +1,28 @@
+/* Kandinsky -- ink and watercolour on cream paper: black lines, vermilion, violet, blue and yellow. */
+html[data-theme="kandinsky"] {
+  --bg: #f4ead3; --surface: #faf3e0; --surface-2: #ece0c3; --fg: #1d1b1a; --muted: #6f655a; --border: #1d1b1a;
+  --accent: #c83b26; --accent-fg: #faf3e0; --danger: #b8372f; --shadow: none;
+  --font: "Futura", "Century Gothic", "Jost", "Segoe UI", system-ui, sans-serif;
+  --serif: "Futura", "Century Gothic", "Jost", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="kandinsky"] {
+    --bg: #1b1917; --surface: #242120; --surface-2: #2e2a28; --fg: #f4ead3; --muted: #aaa093; --border: #f4ead3;
+    --accent: #e8b62c; --accent-fg: #1b1917; --danger: #ee8a7f;
+  }
+  html[data-theme="kandinsky"] body::after { opacity: .7; }
+}
+html[data-theme="kandinsky"] #app { z-index: 1; }
+html[data-theme="kandinsky"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("kandinsky-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="kandinsky"] body::after { width: 220px; height: 264px; } }
+html[data-theme="kandinsky"] #title { font-weight: 700; letter-spacing: .02em; }
+html[data-theme="kandinsky"] #composer, html[data-theme="kandinsky"] #card { border-width: 2px; border-radius: 0; }
+html[data-theme="kandinsky"] #send { background: #e8b62c; color: #1d1b1a; border: 2px solid #1d1b1a; border-radius: 50%; }
+html[data-theme="kandinsky"] .actions button.primary { background: #d8452f; color: #faf3e0; border-color: #1d1b1a; }
+html[data-theme="kandinsky"] .actions button { border-width: 2px; border-radius: 0; font-weight: 600; }
+html[data-theme="kandinsky"] { --fire: #d8452f; --fire-2: #4a7fc0; }
+@media (prefers-color-scheme: dark) { html[data-theme="kandinsky"] { --fire: #e8b62c; --fire-2: #8a7ac0; } }
+html[data-theme="kandinsky"] { --slot-radius: 0px; } /* matches the composer */

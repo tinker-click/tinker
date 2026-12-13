@@ -1,0 +1,75 @@
+/* The Groups menu's cards (ui/js/commands/groups.js). The forms reuse #card.send-app, the
+   lists .lib-list and the Inbox's rows, the gallery the .dlist tiles of the Gallery. */
+
+/* My groups: each group with its tile, who made it and how many are in it. */
+#card.groups .groups-list li { cursor: pointer; }
+#card.groups .groups-list .tile,
+#card.inbox .ginbox-list .tile { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 18px; }
+#card.groups .groups-acts { flex: none; display: flex; align-items: center; gap: 8px; }
+#card.groups .groups-badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#card.groups .actions .waiting { margin-right: auto; }
+
+/* One group: its head (name, who made it, members and the owner's tools), then chat | gallery. */
+/* Nearly the whole window, at a fixed height, so the chat and the gallery get the room. */
+#card.group { width: min(1680px, 100%); height: calc(100vh - 32px); max-height: none; display: flex; flex-direction: column; overflow: hidden; }
+#card.group .group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#card.group .group-head h2 { overflow-wrap: anywhere; }
+#card.group .group-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+#card.group .group-tools button { padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--fg); font-size: 13px; cursor: pointer; }
+#card.group .group-tools button:hover { border-color: var(--accent); }
+#card.group .group-tools .del:hover, #card.group .group-tools .del.armed { color: #fff; background: #c0392b; border-color: #c0392b; }
+#card.group .group-members { flex: none; max-height: 30vh; overflow: auto; border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+#card.group .group-members[hidden] { display: none; }
+#card.group .members-list li.pending .t { color: var(--muted); }
+#card.group .member-acts { flex: none; display: flex; gap: 8px; }
+#card.group .members-list .del { opacity: 1; }
+#card.group .group-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr); gap: 16px; }
+#card.group .group-body h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+#card.group .group-chat, #card.group .group-gallery { min-height: 420px; display: flex; flex-direction: column; min-width: 0; }
+#card.group .chat-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+#card.group .chat-pane > .note { margin: auto; padding: 16px; text-align: center; }
+#card.group .gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#card.group .gallery-head h3 { margin: 0; }
+#card.group .gallery-head .share-app { padding: 5px 12px; border: 1px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font-size: 13px; cursor: pointer; }
+#card.group .group-gallery .dlist { flex: 1; min-height: 0; overflow: auto; margin-top: 8px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+#card.group .group-gallery .dlist li { cursor: pointer; }
+#card.group .group-gallery .dlist .tile { display: grid; place-items: center; color: #fff; font-weight: 600; }
+#card.group .group-gallery .dlist li .del.armed { color: #fff; background: #c0392b; opacity: 1; }
+@media (max-width: 760px) {
+  #card.group .group-body { grid-template-columns: minmax(0, 1fr); }
+  #card.group { height: auto; max-height: calc(100vh - 32px); overflow-y: auto; }
+  #card.group .group-chat { min-height: 380px; }
+}
+
+/* The Inbox's Groups section and the Invitations card: Block, Refuse and Accept (or Let in). */
+#card.inbox .ginbox-sec h3, #card.inbox .apps-h { margin: 6px 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+#card.inbox .ginbox-sec[hidden], #card.inbox .apps-h[hidden] { display: none; }
+#card.inbox .ginbox-list .del.armed { color: #fff; background: #c0392b; }
+#card.inbox li.answered .t { color: var(--muted); }
+
+/* What became of each address of an invitation. */
+#card.group-invited li.outcome .p { color: var(--muted); }
+#card.group-invited li.outcome.invalid .p, #card.group-invited li.outcome.full .p,
+#card.group-invited li.outcome.not_emailed .p, #card.group-invited li.outcome.no_mail .p { color: var(--danger, #c0392b); }
+
+/* Blocked people. */
+#card.blocked li .open { flex: none; opacity: 1; }
+#card.new-group .sub.small { margin: -6px 0 0; font-size: 12px; }
+#card.new-group label.send-field[hidden] { display: none; }
+
+/* A group's chat (ui/js/data/group-chat.js): days, messages (yours on the right), and the box to write in. */
+#card.group .chat-pane.chat-live { background: var(--bg); }
+#card.group .chat-log { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+#card.group .chat-day { align-self: center; margin: 10px 0 4px; padding: 2px 10px; border-radius: 999px; font-size: 12px; color: var(--muted); background: var(--surface-2); }
+#card.group .chat-msg { align-self: flex-start; max-width: 82%; display: flex; flex-direction: column; padding: 6px 10px 4px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); }
+#card.group .chat-msg.mine { align-self: flex-end; border-radius: 12px 12px 4px 12px; background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+#card.group .chat-who { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 1px; }
+#card.group .chat-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+#card.group .chat-at { align-self: flex-end; font-size: 11px; color: var(--muted); margin-top: 1px; }
+#card.group .chat-state { margin: 0; padding: 6px 12px; font-size: 13px; }
+#card.group .chat-state[hidden] { display: none; }
+#card.group .chat-form { display: flex; gap: 8px; align-items: flex-end; padding: 8px; border-top: 1px solid var(--border); }
+#card.group .chat-input { flex: 1; resize: none; min-height: 36px; max-height: 140px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-size: 14px; line-height: 1.4; }
+#card.group .chat-input:focus { outline: none; border-color: var(--accent); }
+#card.group .chat-send { flex: none; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: var(--accent-fg, #fff); font-size: 14px; cursor: pointer; }
+#card.group .chat-send:disabled, #card.group .chat-input:disabled { opacity: 0.5; cursor: default; }

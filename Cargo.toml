@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["core", "ffi", "src-tauri", "store", "server", "tui", "eval", "site-tui"]
+exclude = ["vendor/whisper-rs-sys"]
+
+# Cross compiling from Windows: see vendor/README.md.
+[patch.crates-io]
+whisper-rs-sys = { path = "vendor/whisper-rs-sys" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

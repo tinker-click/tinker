@@ -1,0 +1,4 @@
+# Fixing errors
+
+Make failures reportable so Tinker can repair the app automatically. Uncaught errors and unhandled promise rejections are reported on their own. Anything you catch yourself is not, so in every `catch` (and `.catch`) that handles an unexpected failure (a bug, a bad response shape, a failed `tinker.*` or connector call, a parse error) call `tinker.reportError(err, "what the app was doing")` and also show the user a short, calm message in the interface. Do not report expected outcomes: the user denying a permission, an empty result, validation of what the user typed, or a network service being offline. Never swallow an error with an empty `catch`. Wrap each top-level entry point (startup, button handlers, timers) so a failure there reaches `reportError` with a short description of that step.
+

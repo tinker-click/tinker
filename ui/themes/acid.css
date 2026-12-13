@@ -1,0 +1,46 @@
+/* Acid -- a screen print: grey stock, black ink, one acid chartreuse, halftone and a tulip. */
+html[data-theme="acid"] {
+  --bg: #e7e6e1; --surface: #efeeea; --surface-2: #dddcd6; --fg: #161616; --muted: #62625e; --border: #161616;
+  --accent: #161616; --accent-fg: #c9d22b; --danger: #c0392b; --shadow: none;
+  --serif: "Bebas Neue", "League Gothic", "Oswald", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="acid"] {
+    --bg: #121212; --surface: #1a1a1a; --surface-2: #222222; --fg: #ecebe6; --muted: #9a9a94; --border: #ecebe6;
+    --accent: #d4dd35; --accent-fg: #121212; --danger: #ff7a6b;
+  }
+  html[data-theme="acid"] body::after { filter: invert(1) hue-rotate(180deg); opacity: .8; }
+}
+html[data-theme="acid"] #app { z-index: 1; }
+html[data-theme="acid"] body {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--fg) 70%, transparent) 1.2px, transparent 1.6px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--fg) 2%, transparent) 0 1px, transparent 1px 3px);
+  background-size: 7px 7px, auto; background-attachment: fixed;
+}
+html[data-theme="acid"] body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 260px 200px at 0 0, transparent 0, var(--bg) 100%);
+}
+html[data-theme="acid"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("acid-tulip.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="acid"] body::after { width: 220px; height: 264px; } }
+html[data-theme="acid"] #title { font-weight: 700; text-transform: uppercase; font-size: clamp(44px, 6vw, 72px); line-height: .95; letter-spacing: 0; }
+html[data-theme="acid"] #title::after { content: ""; display: block; width: 80px; height: 4px; background: #c9d22b; margin: 10px auto 0; }
+html[data-theme="acid"] #app.active #title { font-size: 22px; }
+html[data-theme="acid"] #app.active #title::after { display: none; }
+html[data-theme="acid"] #composer, html[data-theme="acid"] #card, html[data-theme="acid"] .choice,
+html[data-theme="acid"] #slash, html[data-theme="acid"] #suggest, html[data-theme="acid"] #browser-view,
+html[data-theme="acid"] #browser-url, html[data-theme="acid"] #send, html[data-theme="acid"] .actions button,
+html[data-theme="acid"] #card input, html[data-theme="acid"] #card .prompt-edit, html[data-theme="acid"] .choice .n,
+html[data-theme="acid"] .lib-list .del, html[data-theme="acid"] #card pre.detail, html[data-theme="acid"] .md code,
+html[data-theme="acid"] .md pre, html[data-theme="acid"] .list li, html[data-theme="acid"] #slash li,
+html[data-theme="acid"] #suggest li { border-radius: 0; }
+html[data-theme="acid"] #composer:focus-within, html[data-theme="acid"] #browser-url:focus { box-shadow: 0 0 0 3px #c9d22b; }
+html[data-theme="acid"] .actions button { font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+html[data-theme="acid"] { --fire: #8f9a10; --fire-2: #c9d22b; }
+@media (prefers-color-scheme: dark) { html[data-theme="acid"] { --fire: #d4dd35; --fire-2: #f1f59a; } }
+html[data-theme="acid"] { --slot-radius: 0px; } /* matches the composer */

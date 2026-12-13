@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Interfaces you ask Tinker to build can use the camera, after you allow it.</string>
+	<!-- Only HTTPS and standard OS encryption: no export compliance documents (App Store Connect). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Interfaces you ask Tinker to build can use the microphone, after you allow it.</string>
+</dict>
+</plist>

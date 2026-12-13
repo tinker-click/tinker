@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tinker.click",
+  "mainBinaryName": "tinkerclick",
+  "version": "0.9.4",
+  "identifier": "com.gepsoft.tinker",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Tinker.click",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "fullscreen": false,
+        "visible": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src widget: http://*.localhost https://*.localhost; frame-ancestors 'none'; connect-src ipc: http://ipc.localhost wss: ws://localhost:* ws://127.0.0.1:*"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDMzODY3NjMxNDc4NTBBRUMKUldUc0NvVkhNWGFHTTlob0t4eFJWSW9qT0EwNTJ4M0dEMFF6YksyWHMyY1FDVVFnTHBZSjRBRDYK",
+      "endpoints": ["https://tinker.click/downloads/latest.json"],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "macOS": {
+      "entitlements": "Entitlements.plist"
+    },
+    "shortDescription": "Ask for a tool, get a tool.",
+    "publisher": "Tinker.click",
+    "linux": {
+      "deb": {
+        "depends": ["libasound2"]
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp",
+        "headerImage": "installer/header.bmp"
+      },
+      "wix": {
+        "bannerPath": "installer/msi-banner.bmp",
+        "dialogImagePath": "installer/msi-dialog.bmp"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

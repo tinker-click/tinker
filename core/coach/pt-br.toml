@@ -1,0 +1,246 @@
+# Português do Brasil: redefine os textos de pt.toml com o vocabulário e o
+# imperativo do Brasil. Os padrões vêm de pt.toml (sem `patterns` aqui).
+
+[timer]
+meaning = "Timer"
+"meaning.adds" = "Faça um timer."
+kind = "Que tipo de timer?"
+"kind.pomodoro.adds" = "Use ciclos Pomodoro: 25 minutos de foco, depois 5 minutos de pausa, com uma pausa mais longa a cada quatro ciclos."
+"kind.countdown" = "Contagem regressiva"
+"kind.countdown.adds" = "Faça uma contagem regressiva a partir de um tempo que eu escolher."
+"kind.stopwatch" = "Cronômetro"
+"kind.stopwatch.adds" = "Faça um cronômetro que conte para cima, com voltas."
+"alert.sound.adds" = "Toque um som quando o tempo acabar."
+"alert.flash" = "Piscar a tela"
+"alert.flash.adds" = "Faça a tela piscar, sem som, quando o tempo acabar."
+"extras.big.adds" = "Mostre o tempo em dígitos grandes, que dê para ler do outro lado da sala."
+"extras.log" = "Registro"
+"extras.log.adds" = "Guarde um registro das sessões concluídas."
+
+[todo]
+"meaning.adds" = "Faça uma lista de tarefas para ir marcando."
+"organise.simple.adds" = "Mantenha uma lista simples para ir marcando."
+"organise.priority.adds" = "Me deixe dar uma prioridade a cada tarefa e ordenar por ela."
+"organise.due.adds" = "Me deixe definir prazos e mostre o que está atrasado."
+"organise.projects.adds" = "Me deixe agrupar as tarefas em projetos."
+"extras.progress.adds" = "Mostre quantas tarefas estão concluídas."
+"extras.filter.adds" = "Me deixe filtrar as tarefas concluídas e pendentes."
+
+[chart]
+"meaning.adds" = "Mostre os dados num gráfico."
+"data.paste.adds" = "Vou colar os dados como texto, então me dê uma caixa para colar."
+"data.file" = "Um arquivo"
+"data.file.adds" = "Vou carregar os dados de um arquivo CSV ou Excel."
+"data.sample.adds" = "Comece com dados de exemplo que eu possa editar numa tabela."
+"kind.bar.adds" = "Desenhe como gráfico de barras."
+"kind.line.adds" = "Desenhe como gráfico de linhas."
+"kind.pie" = "Pizza"
+"kind.pie.adds" = "Desenhe como gráfico de pizza."
+"kind.auto.adds" = "Escolha o tipo de gráfico que combina com os dados e me deixe trocar por outro."
+
+[calculator]
+"meaning.adds" = "Faça uma calculadora."
+"kind.basic.adds" = "Faça uma calculadora básica com teclado numérico."
+"kind.scientific.adds" = "Faça uma calculadora científica, com trigonometria, potências e logaritmos."
+"kind.loan.adds" = "Faça uma calculadora de empréstimos: parcela mensal, juros totais e uma tabela de amortização."
+"kind.tip.adds" = "Faça uma calculadora de gorjeta que divida a conta entre várias pessoas."
+"extras.history.adds" = "Guarde um histórico dos cálculos."
+"extras.keyboard.adds" = "Me deixe digitar pelo teclado, além de clicar."
+
+[game]
+"meaning.adds" = "Faça um jogo."
+"genre.arcade" = "Arcade"
+"genre.arcade.adds" = "Faça um jogo de arcade rápido, jogado com as setas do teclado."
+"genre.puzzle" = "Quebra-cabeça"
+"genre.puzzle.adds" = "Faça um jogo de quebra-cabeça com fases cada vez mais difíceis."
+"genre.word.adds" = "Faça um jogo de palavras."
+"genre.cards.adds" = "Faça um jogo de cartas."
+"extras.score.adds" = "Guarde a maior pontuação."
+"extras.sound.adds" = "Adicione efeitos sonoros."
+
+[converter]
+"meaning.adds" = "Faça um conversor de unidades."
+"what.units.adds" = "Converta unidades de comprimento, peso, temperatura e volume."
+"what.currency.adds" = "Converta entre moedas."
+"what.data.adds" = "Converta dados entre formatos como CSV, JSON e YAML."
+"what.zones.adds" = "Converta horários entre fusos horários."
+"extras.swap.adds" = "Adicione um botão que troque os dois lados."
+"extras.copy.adds" = "Adicione um botão que copie o resultado."
+
+[notes]
+"meaning.adds" = "Que seja um lugar para escrever e salvar notas."
+"extras.save" = "Salvar notas"
+"extras.save.adds" = "Que salve as notas entre visitas."
+
+[habit]
+"extras.calendar.adds" = "Que mostre uma grade de calendário com os dias em que cada hábito foi cumprido."
+
+[budget]
+"meaning.adds" = "Que acompanhe o dinheiro: o que gasto e ganho, em relação a um orçamento."
+"kind.expenses.adds" = "Que eu possa registrar despesas com valor, categoria e data."
+"kind.split" = "Despesas compartilhadas"
+"kind.split.adds" = "Que eu possa dividir despesas compartilhadas entre pessoas e que mostre quem deve a quem."
+"extras.csv.adds" = "Que eu possa exportar os registros para um arquivo CSV."
+
+[clock]
+"extras.fullscreen" = "Tela cheia"
+"extras.fullscreen.adds" = "Que tenha um botão para mostrar em tela cheia."
+
+[password]
+meaning = "Senhas"
+"meaning.adds" = "Que gere senhas fortes."
+kind = "Que tipo de senha?"
+"kind.random.adds" = "Que gere senhas aleatórias, com um controle de comprimento e opções para números e símbolos."
+"kind.words.adds" = "Que gere frases-senha a partir de palavras aleatórias."
+"extras.strength.adds" = "Que mostre a força de cada senha."
+"extras.copy.adds" = "Que tenha um botão para copiar a senha."
+
+[random]
+"kind.coin.adds" = "Que jogue uma moeda para o alto, com uma animação."
+
+[drawing]
+"kind.pixel.adds" = "Que seja um editor de pixel art numa grade."
+"extras.png" = "Salvar em PNG"
+"extras.png.adds" = "Que eu possa salvar o desenho como imagem PNG."
+
+[planner]
+"meaning.adds" = "Que me ajude a planejar, com um calendário."
+"extras.save" = "Salvar eventos"
+"extras.save.adds" = "Que salve os eventos entre visitas."
+
+[kanban]
+"columns.basic" = "A fazer, Em andamento, Feito"
+"columns.basic.adds" = "Que use as colunas A fazer, Em andamento e Feito."
+"columns.extended.adds" = "Que use as colunas Backlog, A fazer, Em andamento, Revisão e Feito."
+"extras.drag" = "Arrastar e soltar"
+"extras.save" = "Salvar cartões"
+"extras.save.adds" = "Que salve os cartões entre visitas."
+
+[workout]
+"meaning.adds" = "Que registre os meus treinos e exercícios."
+"kind.log" = "Registro de treinos"
+"kind.log.adds" = "Que eu possa registrar exercícios com séries, repetições e peso."
+"extras.save" = "Salvar"
+"extras.save.adds" = "Que salve tudo entre visitas."
+
+[recipe]
+"meaning.adds" = "Que salve receitas, cardápios e listas de compras."
+"kind.book.adds" = "Que eu possa salvar receitas com ingredientes e passos, e pesquisá-las."
+"kind.meals" = "Cardápio semanal"
+"kind.meals.adds" = "Que eu possa planejar as refeições da semana."
+"kind.shopping.adds" = "Que seja uma lista de compras para ir marcando, agrupada por seção."
+"kind.scale" = "Ajustar porções"
+"kind.scale.adds" = "Que eu possa ajustar os ingredientes de uma receita a um número de porções."
+"extras.save" = "Salvar"
+"extras.save.adds" = "Que salve tudo entre visitas."
+"extras.print.adds" = "Que tenha uma visualização própria para imprimir."
+
+[app]
+"purpose.calculate.adds" = "Que calcule algo a partir de números que eu digitar."
+"purpose.plan" = "Planejar"
+"purpose.plan.adds" = "Que me ajude a planejar meus dias, com um calendário."
+"look.pro.adds" = "Que tenha aparência profissional, como uma ferramenta de empresa."
+"extras.save" = "Salvar dados"
+"extras.save.adds" = "Que salve o que eu digitar entre visitas."
+"extras.export.adds" = "Que eu possa exportar os dados para um arquivo CSV."
+
+[website]
+"kind.landing.adds" = "Que seja uma página única com um título, as principais funcionalidades e uma chamada para ação."
+"kind.portfolio.adds" = "Que seja um portfólio com uma galeria dos meus trabalhos e uma seção sobre mim."
+"kind.blog" = "Blog"
+"kind.blog.adds" = "Que seja um blog com uma lista de posts e uma página por post."
+"extras.contact" = "Formulário de contato"
+"extras.contact.adds" = "Que tenha um formulário de contato."
+
+[form]
+"kind.survey" = "Pesquisa"
+"kind.survey.adds" = "Que seja uma pesquisa com várias perguntas de tipos diferentes."
+"kind.contact" = "Contato"
+"kind.contact.adds" = "Que seja um formulário de contato com nome, e-mail e mensagem."
+
+[document]
+"kind.invoice.adds" = "Que seja uma fatura com os meus dados, os do cliente, os itens, os impostos e o total."
+"kind.resume.adds" = "Que seja um currículo com seções de experiência, formação e habilidades."
+"kind.letter.adds" = "Que seja um modelo de carta com o meu endereço, a data e uma assinatura."
+"extras.print.adds" = "Que fique bem impresso numa página, para eu poder salvar em PDF."
+"extras.save" = "Salvar"
+"extras.save.adds" = "Que salve o que eu preencher entre visitas."
+
+[presentation]
+meaning = "Slides"
+"meaning.adds" = "Que seja uma apresentação de slides."
+"kind.slides" = "Slides"
+"kind.slides.adds" = "Que tenha slides onde eu possa escrever, passando de um para outro com as setas."
+"kind.pitch.adds" = "Que seja um pitch deck curto com slides de título, problema, solução e próximos passos."
+"extras.autoplay.adds" = "Que passe sozinho para o slide seguinte a cada poucos segundos."
+"extras.fullscreen" = "Tela cheia"
+"extras.fullscreen.adds" = "Que tenha um botão para apresentar em tela cheia."
+
+[music]
+"kind.metronome" = "Metrônomo"
+"kind.metronome.adds" = "Que seja um metrônomo com um controle de andamento e um indicador de tempo."
+"kind.player" = "Player"
+"kind.player.adds" = "Que seja um player de música para arquivos de áudio que eu adicionar, com uma playlist."
+
+[typing]
+meaning = "Digitação"
+"meaning.adds" = "Que me ajude a praticar digitação e mostre a minha velocidade."
+"extras.keyboard.adds" = "Que mostre um teclado na tela que destaque a próxima tecla."
+
+[qr]
+"kind.make.adds" = "Que crie códigos QR a partir de um texto ou de um link que eu digitar."
+"kind.barcode.adds" = "Que crie códigos de barras a partir de números que eu digitar."
+"kind.scan.adds" = "Que leia códigos com a câmera."
+"extras.download" = "Baixar"
+"extras.download.adds" = "Que eu possa baixar o código como imagem PNG."
+
+[dev]
+"meaning.adds" = "Que seja uma ferramenta para desenvolvedores."
+"kind.encode.adds" = "Que codifique e decodifique Base64 e URL."
+
+[image]
+"kind.edit.adds" = "Que eu possa recortar e girar uma foto, ajustar o brilho e o contraste, e aplicar filtros."
+"kind.collage.adds" = "Que faça uma colagem com várias fotos numa grade."
+"kind.resize.adds" = "Que redimensione e comprima imagens, mostrando o novo tamanho do arquivo."
+"extras.download" = "Baixar"
+"extras.download.adds" = "Que eu possa baixar o resultado."
+"extras.drop" = "Arrastar e soltar"
+"extras.drop.adds" = "Que eu possa soltar imagens na página."
+
+[contacts]
+meaning = "Contatos"
+"meaning.adds" = "Que guarde uma lista de contatos."
+"kind.book" = "Lista de contatos"
+"kind.book.adds" = "Que seja uma lista de contatos com nomes, telefones, e-mails e notas, e uma busca."
+"kind.team" = "Equipe"
+"kind.team.adds" = "Que seja um diretório da equipe com fotos, funções e contatos."
+"extras.csv.adds" = "Que eu possa importar e exportar os contatos em CSV."
+
+[inventory]
+"kind.home.adds" = "Que registre as coisas que tenho em casa e onde cada uma está guardada."
+"kind.shop" = "Estoque de loja"
+"kind.shop.adds" = "Que controle o estoque de uma loja, com quantidades e um aviso quando algo estiver acabando."
+"extras.csv.adds" = "Que eu possa exportar a lista para um arquivo CSV."
+
+[scoreboard]
+"meaning.adds" = "Que registre a pontuação."
+"kind.game.adds" = "Que registre os pontos de um jogo de tabuleiro ou de cartas, jogador por jogador e rodada por rodada."
+"kind.match" = "Partida"
+"kind.match.adds" = "Que seja um placar para dois times, com relógio de jogo."
+"kind.points.adds" = "Que dê pontos a times ou pessoas e mostre uma classificação."
+"extras.rounds" = "Rodadas"
+"extras.rounds.adds" = "Que mostre o histórico de cada rodada."
+
+[time]
+"meaning.adds" = "Que registre as horas que trabalho."
+"kind.manual" = "Digitar horas"
+"kind.manual.adds" = "Que eu possa digitar as horas dia a dia, como uma folha de horas."
+"extras.csv.adds" = "Que eu possa exportar as horas para um arquivo CSV."
+
+[tracker]
+"meaning.adds" = "Que registre algo sobre mim todos os dias, como o humor ou o sono."
+what = "O que é para registrar?"
+"what.mood.adds" = "Que registre o meu humor todos os dias, com uma nota."
+"what.sleep.adds" = "Que registre quando me deito e acordo, e como dormi."
+"what.water.adds" = "Que registre copos de água em relação a uma meta diária."
+"what.weight.adds" = "Que registre o meu peso ao longo do tempo."

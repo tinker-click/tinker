@@ -1,0 +1,12 @@
+{
+  "bundle": {
+    "resources": {
+      "../target/release/onnxruntime.dll": "./",
+      "../target/release/onnxruntime_providers_shared.dll": "./",
+      "../target/release/piper_phonemize_core.dll": "./",
+      "../target/release/piper_phonemize_cxx_api.dll": "./",
+      "../target/release/sherpa-onnx-c-api.dll": "./",
+      "../target/release/sherpa-onnx-cxx-api.dll": "./"
+    }
+  }
+}

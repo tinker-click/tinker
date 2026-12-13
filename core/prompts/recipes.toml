@@ -1,0 +1,193 @@
+# The built-in system prompts, in the order /prompt-select-system lists them.
+# Each is its blocks (blocks/<id>.md) joined in the order given here; a block
+# is a heading, its marker comment and its text, up to the next heading.
+
+[[prompt]]
+id = "original"
+name = "Original"
+blocks = [
+  "intro",
+  "how-to-respond-original",
+  "asking-questions-original",
+  "building-the-interface-original",
+  "tinker-bridge-original",
+  "the-ui-kit-original",
+  "games",
+  "charts-and-dashboards",
+  "calculators-and-converters",
+  "music-and-audio",
+  "web-news-and-video",
+  "windows-original",
+  "separate-windows-original",
+  "stored-files-original",
+  "presentations-original",
+  "powerpoint-original",
+  "shared-folders-original",
+  "shared-page-data-original",
+  "connectors-original",
+  "email-original",
+  "databases-original",
+  "fixing-errors-original",
+  "fixing-reported-errors-original",
+  "your-tools-original",
+  "themes-original",
+  "design-systems-original",
+  "invites",
+]
+
+[[prompt]]
+id = "compact"
+name = "Compact"
+blocks = [
+  "intro",
+  "how-to-respond",
+  "asking-questions",
+  "building-the-interface",
+  "tinker-bridge",
+  "the-ui-kit",
+  "microphone-and-camera",
+  "speech",
+  "games",
+  "charts-and-dashboards",
+  "calculators-and-converters",
+  "music-and-audio",
+  "web-news-and-video",
+  "windows",
+  "more-than-one-window",
+  "separate-windows",
+  "stored-files",
+  "presentations",
+  "powerpoint",
+  "shared-folders",
+  "shared-page-data",
+  "connectors",
+  "email",
+  "databases",
+  "fixing-errors",
+  "fixing-reported-errors",
+  "your-tools",
+  "themes",
+  "design-systems",
+  "invites",
+]
+
+[[prompt]]
+id = "scholar"
+name = "Scholar"
+blocks = [
+  "intro",
+  "how-to-respond",
+  "asking-questions",
+  "citations",
+  "building-the-interface",
+  "tinker-bridge",
+  "the-ui-kit",
+  "microphone-and-camera",
+  "speech",
+  "games",
+  "charts-and-dashboards",
+  "calculators-and-converters",
+  "music-and-audio",
+  "web-news-and-video",
+  "windows",
+  "more-than-one-window",
+  "separate-windows",
+  "stored-files",
+  "presentations",
+  "powerpoint",
+  "shared-folders",
+  "shared-page-data",
+  "connectors",
+  "email",
+  "databases",
+  "fixing-errors",
+  "fixing-reported-errors",
+  "your-tools",
+  "themes",
+  "design-systems",
+  "invites",
+]
+
+[[prompt]]
+id = "openui"
+name = "OpenUI"
+blocks = [
+  "intro",
+  "how-to-respond",
+  "asking-questions",
+  "openui",
+  "building-the-interface",
+  "tinker-bridge",
+  "the-ui-kit",
+  "microphone-and-camera",
+  "speech",
+  "games",
+  "charts-and-dashboards",
+  "calculators-and-converters",
+  "music-and-audio",
+  "web-news-and-video",
+  "windows",
+  "more-than-one-window",
+  "separate-windows",
+  "stored-files",
+  "presentations",
+  "powerpoint",
+  "shared-folders",
+  "shared-page-data",
+  "connectors",
+  "email",
+  "databases",
+  "fixing-errors",
+  "fixing-reported-errors",
+  "your-tools",
+  "themes",
+  "design-systems",
+  "invites",
+]
+
+# Compact, with one section for working with several windows: how many are
+# open (<window_count/>), their names (Window0, Window1 …, as the layouts show them),
+# talking between them, mixing them into one and opening more.
+[[prompt]]
+id = "multiple-windows"
+name = "Multiple windows"
+blocks = [
+  "intro",
+  "how-to-respond",
+  "asking-questions",
+  "building-the-interface",
+  "tinker-bridge",
+  "the-ui-kit",
+  "microphone-and-camera",
+  "speech",
+  "games",
+  "charts-and-dashboards",
+  "calculators-and-converters",
+  "music-and-audio",
+  "web-news-and-video",
+  "multiple-windows",
+  "separate-windows",
+  "stored-files",
+  "presentations",
+  "powerpoint",
+  "shared-folders",
+  "shared-page-data",
+  "connectors",
+  "email",
+  "databases",
+  "fixing-errors",
+  "fixing-reported-errors",
+  "your-tools",
+  "themes",
+  "design-systems",
+  "invites",
+]
+
+# The prompt of File > Ask a question: answers in text, about the app on
+# screen, Tinker or anything else. Not for building apps.
+[[prompt]]
+id = "chat"
+name = "Chat"
+blocks = [
+  "chat",
+]

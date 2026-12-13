@@ -1,0 +1,842 @@
+{
+ "default": "tinker",
+ "themes": [
+  {
+   "id": "tinker",
+   "name": "Tinker.click",
+   "about": "Quiet editorial paper-and-ink look from tinker.click: warm cream, near-black ink, electric blue accent, the thinking orb.",
+   "light": {
+    "--tk-bg": "#eee9e2",
+    "--tk-surface": "#ffffff",
+    "--tk-surface-2": "#e5dfd6",
+    "--tk-fg": "#121212",
+    "--tk-muted": "#4b4842",
+    "--tk-border": "#d5cfc5",
+    "--tk-accent": "#2b4dff",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#c8321e",
+    "--tk-success": "#15803d",
+    "--tk-font": "Geist, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "20px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, .08)"
+   },
+   "dark": {
+    "--tk-bg": "#0e0e0f",
+    "--tk-surface": "#171718",
+    "--tk-surface-2": "#232326",
+    "--tk-fg": "#eee9e2",
+    "--tk-muted": "#b3aea6",
+    "--tk-border": "#34312e",
+    "--tk-accent": "#7590ff",
+    "--tk-accent-fg": "#0e0e0f",
+    "--tk-danger": "#ff7a66",
+    "--tk-success": "#4ade80",
+    "--tk-font": "Geist, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "20px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, .6)"
+   },
+   "fire": {
+    "light": [
+     "#2b4dff",
+     "#8094ff"
+    ],
+    "dark": [
+     "#7590ff",
+     "#acbcff"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yOC44IDE5LjAgTDMwLjQgMTguMCBMMzIuMSAxNy4xIEwzMy44IDE2LjMgTDM1LjYgMTUuNSIgc3Ryb2tlPSIjZmY1ZjAwIiBzdHJva2Utd2lkdGg9IjEuMTEiLz48cGF0aCBkPSJNMzUuNiAxNS41IEwzNy40IDE0LjkgTDM5LjIgMTQuNCBMNDEuMSAxMy45IEw0Mi45IDEzLjYiIHN0cm9rZT0iI2ZmNWYwMCIgc3Ryb2tlLXdpZHRoPSIxLjM5Ii8+PHBhdGggZD0iTTQyLjkgMTMuNiBMNDQuOCAxMy4zIEw0Ni43IDEzLjIgTDQ4LjYgMTMuMSBMNTAuNSAxMy4yIiBzdHJva2U9IiNmZjVmMDAiIHN0cm9rZS13aWR0aD0iMS42NSIvPjxwYXRoIGQ9Ik01MC41IDEzLjIgTDUyLjMgMTMuMyBMNTQuMiAxMy42IEw1Ni4wIDEzLjkgTDU3LjkgMTQuMyIgc3Ryb2tlPSIjZmY1ZjAwIiBzdHJva2Utd2lkdGg9IjEuOTAiLz48cGF0aCBkPSJNNTcuOSAxNC4zIEw1OS43IDE0LjggTDYxLjQgMTUuNCBMNjMuMSAxNi4xIEw2NC44IDE2LjkiIHN0cm9rZT0iI2ZmNWYwMCIgc3Ryb2tlLXdpZHRoPSIyLjE0Ii8+PHBhdGggZD0iTTY0LjggMTYuOSBMNjYuNSAxNy43IEw2OC4xIDE4LjcgTDY5LjYgMTkuNyBMNzEuMSAyMC44IiBzdHJva2U9IiNmZjVmMDAiIHN0cm9rZS13aWR0aD0iMi4zOCIvPjxwYXRoIGQ9Ik03MS4xIDIwLjggTDcyLjUgMjEuOSBMNzMuOSAyMy4yIEw3NS4yIDI0LjUgTDc2LjQgMjUuOCIgc3Ryb2tlPSIjZmY1ZjAwIiBzdHJva2Utd2lkdGg9IjIuNjEiLz48cGF0aCBkPSJNNzYuNCAyNS44IEw3Ny41IDI3LjMgTDc4LjYgMjguNyBMNzkuNiAzMC4zIEw4MC41IDMxLjgiIHN0cm9rZT0iI2ZmNWYwMCIgc3Ryb2tlLXdpZHRoPSIyLjg0Ii8+PHBhdGggZD0iTTgwLjUgMzEuOCBMODEuMyAzMy40IEw4Mi4xIDM1LjEgTDgyLjggMzYuOCBMODMuMyAzOC41IiBzdHJva2U9IiNmMDYwMTAiIHN0cm9rZS13aWR0aD0iMy4wNyIvPjxwYXRoIGQ9Ik04My4zIDM4LjUgTDgzLjggNDAuMiBMODQuMiA0Mi4wIEw4NC41IDQzLjcgTDg0LjcgNDUuNSIgc3Ryb2tlPSIjZTE2MTIwIiBzdHJva2Utd2lkdGg9IjMuMzAiLz48cGF0aCBkPSJNODQuNyA0NS41IEw4NC44IDQ3LjMgTDg0LjkgNDkuMSBMODQuOCA1MC44IEw4NC42IDUyLjYiIHN0cm9rZT0iI2QzNjEyZiIgc3Ryb2tlLXdpZHRoPSIzLjUyIi8+PHBhdGggZD0iTTg0LjYgNTIuNiBMODQuNCA1NC40IEw4NC4xIDU2LjEgTDgzLjYgNTcuOCBMODMuMSA1OS41IiBzdHJva2U9IiNjNDYyM2YiIHN0cm9rZS13aWR0aD0iMy43NCIvPjxwYXRoIGQ9Ik04My4xIDU5LjUgTDgyLjYgNjEuMiBMODEuOSA2Mi44IEw4MS4xIDY0LjQgTDgwLjMgNjUuOSIgc3Ryb2tlPSIjYjU2MzRmIiBzdHJva2Utd2lkdGg9IjMuOTYiLz48cGF0aCBkPSJNODAuMyA2NS45IEw3OS40IDY3LjQgTDc4LjQgNjguOSBMNzcuNCA3MC4yIEw3Ni4yIDcxLjYiIHN0cm9rZT0iI2E2NjQ1ZiIgc3Ryb2tlLXdpZHRoPSI0LjE4Ii8+PHBhdGggZD0iTTc2LjIgNzEuNiBMNzUuMSA3Mi44IEw3My44IDc0LjAgTDcyLjUgNzUuMiBMNzEuMiA3Ni4yIiBzdHJva2U9IiM5NzY1NmYiIHN0cm9rZS13aWR0aD0iNC40MCIvPjxwYXRoIGQ9Ik03MS4yIDc2LjIgTDY5LjcgNzcuMiBMNjguMyA3OC4xIEw2Ni44IDc5LjAgTDY1LjMgNzkuNyIgc3Ryb2tlPSIjODk2NjdmIiBzdHJva2Utd2lkdGg9IjQuNjEiLz48cGF0aCBkPSJNNjUuMyA3OS43IEw2My43IDgwLjQgTDYyLjEgODEuMCBMNjAuNSA4MS41IEw1OC45IDgyLjAiIHN0cm9rZT0iIzdhNjY4ZSIgc3Ryb2tlLXdpZHRoPSI0LjgzIi8+PHBhdGggZD0iTTU4LjkgODIuMCBMNTcuMiA4Mi4zIEw1NS41IDgyLjYgTDUzLjggODIuOCBMNTIuMiA4Mi44IiBzdHJva2U9IiM2YjY3OWUiIHN0cm9rZS13aWR0aD0iNS4wNCIvPjxwYXRoIGQ9Ik01Mi4yIDgyLjggTDUwLjUgODIuOSBMNDguOCA4Mi44IEw0Ny4xIDgyLjYgTDQ1LjUgODIuMyIgc3Ryb2tlPSIjNWM2OGFlIiBzdHJva2Utd2lkdGg9IjUuMjUiLz48cGF0aCBkPSJNNDUuNSA4Mi4zIEw0My45IDgyLjAgTDQyLjMgODEuNiBMNDAuNyA4MS4xIEwzOS4xIDgwLjUiIHN0cm9rZT0iIzRkNjliZSIgc3Ryb2tlLXdpZHRoPSI1LjQ2Ii8+PHBhdGggZD0iTTM5LjEgODAuNSBMMzcuNiA3OS45IEwzNi4xIDc5LjEgTDM0LjcgNzguMyBMMzMuMyA3Ny41IiBzdHJva2U9IiMzZTZhY2UiIHN0cm9rZS13aWR0aD0iNS42NyIvPjxwYXRoIGQ9Ik0zMy4zIDc3LjUgTDMxLjkgNzYuNSBMMzAuNyA3NS41IEwyOS40IDc0LjQgTDI4LjIgNzMuMyIgc3Ryb2tlPSIjMzA2YWRkIiBzdHJva2Utd2lkdGg9IjUuODgiLz48cGF0aCBkPSJNMjguMiA3My4zIEwyNy4xIDcyLjEgTDI2LjEgNzAuOSBMMjUuMSA2OS42IEwyNC4yIDY4LjMiIHN0cm9rZT0iIzIxNmJlZCIgc3Ryb2tlLXdpZHRoPSI2LjA5Ii8+PHBhdGggZD0iTTI0LjIgNjguMyBMMjMuMyA2Ni45IEwyMi42IDY1LjUgTDIxLjkgNjQuMCBMMjEuMyA2Mi41IiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iNi4yOSIvPjxwYXRoIGQ9Ik0yMS4zIDYyLjUgTDIwLjcgNjEuMCBMMjAuMyA1OS41IEwxOS45IDU4LjAgTDE5LjYgNTYuNCIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjYuNTAiLz48cGF0aCBkPSJNMTkuNiA1Ni40IEwxOS4zIDU0LjggTDE5LjIgNTMuMyBMMTkuMSA1MS43IEwxOS4yIDUwLjEiIHN0cm9rZT0iIzEyNmNmZCIgc3Ryb2tlLXdpZHRoPSI2LjcwIi8+PHBhdGggZD0iTTE5LjIgNTAuMSBMMTkuMyA0OC41IEwxOS40IDQ3LjAgTDE5LjcgNDUuNCBMMjAuMCA0My45IiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iNi45MSIvPjxwYXRoIGQ9Ik0yMC4wIDQzLjkgTDIwLjQgNDIuNCBMMjAuOSA0MC45IEwyMS41IDM5LjUgTDIyLjEgMzguMCIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjcuMTEiLz48cGF0aCBkPSJNMjIuMSAzOC4wIEwyMi44IDM2LjcgTDIzLjYgMzUuMyBMMjQuNSAzNC4wIEwyNS40IDMyLjgiIHN0cm9rZT0iIzEyNmNmZCIgc3Ryb2tlLXdpZHRoPSI3LjMxIi8+PHBhdGggZD0iTTI1LjQgMzIuOCBMMjYuMyAzMS42IEwyNy4zIDMwLjUgTDI4LjQgMjkuNCBMMjkuNSAyOC4zIiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iNy41MiIvPjxwYXRoIGQ9Ik0yOS41IDI4LjMgTDMwLjcgMjcuNCBMMzEuOSAyNi41IEwzMy4yIDI1LjYgTDM0LjUgMjQuOSIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjcuNzIiLz48cGF0aCBkPSJNMzQuNSAyNC45IEwzNS44IDI0LjIgTDM3LjIgMjMuNSBMMzguNiAyMy4wIEw0MC4wIDIyLjUiIHN0cm9rZT0iIzEyNmNmZCIgc3Ryb2tlLXdpZHRoPSI3LjkyIi8+PHBhdGggZD0iTTQwLjAgMjIuNSBMNDEuNCAyMi4xIEw0Mi45IDIxLjcgTDQ0LjMgMjEuNSBMNDUuOCAyMS4zIiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iOC4xMiIvPjxwYXRoIGQ9Ik00NS44IDIxLjMgTDQ3LjMgMjEuMiBMNDguOCAyMS4xIEw1MC4zIDIxLjIgTDUxLjcgMjEuMyIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjguMzIiLz48cGF0aCBkPSJNNTEuNyAyMS4zIEw1My4yIDIxLjUgTDU0LjYgMjEuNyBMNTYuMCAyMi4xIEw1Ny40IDIyLjUiIHN0cm9rZT0iIzEyNmNmZCIgc3Ryb2tlLXdpZHRoPSI4LjUxIi8+PHBhdGggZD0iTTU3LjQgMjIuNSBMNTguOCAyMy4wIEw2MC4yIDIzLjUgTDYxLjUgMjQuMSBMNjIuNyAyNC44IiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iOC43MSIvPjxwYXRoIGQ9Ik02Mi43IDI0LjggTDY0LjAgMjUuNSBMNjUuMiAyNi4zIEw2Ni4zIDI3LjIgTDY3LjQgMjguMSIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjguOTEiLz48cGF0aCBkPSJNNjcuNCAyOC4xIEw2OC41IDI5LjEgTDY5LjUgMzAuMSBMNzAuNCAzMS4yIEw3MS4zIDMyLjMiIHN0cm9rZT0iIzEyNmNmZCIgc3Ryb2tlLXdpZHRoPSI5LjExIi8+PHBhdGggZD0iTTcxLjMgMzIuMyBMNzIuMSAzMy40IEw3Mi45IDM0LjYgTDczLjYgMzUuOCBMNzQuMiAzNy4xIiBzdHJva2U9IiMxMjZjZmQiIHN0cm9rZS13aWR0aD0iOS4zMCIvPjxwYXRoIGQ9Ik03NC4yIDM3LjEgTDc0LjggMzguNCBMNzUuMyAzOS43IEw3NS43IDQxLjAgTDc2LjEgNDIuMyIgc3Ryb2tlPSIjMTI2Y2ZkIiBzdHJva2Utd2lkdGg9IjkuNTAiLz48L2c+PC9zdmc+",
+   "logoOpacity": 0.25,
+   "logoScale": 0.45
+  },
+  {
+   "id": "minimal",
+   "name": "Minimal",
+   "about": "Quiet and spacious: soft white canvas, graphite ink, clear blue, frosted panels, pill buttons.",
+   "light": {
+    "--tk-bg": "#f5f5f7",
+    "--tk-surface": "#ffffff",
+    "--tk-surface-2": "#ebebf0",
+    "--tk-fg": "#1d1d1f",
+    "--tk-muted": "#6e6e73",
+    "--tk-border": "#d2d2d7",
+    "--tk-accent": "#0071e3",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#ff3b30",
+    "--tk-success": "#15803d",
+    "--tk-font": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", Arial, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"SF Mono\", Menlo, \"Cascadia Mono\", Consolas, monospace",
+    "--tk-radius": "24px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, 0.08)"
+   },
+   "dark": {
+    "--tk-bg": "#000000",
+    "--tk-surface": "#1d1d1f",
+    "--tk-surface-2": "#2c2c2e",
+    "--tk-fg": "#f5f5f7",
+    "--tk-muted": "#86868b",
+    "--tk-border": "#3a3a3c",
+    "--tk-accent": "#2997ff",
+    "--tk-accent-fg": "#000000",
+    "--tk-danger": "#ff453a",
+    "--tk-success": "#4ade80",
+    "--tk-font": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", Arial, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"SF Mono\", Menlo, \"Cascadia Mono\", Consolas, monospace",
+    "--tk-radius": "24px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, 0.6)"
+   },
+   "fire": {
+    "light": [
+     "#0071e3",
+     "#5ac8fa"
+    ],
+    "dark": [
+     "#2997ff",
+     "#64d2ff"
+    ]
+   }
+  },
+  {
+   "id": "enterprise",
+   "name": "Enterprise",
+   "about": "Corporate and orderly: cool grey canvas, white panels, strong blue, square corners.",
+   "light": {
+    "--tk-bg": "#f4f4f4",
+    "--tk-surface": "#ffffff",
+    "--tk-surface-2": "#e8e8e8",
+    "--tk-fg": "#161616",
+    "--tk-muted": "#525252",
+    "--tk-border": "#c6c6c6",
+    "--tk-accent": "#0f62fe",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#da1e28",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Helvetica Neue\", Arial, \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "\"Cascadia Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#161616",
+    "--tk-surface": "#262626",
+    "--tk-surface-2": "#393939",
+    "--tk-fg": "#f4f4f4",
+    "--tk-muted": "#a8a8a8",
+    "--tk-border": "#525252",
+    "--tk-accent": "#4589ff",
+    "--tk-accent-fg": "#161616",
+    "--tk-danger": "#fa4d56",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Helvetica Neue\", Arial, \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "\"Cascadia Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "none"
+   },
+   "fire": {
+    "light": [
+     "#0f62fe",
+     "#78a9ff"
+    ],
+    "dark": [
+     "#4589ff",
+     "#a6c8ff"
+    ]
+   }
+  },
+  {
+   "id": "fintech",
+   "name": "Fintech",
+   "about": "Crisp polish: pale canvas, navy ink, blurple accent, soft shadows, aurora glow.",
+   "light": {
+    "--tk-bg": "#f6f9fc",
+    "--tk-surface": "#ffffff",
+    "--tk-surface-2": "#eef2f8",
+    "--tk-fg": "#0a2540",
+    "--tk-muted": "#596b82",
+    "--tk-border": "#e0e6ed",
+    "--tk-accent": "#635bff",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#df1b41",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "\"Source Code Pro\", ui-monospace, \"Cascadia Code\", Menlo, Consolas, monospace",
+    "--tk-radius": "12px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 2px 5px rgba(60, 66, 87, 0.08), 0 1px 1px rgba(0, 0, 0, 0.06), 0 15px 35px rgba(60, 66, 87, 0.08)"
+   },
+   "dark": {
+    "--tk-bg": "#0a2540",
+    "--tk-surface": "#0f3050",
+    "--tk-surface-2": "#163a5e",
+    "--tk-fg": "#f6f9fc",
+    "--tk-muted": "#9db0c7",
+    "--tk-border": "#24476b",
+    "--tk-accent": "#7a73ff",
+    "--tk-accent-fg": "#06121f",
+    "--tk-danger": "#ff6b85",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "\"Source Code Pro\", ui-monospace, \"Cascadia Code\", Menlo, Consolas, monospace",
+    "--tk-radius": "12px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 2px 5px rgba(0, 0, 0, 0.25), 0 15px 35px rgba(0, 0, 0, 0.3)"
+   },
+   "fire": {
+    "light": [
+     "#635bff",
+     "#00d4ff"
+    ],
+    "dark": [
+     "#7a73ff",
+     "#00d4ff"
+    ]
+   }
+  },
+  {
+   "id": "editorial",
+   "name": "Editorial",
+   "about": "Editorial restraint: warm parchment, forest-green ink, serif headlines, hairline rules.",
+   "light": {
+    "--tk-bg": "#f5f2ea",
+    "--tk-surface": "#fbf9f3",
+    "--tk-surface-2": "#ebe7da",
+    "--tk-fg": "#0f2a1d",
+    "--tk-muted": "#5f6b60",
+    "--tk-border": "#d6d1c1",
+    "--tk-accent": "#1c4d34",
+    "--tk-accent-fg": "#f5f2ea",
+    "--tk-danger": "#a63a2a",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Inter\", \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Tiempos Headline\", \"Source Serif 4\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "4px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#0b1a12",
+    "--tk-surface": "#11241a",
+    "--tk-surface-2": "#19301f",
+    "--tk-fg": "#eee9da",
+    "--tk-muted": "#9aa89b",
+    "--tk-border": "#27402f",
+    "--tk-accent": "#8fc9a1",
+    "--tk-accent-fg": "#0b1a12",
+    "--tk-danger": "#e5836f",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Inter\", \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Tiempos Headline\", \"Source Serif 4\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "4px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#1c4d34",
+     "#8aa88f"
+    ],
+    "dark": [
+     "#8fc9a1",
+     "#d9d2b3"
+    ]
+   }
+  },
+  {
+   "id": "sumi",
+   "name": "Sumi",
+   "about": "Ink on warm paper, one vermilion sun, a blossom branch.",
+   "light": {
+    "--tk-bg": "#f4f1ea",
+    "--tk-surface": "#fbf9f4",
+    "--tk-surface-2": "#efebe2",
+    "--tk-fg": "#1d1e21",
+    "--tk-muted": "#6d6b66",
+    "--tk-border": "#e2ddd2",
+    "--tk-accent": "#d3381f",
+    "--tk-accent-fg": "#fffaf3",
+    "--tk-danger": "#c2311d",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Jost\", \"Futura\", \"Century Gothic\", \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "3px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#151517",
+    "--tk-surface": "#1c1c1f",
+    "--tk-surface-2": "#232327",
+    "--tk-fg": "#ece7dc",
+    "--tk-muted": "#9c978c",
+    "--tk-border": "#2b2b2f",
+    "--tk-accent": "#f0654b",
+    "--tk-accent-fg": "#151517",
+    "--tk-danger": "#ff7a62",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Jost\", \"Futura\", \"Century Gothic\", \"Avenir Next\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "3px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#e0472e",
+     "#e9a07a"
+    ],
+    "dark": [
+     "#f0654b",
+     "#f7b79a"
+    ]
+   }
+  },
+  {
+   "id": "bauhaus",
+   "name": "Bauhaus",
+   "about": "Cream stock, condensed capitals, mustard and pink blocks.",
+   "light": {
+    "--tk-bg": "#ebe3d2",
+    "--tk-surface": "#f3ecdd",
+    "--tk-surface-2": "#e3dac6",
+    "--tk-fg": "#1c1b19",
+    "--tk-muted": "#6a655c",
+    "--tk-border": "#1c1b19",
+    "--tk-accent": "#1c1b19",
+    "--tk-accent-fg": "#f3ecdd",
+    "--tk-danger": "#c0463f",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Bebas Neue\", \"League Gothic\", \"Oswald\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "3px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#1a1917",
+    "--tk-surface": "#22211e",
+    "--tk-surface-2": "#2b2926",
+    "--tk-fg": "#ebe3d2",
+    "--tk-muted": "#a39c8e",
+    "--tk-border": "#ebe3d2",
+    "--tk-accent": "#e6b43c",
+    "--tk-accent-fg": "#1a1917",
+    "--tk-danger": "#ec8a83",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Bebas Neue\", \"League Gothic\", \"Oswald\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "3px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#d99a1c",
+     "#e39a98"
+    ],
+    "dark": [
+     "#e6b43c",
+     "#f0b6b4"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEZsYXQgZ2VvbWV0cmljIGJsb2NrcyBpbiB0aGUgcG9zdGVyJ3MgY29sb3VyczogYSBiYWNrZ3JvdW5kIGltYWdlLCBzbyB0aGUgY29sb3VycyBhcmUgZml4ZWQuIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iNDAwLDAgNDAwLDQ4MCAxNTAsNDgwIiBmaWxsPSIjMWMxYjE5Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSI4MCw0ODAgMjUwLDEyMCA0MDAsNDgwIiBmaWxsPSIjOGY4YTgyIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxOTAsNDgwIDMwMCwyMTAgMzMwLDQ4MCIgZmlsbD0iI2VmZTdkNiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMjYwLDQ4MCA0MDAsMzAwIDQwMCw0ODAiIGZpbGw9IiM0YTQ3NDMiLz4KICA8cmVjdCB4PSIzMzAiIHk9IjQwIiB3aWR0aD0iNzAiIGhlaWdodD0iMjAwIiBmaWxsPSIjYjliM2E4Ii8+CiAgPHBhdGggZD0iTTMwMCAwIEExMDAgMTAwIDAgMCAwIDQwMCAxMDAgTDQwMCAwIFoiIGZpbGw9IiMxYzFiMTkiLz4KICA8IS0tIHRoZSBmbG93ZXI6IHBpbmsgcGV0YWxzLCBtdXN0YXJkIHdlZGdlLCBibGFjayBjZW50cmUsIGJsYWNrIHN0ZW0gLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMzAsMTUwIDI1MCw5MCAzMzAsMTcwIDI0MCwyMzAiIGZpbGw9IiNlMzlhOTgiLz4KICA8cG9seWdvbiBwb2ludHM9IjE1MCwxOTAgMzAwLDIzMCAxOTAsMjY1IiBmaWxsPSIjZTZiNDNjIi8+CiAgPHJlY3QgeD0iMjI2IiB5PSIxNjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNjAiIGZpbGw9IiMxYzFiMTkiLz4KICA8Y2lyY2xlIGN4PSIyMjIiIGN5PSIxNzAiIHI9IjI2IiBmaWxsPSIjMWMxYjE5Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSIyMCw0ODAgMTIwLDM4MCAxNjAsNDgwIiBmaWxsPSIjZTM5YTk4Ii8+Cjwvc3ZnPgo=",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "acid",
+   "name": "Acid",
+   "about": "Grey stock, black ink, acid chartreuse, halftone print.",
+   "light": {
+    "--tk-bg": "#e7e6e1",
+    "--tk-surface": "#efeeea",
+    "--tk-surface-2": "#dddcd6",
+    "--tk-fg": "#161616",
+    "--tk-muted": "#62625e",
+    "--tk-border": "#161616",
+    "--tk-accent": "#161616",
+    "--tk-accent-fg": "#c9d22b",
+    "--tk-danger": "#c0392b",
+    "--tk-success": "#15803d",
+    "--tk-font": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "--tk-font-display": "\"Bebas Neue\", \"League Gothic\", \"Oswald\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Mono\", \"JetBrains Mono\", Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#121212",
+    "--tk-surface": "#1a1a1a",
+    "--tk-surface-2": "#222222",
+    "--tk-fg": "#ecebe6",
+    "--tk-muted": "#9a9a94",
+    "--tk-border": "#ecebe6",
+    "--tk-accent": "#d4dd35",
+    "--tk-accent-fg": "#121212",
+    "--tk-danger": "#ff7a6b",
+    "--tk-success": "#4ade80",
+    "--tk-font": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "--tk-font-display": "\"Bebas Neue\", \"League Gothic\", \"Oswald\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Mono\", \"JetBrains Mono\", Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#8f9a10",
+     "#c9d22b"
+    ],
+    "dark": [
+     "#d4dd35",
+     "#f1f59a"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEEgdHVsaXAgb3ZlciBhbiBhY2lkIGRpc2MsIHdpdGggaGFsZnRvbmUgYW5kIHByaW50IG1hcmtzOiBhIGJhY2tncm91bmQgaW1hZ2UsIGNvbG91cnMgZml4ZWQuIC0tPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8Y2lyY2xlIGN4PSI0IiBjeT0iNCIgcj0iMS42IiBmaWxsPSIjMTYxNjE2Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8cGF0dGVybiBpZD0iZmluZSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxjaXJjbGUgY3g9IjIuNSIgY3k9IjIuNSIgcj0iMS4xIiBmaWxsPSIjMTYxNjE2Ii8+CiAgICA8L3BhdHRlcm4+CiAgICA8ZmlsdGVyIGlkPSJyb3VnaCIgeD0iLTUlIiB5PSItNSUiIHdpZHRoPSIxMTAlIiBoZWlnaHQ9IjExMCUiPgogICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjkiIG51bU9jdGF2ZXM9IjIiIHNlZWQ9IjQiLz4KICAgICAgPGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAtNCAyLjkiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJTb3VyY2VHcmFwaGljIiBvcGVyYXRvcj0iaW4iLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPCEtLSB0aGUgYWNpZCBkaXNjIC0tPgogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjI1MCIgcj0iOTYiIGZpbGw9IiNjOWQyMmIiIGZpbHRlcj0idXJsKCNyb3VnaCkiLz4KICA8IS0tIGEgZGFyayBoYWxmIGRpc2MgYXQgdGhlIGZvb3QsIGxpa2UgdGhlIHBvc3RlcidzIGNvcm5lciAtLT4KICA8Y2lyY2xlIGN4PSIzODAiIGN5PSI0OTAiIHI9IjEzMCIgZmlsbD0iIzE2MTYxNiIgZmlsdGVyPSJ1cmwoI3JvdWdoKSIvPgogIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjQ5MCIgcj0iMTMwIiBmaWxsPSJ1cmwoI2ZpbmUpIiBvcGFjaXR5PSIuMzUiLz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3JvdWdoKSIgZmlsbD0iIzE2MTYxNiI+CiAgICA8IS0tIHN0ZW0gYW5kIGxlYXZlcyAtLT4KICAgIDxwYXRoIGQ9Ik0xOTYgNDgwIEMxOTYgNDAwIDIwMCAzMjAgMjA4IDI1MCBMMjE2IDI1MCBDMjEwIDMyMCAyMDYgNDAwIDIwOCA0ODAgWiIvPgogICAgPHBhdGggZD0iTTIwMCA0NzAgQzE1MCA0NDAgMTEwIDM4MCA5NiAzMjAgQzEzMCAzNjAgMTcwIDQwMCAyMDQgNDMwIFoiLz4KICAgIDxwYXRoIGQ9Ik0yMTAgNDYwIEMyNTAgNDIwIDI5MCAzNjAgMzEwIDI5MCBDMzAwIDM2MCAyNzAgNDIwIDIxNCA0NzQgWiIvPgogICAgPCEtLSB0aGUgZmxvd2VyOiB0aHJlZSBkYXJrIHBldGFscyBhbmQgYSBncmV5IG9uZSBiZWhpbmQgLS0+CiAgICA8cGF0aCBkPSJNMjEyIDI2MiBDMTcwIDI1MCAxNTAgMjAwIDE2NCAxNDAgQzE4MCAxNzAgMjAwIDIwMCAyMTQgMjUwIFoiLz4KICAgIDxwYXRoIGQ9Ik0yMTIgMjYyIEMyNDAgMjQwIDI2OCAxOTAgMjYyIDEyOCBDMjQ0IDE2MCAyMjYgMjAwIDIxMCAyNDggWiIvPgogICAgPHBhdGggZD0iTTIxMCAyNjIgQzE5MCAyMzAgMTk2IDE3MCAyMTQgMTIwIEMyMzAgMTcwIDIzMiAyMjAgMjE0IDI2MiBaIiBvcGFjaXR5PSIuODUiLz4KICA8L2c+CiAgPHBhdGggZD0iTTIxMiAyNTYgQzI2MCAyNDAgMzAwIDE5MCAyOTYgMTUwIEMyNzAgMTgwIDI0MCAyMTAgMjE0IDI0MCBaIiBmaWxsPSIjOGE4YTg2IiBmaWx0ZXI9InVybCgjcm91Z2gpIi8+CiAgPHBhdGggZD0iTTE2NCAxNDAgQzE1MCAxOTAgMTcwIDI0MCAyMTAgMjYyIEMxOTAgMjMwIDE3NiAxOTAgMTY0IDE0MCBaIiBmaWxsPSJ1cmwoI2RvdHMpIi8+CgogIDwhLS0gcHJpbnQgbWFya3MgLS0+CiAgPGcgc3Ryb2tlPSIjMTYxNjE2IiBzdHJva2Utd2lkdGg9IjEuNSI+CiAgICA8cGF0aCBkPSJNNDAgNDAgaDE4IE00OSAzMSB2MTgiLz4KICAgIDxwYXRoIGQ9Ik0zNTAgNjAgaDE4IE0zNTkgNTEgdjE4Ii8+CiAgICA8cGF0aCBkPSJNNjAgMjAwIGgyNDAiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwvZz4KICA8ZyBzdHJva2U9IiMxNjE2MTYiIHN0cm9rZS13aWR0aD0iMSI+CiAgICA8cGF0aCBkPSJNNzAgMTk2IHY4IE05MCAxOTYgdjggTTExMCAxOTYgdjggTTEzMCAxOTYgdjggTTE1MCAxOTYgdjggTTE3MCAxOTYgdjggTTE5MCAxOTYgdjgKICAgICAgICAgICAgIE0yMTAgMTk2IHY4IE0yMzAgMTk2IHY4IE0yNTAgMTk2IHY4IE0yNzAgMTk2IHY4IE0yOTAgMTk2IHY4Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0zNDAgMzAgaDEwIHYtMTAgaDQgdjEwIGgxMCB2NCBoLTEwIHYxMCBoLTQgdi0xMCBoLTEwIFoiIGZpbGw9IiNjOWQyMmIiLz4KICA8cmVjdCB4PSIyMCIgeT0iMzgwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIGZpbGw9InVybCgjZG90cykiIG9wYWNpdHk9Ii42Ii8+Cjwvc3ZnPgo=",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "bloom",
+   "name": "Bloom",
+   "about": "Cream, deep teal and coral, rounded type, a flat flower.",
+   "light": {
+    "--tk-bg": "#f7f3e8",
+    "--tk-surface": "#fcf9f1",
+    "--tk-surface-2": "#f1ebdb",
+    "--tk-fg": "#14323a",
+    "--tk-muted": "#5f6f6c",
+    "--tk-border": "#e4dcc7",
+    "--tk-accent": "#d53d12",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#c8412a",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Poppins\", \"Montserrat\", \"Futura\", \"Century Gothic\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "999px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#0f2328",
+    "--tk-surface": "#142c32",
+    "--tk-surface-2": "#1a353c",
+    "--tk-fg": "#f4efe2",
+    "--tk-muted": "#a4b0ab",
+    "--tk-border": "#22434a",
+    "--tk-accent": "#f5805f",
+    "--tk-accent-fg": "#0f2328",
+    "--tk-danger": "#ff8a70",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Poppins\", \"Montserrat\", \"Futura\", \"Century Gothic\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "var(--font)",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "999px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#ef6a45",
+     "#f6b01e"
+    ],
+    "dark": [
+     "#f5805f",
+     "#f6c04a"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEEgZmxhdCBtaWQtY2VudHVyeSBmbG93ZXI6IGEgYmFja2dyb3VuZCBpbWFnZSwgc28gdGhlIGNvbG91cnMgYXJlIGZpeGVkLiAtLT4KICA8IS0tIHRoZSBzdW4gb2YgYSBmbG93ZXIgaGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIyODAiIGN5PSIxMjAiIHI9IjEwMCIgZmlsbD0iI2Y2YjAxZSIvPgogIDwhLS0gc3RlbSBhbmQgc3RhbWVucyAtLT4KICA8cmVjdCB4PSIyNzQiIHk9IjYwIiB3aWR0aD0iNyIgaGVpZ2h0PSIzNjAiIGZpbGw9IiMxNDMyM2EiLz4KICA8cGF0aCBkPSJNMjc3IDE2MCBMMjM2IDcwIE0yNzcgMTYwIEwyNzcgNTYgTTI3NyAxNjAgTDMxOCA3MCIgc3Ryb2tlPSIjMTQzMjNhIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjIzNiIgY3k9IjY4IiByPSIxMSIgZmlsbD0iIzE0MzIzYSIvPgogIDxjaXJjbGUgY3g9IjI3NyIgY3k9IjU0IiByPSIxMSIgZmlsbD0iIzE0MzIzYSIvPgogIDxjaXJjbGUgY3g9IjMxOCIgY3k9IjY4IiByPSIxMSIgZmlsbD0iIzE0MzIzYSIvPgogIDwhLS0gdGhlIGNvcmFsIGxlYWYsIGxlZnQgLS0+CiAgPHBhdGggZD0iTTI3NyAyOTAgQzIwMCAyOTAgMTEwIDI1MCA2MCAxODAgQzE1MCAxNzAgMjQwIDIwMCAyNzcgMjkwIFoiIGZpbGw9IiNlZjZhNDUiLz4KICA8IS0tIHRoZSBwaW5rIGxlYWYsIHJpZ2h0IC0tPgogIDxwYXRoIGQ9Ik0yNzcgMjcwIEMzMDAgMjEwIDM1MCAxODAgNDAwIDE4MCBMNDAwIDI1MCBDMzYwIDI4MCAzMjAgMjkwIDI3NyAyNzAgWiIgZmlsbD0iI2VjOGJiMCIvPgogIDwhLS0gdGhlIGdyb3VuZDogb2xpdmUgcXVhcnRlciwgdGVhbCBibG9jaywgcGluayBhcmNoLCBvbGl2ZSBtb3VuZCAtLT4KICA8cGF0aCBkPSJNNjAgMzAwIEwyNjAgMzAwIEwyNjAgNDgwIEw2MCA0ODAgWiIgZmlsbD0iIzZmN2EyYyIvPgogIDxwYXRoIGQ9Ik0yOTAgNDgwIEwyOTAgMzQwIEMzMzAgMzAwIDM3MCAyOTAgNDAwIDI5MCBMNDAwIDQ4MCBaIiBmaWxsPSIjMTQzMjNhIi8+CiAgPHBhdGggZD0iTTYwIDQ4MCBMNjAgNDIwIEExMTAgMTEwIDAgMCAxIDI4MCA0MjAgTDI4MCA0ODAgWiIgZmlsbD0iI2VjOGJiMCIvPgogIDxwYXRoIGQ9Ik0xMzAgNDgwIEE0MCA0MCAwIDAgMSAyMTAgNDgwIFoiIGZpbGw9IiMxNDMyM2EiLz4KICA8cGF0aCBkPSJNMjMwIDQ4MCBDMjQwIDQyMCAzMDAgNDAwIDM0MCA0MTAgQzM4MCA0MjAgNDAwIDQ1MCA0MDAgNDgwIFoiIGZpbGw9IiM2ZjdhMmMiLz4KPC9zdmc+Cg==",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "klee",
+   "name": "Paul Klee",
+   "about": "Linen-toned watercolour patchwork: ochre, terracotta, olive and teal.",
+   "light": {
+    "--tk-bg": "#efe4c8",
+    "--tk-surface": "#f6eed8",
+    "--tk-surface-2": "#e6d8b4",
+    "--tk-fg": "#3b2a22",
+    "--tk-muted": "#7d6a58",
+    "--tk-border": "#b9a27a",
+    "--tk-accent": "#b34f20",
+    "--tk-accent-fg": "#fbf3df",
+    "--tk-danger": "#b8372f",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "4px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#231a15",
+    "--tk-surface": "#2d221b",
+    "--tk-surface-2": "#392b21",
+    "--tk-fg": "#f0e2c0",
+    "--tk-muted": "#b3a283",
+    "--tk-border": "#6b5642",
+    "--tk-accent": "#e8a923",
+    "--tk-accent-fg": "#231a15",
+    "--tk-danger": "#ee8a7f",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "4px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#d9622b",
+     "#e8c23a"
+    ],
+    "dark": [
+     "#e8a923",
+     "#5f9a8a"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIFdhdGVyY29sb3VyIHBhdGNod29yayB3aXRoIHJvdW5kIHN1bnMgb24gdGhpbiBzdGFsa3M6IGNvbG91cnMgYXJlIGZpeGVkLCBpdCBpcyBhIGJhY2tncm91bmQgaW1hZ2UuIC0tPgogIDxyZWN0IHg9IjE1MCIgeT0iMzAwIiB3aWR0aD0iODAiIGhlaWdodD0iMTgwIiBmaWxsPSIjOGE5YTNhIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIyMzAiIHk9IjI0MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjI0MCIgZmlsbD0iIzVmOWE4YSIgb3BhY2l0eT0iLjg1Ii8+CiAgPHJlY3QgeD0iMjkwIiB5PSIzMzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNkOTYyMmIiIG9wYWNpdHk9Ii44NSIvPgogIDxyZWN0IHg9IjM1MCIgeT0iMjcwIiB3aWR0aD0iNTAiIGhlaWdodD0iMjEwIiBmaWxsPSIjM2Y2YWEwIiBvcGFjaXR5PSIuOCIvPgogIDxyZWN0IHg9IjEwMCIgeT0iMzgwIiB3aWR0aD0iNTAiIGhlaWdodD0iMTAwIiBmaWxsPSIjYjg2YTVhIiBvcGFjaXR5PSIuODUiLz4KICA8cmVjdCB4PSIyMCIgeT0iNDEwIiB3aWR0aD0iODAiIGhlaWdodD0iNzAiIGZpbGw9IiNlOGE5MjMiIG9wYWNpdHk9Ii44Ii8+CiAgPHJlY3QgeD0iMzMwIiB5PSIxNTAiIHdpZHRoPSI3MCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNhODlhNmEiIG9wYWNpdHk9Ii44Ii8+CiAgPCEtLSBzdW5zIGFuZCBzdGFsa3MgLS0+CiAgPGxpbmUgeDE9IjE5MCIgeTE9IjIyMCIgeDI9IjE5MCIgeTI9IjMwMCIgc3Ryb2tlPSIjM2IyYTIyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIxOTAiIHI9IjM0IiBmaWxsPSIjZThjMjNhIi8+CiAgPGxpbmUgeDE9IjI2MiIgeTE9IjE1MCIgeDI9IjI2MiIgeTI9IjI0MCIgc3Ryb2tlPSIjM2IyYTIyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIyNjIiIGN5PSIxMjUiIHI9IjI2IiBmaWxsPSIjM2Y2YWEwIi8+CiAgPGxpbmUgeDE9IjMyNSIgeTE9IjI2MCIgeDI9IjMyNSIgeTI9IjMzMCIgc3Ryb2tlPSIjM2IyYTIyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzMjUiIGN5PSIyMzgiIHI9IjIyIiBmaWxsPSIjZDkzMjJiIi8+CiAgPGNpcmNsZSBjeD0iMTEwIiBjeT0iMzQ1IiByPSIyOCIgZmlsbD0iI2U4YzIzYSIvPgogIDxjaXJjbGUgY3g9IjM2NSIgY3k9IjkwIiByPSIzMCIgZmlsbD0iIzhhOWEzYSIvPgo8L3N2Zz4K",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "wave",
+   "name": "Great Wave",
+   "about": "Woodblock print: Prussian blue, foam white, a dawn-peach sky.",
+   "light": {
+    "--tk-bg": "#efe2cc",
+    "--tk-surface": "#f7eedc",
+    "--tk-surface-2": "#e6d6b8",
+    "--tk-fg": "#17284f",
+    "--tk-muted": "#5d6a86",
+    "--tk-border": "#2a4a86",
+    "--tk-accent": "#1f3a78",
+    "--tk-accent-fg": "#f7eedc",
+    "--tk-danger": "#b8372f",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Hiragino Sans\", \"Yu Gothic\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Hiragino Mincho ProN\", \"Yu Mincho\", \"Palatino Linotype\", Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "6px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#0e1a36",
+    "--tk-surface": "#14234a",
+    "--tk-surface-2": "#1b2e5c",
+    "--tk-fg": "#eee6d2",
+    "--tk-muted": "#9fb0d0",
+    "--tk-border": "#4d7fb5",
+    "--tk-accent": "#8fb8e0",
+    "--tk-accent-fg": "#0e1a36",
+    "--tk-danger": "#ee8a7f",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Hiragino Sans\", \"Yu Gothic\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Hiragino Mincho ProN\", \"Yu Mincho\", \"Palatino Linotype\", Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "6px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#2a4a86",
+     "#7fa9d4"
+    ],
+    "dark": [
+     "#8fb8e0",
+     "#eee6d2"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEEgZ3JlYXQgd2F2ZSBjdXJsaW5nIG92ZXIsIGZvYW0gY2xhd3MsIHNwcmF5IGFuZCBhIHNtYWxsIGRpc3RhbnQgcGVhazogZml4ZWQgY29sb3VycywgYSBiYWNrZ3JvdW5kIGltYWdlLiAtLT4KICA8cGF0aCBkPSJNMCA0ODAgTDAgMzMwIEM0MCAzMDAgNzAgMjUwIDExMCAyMDAgQzE1MCAxNTAgMjEwIDEyMCAyNzAgMTMwIEMzMjAgMTM4IDM1MCAxNzAgMzMwIDIwMCBDMzEwIDE4MCAyODAgMTc1IDI1MCAxOTAgQzIxMCAyMTAgMTkwIDI2MCAyMDAgMzEwIEMyMTAgMzcwIDI2MCA0MDAgMzAwIDQyMCBDMzQwIDQ0MCAzODAgNDUwIDQwMCA0NTAgTDQwMCA0ODAgWiIgZmlsbD0iIzFmM2E3OCIvPgogIDxwYXRoIGQ9Ik0wIDQ4MCBMMCA0MDAgQzYwIDM3MCAxMjAgMzgwIDE3MCA0MTAgQzIyMCA0NDAgMzAwIDQ1MCA0MDAgNDMwIEw0MDAgNDgwIFoiIGZpbGw9IiM0ZDdmYjUiLz4KICA8IS0tIGZvYW0gY3Jlc3QgLS0+CiAgPHBhdGggZD0iTTExMCAyMDAgQzE1MCAxNTAgMjEwIDEyMCAyNzAgMTMwIEMzMjAgMTM4IDM1MCAxNzAgMzMwIDIwMCBDMzQwIDE1MCAzMDAgMTIwIDI1MCAxMjUgQzE5MCAxMzAgMTQwIDE3MCAxMTAgMjAwIFoiIGZpbGw9IiNmM2VjZDkiLz4KICA8ZyBmaWxsPSIjZjNlY2Q5Ij4KICAgIDxwYXRoIGQ9Ik0zMzAgMjAwIHEyMiAtNiAyMCAtMjYgcS0xNCA4IC0yNiA2IHExMCAxNCA2IDIwIFoiLz4KICAgIDxwYXRoIGQ9Ik0zMDAgMTYwIHExOCAtMTQgMTIgLTMyIHEtMTQgMTQgLTIyIDE2IHE4IDggMTAgMTYgWiIvPgogICAgPHBhdGggZD0iTTI3MCAxMzAgcTEwIC0xOCAtNCAtMzIgcS04IDE2IC0xNiAyMiBxMTIgMiAyMCAxMCBaIi8+CiAgICA8cGF0aCBkPSJNMjM1IDE0MCBxMiAtMjAgLTE0IC0yOCBxLTIgMTggLTEwIDI2IHExMiAtMiAyNCAyIFoiLz4KICA8L2c+CiAgPCEtLSBzcHJheSAtLT4KICA8ZyBmaWxsPSIjZjNlY2Q5Ij4KICAgIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjI0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjI2MiIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMzcyIiBjeT0iMjgwIiByPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSIzMzAiIGN5PSIyODUiIHI9IjIiLz48Y2lyY2xlIGN4PSIzNTUiIGN5PSIzMTAiIHI9IjMiLz48Y2lyY2xlIGN4PSIzODAiIGN5PSIzMzAiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjMyMCIgY3k9IjMyMCIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjYwIiByPSIyIi8+CiAgPC9nPgogIDwhLS0gZm9hbSBhdCB0aGUgYmFzZSAtLT4KICA8cGF0aCBkPSJNMCA0NDAgQzMwIDQyNSA1MCA0NDAgODAgNDI4IEMxMTAgNDE2IDEzMCA0NDAgMTcwIDQzMiBMMTcwIDQ4MCBMMCA0ODAgWiIgZmlsbD0iI2YzZWNkOSIgb3BhY2l0eT0iLjkiLz4KICA8IS0tIHRoZSBkaXN0YW50IG1vdW50YWluIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDQ1NSAzMzUsNDAwIDM3MCw0NTUiIGZpbGw9IiMyYTRhODYiLz4KICA8cG9seWdvbiBwb2ludHM9IjMyNSw0MTUgMzM1LDQwMCAzNDUsNDE1IDMzNiw0MTEiIGZpbGw9IiNmM2VjZDkiLz4KPC9zdmc+Cg==",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "ninth",
+   "name": "Ninth Wave",
+   "about": "Storm at sunrise: molten orange sky, golden sun, deep green sea.",
+   "light": {
+    "--tk-bg": "#f3dcc0",
+    "--tk-surface": "#faebd4",
+    "--tk-surface-2": "#ecd0aa",
+    "--tk-fg": "#2a1b14",
+    "--tk-muted": "#7a5e4c",
+    "--tk-border": "#b5683a",
+    "--tk-accent": "#bc491b",
+    "--tk-accent-fg": "#fff3de",
+    "--tk-danger": "#a82a22",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "10px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#0d1a14",
+    "--tk-surface": "#132319",
+    "--tk-surface-2": "#1a2f23",
+    "--tk-fg": "#f6e2b8",
+    "--tk-muted": "#a8b59a",
+    "--tk-border": "#3f6a4a",
+    "--tk-accent": "#f2a93a",
+    "--tk-accent-fg": "#0d1a14",
+    "--tk-danger": "#f08a73",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "10px",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#e8582a",
+     "#f7c340"
+    ],
+    "dark": [
+     "#f2a93a",
+     "#5fa05a"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEEgZ2xvd2luZyBzdW4gYmVoaW5kIGNsb3VkcyBvdmVyIGEgZGFyayBncmVlbiBzZWEsIHdpdGggYSByYWZ0IG9mIHN1cnZpdm9yczogZml4ZWQgY29sb3VycywgYSBiYWNrZ3JvdW5kIGltYWdlLiAtLT4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3VuIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYyYTAiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2Y3YzM0MCIgc3RvcC1vcGFjaXR5PSIuOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMDZhMmEiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMjUwIiByPSIxOTAiIGZpbGw9InVybCgjc3VuKSIvPgogIDwhLS0gY2xvdWQgYmFua3MgLS0+CiAgPHBhdGggZD0iTTAgMjUwIEM0MCAyMDAgOTAgMTkwIDE0MCAyMTUgQzE3MCAxNzAgMjMwIDE2MCAyNjAgMTkwIEMzMDAgMTYwIDM2MCAxNzUgNDAwIDIxMCBMNDAwIDI5MCBMMCAyOTAgWiIgZmlsbD0iI2U4NTgyYSIgb3BhY2l0eT0iLjU1Ii8+CiAgPCEtLSBzZWEgLS0+CiAgPHBhdGggZD0iTTAgMzAwIEM2MCAyODAgMTEwIDI5NSAxNjAgMjg1IEMyMjAgMjc1IDI2MCAzMDAgMzIwIDI5MCBDMzYwIDI4NCAzODUgMjkyIDQwMCAyOTYgTDQwMCA0ODAgTDAgNDgwIFoiIGZpbGw9IiMxZjNkMmMiLz4KICA8cGF0aCBkPSJNMCAzNDAgQzUwIDMxOCAxMDAgMzM2IDE1MCAzMjYgQzIxMCAzMTQgMjcwIDM0NCAzMzAgMzMwIEMzNjUgMzIyIDM4NSAzMzAgNDAwIDMzNiBMNDAwIDQ4MCBMMCA0ODAgWiIgZmlsbD0iIzEyMjgxZCIvPgogIDxwYXRoIGQ9Ik0wIDQwMCBDNzAgMzg1IDEzMCA0MDUgMjAwIDM5MiBDMjcwIDM4MCAzNDAgNDA1IDQwMCAzOTUgTDQwMCA0ODAgTDAgNDgwIFoiIGZpbGw9IiMwYTFhMTIiLz4KICA8IS0tIGNyZXN0aW5nIHdhdmUgd2l0aCBncmVlbiBnbG93IC0tPgogIDxwYXRoIGQ9Ik0zMCAzMzAgQzYwIDI4MCAxMTAgMjcwIDE1MCAzMDAgQzEzMCAzMDAgMTAwIDMxMCA4MCAzMzUgWiIgZmlsbD0iIzRmOGEzYSIvPgogIDxwYXRoIGQ9Ik02MCAzMjAgcTIwIC0yMiA0OCAtMTQgcS0yNCAyIC00OCAxNCBaIiBmaWxsPSIjZTljOTdhIiBvcGFjaXR5PSIuNyIvPgogIDwhLS0gc3VuIGdsaXR0ZXIgb24gdGhlIHdhdGVyIC0tPgogIDxnIGZpbGw9IiNmN2QzNWEiPgogICAgPHJlY3QgeD0iMjI4IiB5PSIzNTIiIHdpZHRoPSI0NiIgaGVpZ2h0PSIzIiByeD0iMS41Ii8+PHJlY3QgeD0iMjE0IiB5PSIzNzIiIHdpZHRoPSI3MCIgaGVpZ2h0PSIzIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIyNDAiIHk9IjM5MiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMiIHJ4PSIxLjUiLz48cmVjdCB4PSIyMDAiIHk9IjQxMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjMiIHJ4PSIxLjUiLz4KICAgIDxyZWN0IHg9IjI1MCIgeT0iNDMyIiB3aWR0aD0iMzYiIGhlaWdodD0iMyIgcng9IjEuNSIvPgogIDwvZz4KICA8IS0tIHRoZSByYWZ0IGFuZCB0aGUgcGVvcGxlIGNsaW5naW5nIHRvIGl0IC0tPgogIDxwb2x5Z29uIHBvaW50cz0iNDAsNDQwIDE1MCw0MjAgMTYwLDQzNSA1MCw0NTgiIGZpbGw9IiM2YjRhMmUiLz4KICA8cG9seWdvbiBwb2ludHM9IjcwLDQyNSAxNTAsNDEwIDE1Miw0MjAgNzIsNDM2IiBmaWxsPSIjOGE2YTQ0Ii8+CiAgPGcgZmlsbD0iIzFhMTIwZCI+CiAgICA8Y2lyY2xlIGN4PSI5NSIgY3k9IjQxMCIgcj0iNSIvPjxyZWN0IHg9IjkxIiB5PSI0MTQiIHdpZHRoPSI5IiBoZWlnaHQ9IjE0IiByeD0iMyIvPgogICAgPGNpcmNsZSBjeD0iMTE1IiBjeT0iNDA2IiByPSI1Ii8+PHJlY3QgeD0iMTExIiB5PSI0MTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjE0IiByeD0iMyIvPgogICAgPGNpcmNsZSBjeD0iMTMyIiBjeT0iNDA4IiByPSI1Ii8+PHJlY3QgeD0iMTI4IiB5PSI0MTIiIHdpZHRoPSI5IiBoZWlnaHQ9IjEyIiByeD0iMyIvPgogIDwvZz4KICA8IS0tIHRoZSB3YXZlZCByZWQgY2xvdGggLS0+CiAgPGxpbmUgeDE9Ijk1IiB5MT0iNDA1IiB4Mj0iMTAwIiB5Mj0iMzc2IiBzdHJva2U9IiMxYTEyMGQiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTAwLDM3NiAxMTYsMzgwIDEwMCwzODgiIGZpbGw9IiNkODMyMWYiLz4KPC9zdmc+Cg==",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "picasso",
+   "name": "Picasso",
+   "about": "Cubist planes: saturated flats, heavy green outlines, a lilac-grey ground.",
+   "light": {
+    "--tk-bg": "#d6d2d9",
+    "--tk-surface": "#ebe8ec",
+    "--tk-surface-2": "#c9c4cf",
+    "--tk-fg": "#14291c",
+    "--tk-muted": "#5d5a66",
+    "--tk-border": "#14401f",
+    "--tk-accent": "#8d2f67",
+    "--tk-accent-fg": "#f6f0f4",
+    "--tk-danger": "#c62f26",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "3px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#1b1a22",
+    "--tk-surface": "#25232e",
+    "--tk-surface-2": "#302d3b",
+    "--tk-fg": "#f1ead8",
+    "--tk-muted": "#a9a4b8",
+    "--tk-border": "#7fc27a",
+    "--tk-accent": "#f2b81c",
+    "--tk-accent-fg": "#1b1a22",
+    "--tk-danger": "#ee7a6f",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Gill Sans\", \"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "3px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#f08a24",
+     "#8d2f67"
+    ],
+    "dark": [
+     "#f2b81c",
+     "#5ab0e0"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEEgY3ViaXN0IGZhY2UgaW4gZmxhdCBwbGFuZXMgd2l0aCBkYXJrIGdyZWVuIG91dGxpbmVzOiBmaXhlZCBjb2xvdXJzLCBhIGJhY2tncm91bmQgaW1hZ2UuIC0tPgogIDxnIHN0cm9rZT0iIzE0NDAxZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDAwLDAgNDAwLDIwMCAzMDAsMTUwIDMzMCwwIiBmaWxsPSIjZjJiODFjIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjQwMCwxNzAgNDAwLDQ4MCAzMzAsNDgwIDM0MCwyNjAiIGZpbGw9IiM4ZDJmNjciLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDAwLDMzMCA0MDAsNDgwIDM2MCw0ODAiIGZpbGw9IiM5ZmQ4YjQiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iOTAsNDgwIDQwLDI1MCAyMDAsMTcwIDI3MCwzMzAgMjIwLDQ4MCIgZmlsbD0iI2YwOGEyNCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MCwyNTAgMTIwLDE5MCAyMDAsMzAwIDEzMCw0MjAiIGZpbGw9IiM1YWIwZTAiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMTIwLDE5MCAyMDAsMTcwIDE5MCwyNjAiIGZpbGw9IiMxZjdhNGEiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjAwLDMwMCAyNzAsMzMwIDIzMCw0ODAgMTcwLDQ0MCIgZmlsbD0iI2U4NDgxZSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIwLDQ4MCAwLDMwMCA3MCwzMzAgOTAsNDgwIiBmaWxsPSIjOGNjNjNmIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjIzMCw0ODAgMzAwLDQwMCAzNDAsNDgwIiBmaWxsPSIjYzYyZjI2Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjExMCw5MCAxNjAsMjAgMjEwLDEwMCIgZmlsbD0iI2U4OGEyYSIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIxNDAsMTAwIDE5NSw2MCAyMTAsMTEwIiBmaWxsPSIjZjJkMDNhIi8+CiAgPC9nPgogIDwhLS0gdGhlIHByb2ZpbGUgZXllIGFuZCB0aGUgYWxtb25kIGV5ZSAtLT4KICA8Y2lyY2xlIGN4PSIyOTAiIGN5PSIxMjAiIHI9IjMwIiBmaWxsPSIjMmE4YWE4IiBzdHJva2U9IiMxNDQwMWYiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxjaXJjbGUgY3g9IjI4NSIgY3k9IjEyMiIgcj0iMTMiIGZpbGw9IiMxYTJhOGEiLz48Y2lyY2xlIGN4PSIyODMiIGN5PSIxMjAiIHI9IjUiIGZpbGw9IiMxMDEwMTAiLz4KICA8cGF0aCBkPSJNNzAgMjE1IFExMTAgMTg1IDE1MCAyMTUgUTExMCAyNDUgNzAgMjE1IFoiIGZpbGw9IiNhODJmOWEiIHN0cm9rZT0iIzE0NDAxZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGNpcmNsZSBjeD0iMTEwIiBjeT0iMjE1IiByPSI5IiBmaWxsPSIjMTAxMDEwIi8+CiAgPCEtLSBwaW5rIG1vdXRoIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMTMwLDM3MCAxOTAsMzUwIDE3NSw0MDAiIGZpbGw9IiNlOTVhYTAiIHN0cm9rZT0iIzE0NDAxZiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjwvc3ZnPgo=",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "kandinsky",
+   "name": "Kandinsky",
+   "about": "Cream paper, black ink lines, vermilion, violet and yellow shapes.",
+   "light": {
+    "--tk-bg": "#f4ead3",
+    "--tk-surface": "#faf3e0",
+    "--tk-surface-2": "#ece0c3",
+    "--tk-fg": "#1d1b1a",
+    "--tk-muted": "#6f655a",
+    "--tk-border": "#1d1b1a",
+    "--tk-accent": "#c83b26",
+    "--tk-accent-fg": "#faf3e0",
+    "--tk-danger": "#b8372f",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "none"
+   },
+   "dark": {
+    "--tk-bg": "#1b1917",
+    "--tk-surface": "#242120",
+    "--tk-surface-2": "#2e2a28",
+    "--tk-fg": "#f4ead3",
+    "--tk-muted": "#aaa093",
+    "--tk-border": "#f4ead3",
+    "--tk-accent": "#e8b62c",
+    "--tk-accent-fg": "#1b1917",
+    "--tk-danger": "#ee8a7f",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Futura\", \"Century Gothic\", \"Jost\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "0",
+    "--tk-border-width": "2px",
+    "--tk-shadow": "0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35)"
+   },
+   "fire": {
+    "light": [
+     "#d8452f",
+     "#4a7fc0"
+    ],
+    "dark": [
+     "#e8b62c",
+     "#8a7ac0"
+    ]
+   },
+   "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDgwIj4KICA8IS0tIEthbmRpbnNreS1zdHlsZSBjb21wb3NpdGlvbjogY29sb3VycyBhcmUgZml4ZWQsIGl0IGlzIGEgYmFja2dyb3VuZCBpbWFnZS4gLS0+CiAgPGNpcmNsZSBjeD0iMjcwIiBjeT0iMzMwIiByPSIxMTAiIGZpbGw9IiNlOGI2MmMiLz4KICA8cGF0aCBkPSJNMjcwIDIyMCBBMTEwIDExMCAwIDAgMSAzODAgMzMwIEwyNzAgMzMwIFoiIGZpbGw9IiMxZDFiMWEiLz4KICA8cG9seWdvbiBwb2ludHM9IjE1MCw0ODAgMjMwLDI1MCAzOTAsNDgwIiBmaWxsPSIjOGE1YTlhIiBvcGFjaXR5PSIuODUiLz4KICA8cG9seWdvbiBwb2ludHM9IjQwLDQ3MCA0MDAsNDMwIDM5MCw0NTAgNjAsNDgwIiBmaWxsPSIjZDg0NTJmIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMjAsNDAwIDQwMCw0MjAgNDAwLDQ0MCAxNDAsNDQwIiBmaWxsPSIjNGE3ZmMwIi8+CiAgPGc+CiAgICA8cmVjdCB4PSIyMzYiIHk9IjMwMCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjMWQxYjFhIi8+PHJlY3QgeD0iMjgwIiB5PSIzMDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzFkMWIxYSIvPgogICAgPHJlY3QgeD0iMjU4IiB5PSIzMjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzFkMWIxYSIvPjxyZWN0IHg9IjIzNiIgeT0iMzQ0IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZDFiMWEiLz4KICAgIDxyZWN0IHg9IjI4MCIgeT0iMzQ0IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiMxZDFiMWEiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEwIDQ0MCBDNjAgMzkwIDEyMCA0NTAgMTcwIDQxMCBTMjUwIDQwMCAyNDAgNDUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZDFiMWEiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI2MCIgeTE9IjMwMCIgeDI9IjQwMCIgeTI9IjE0MCIgc3Ryb2tlPSIjMWQxYjFhIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cG9seWdvbiBwb2ludHM9IjMzMCwxMTAgMzYwLDE1MCAzMDAsMTUwIiBmaWxsPSIjZDg0NTJmIi8+CiAgPGNpcmNsZSBjeD0iMzY1IiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjMWQxYjFhIi8+PGNpcmNsZSBjeD0iMzY1IiBjeT0iNTAiIHI9IjEzIiBmaWxsPSIjYjliN2Q2Ii8+Cjwvc3ZnPgo=",
+   "logoOpacity": 1.0
+  },
+  {
+   "id": "sage",
+   "name": "Sage.is",
+   "about": "Clean Sage.is look: white and paper, ink-black text, Sage blue accent.",
+   "light": {
+    "--tk-bg": "#ffffff",
+    "--tk-surface": "#faf8f4",
+    "--tk-surface-2": "#e7e8e9",
+    "--tk-fg": "#0b1215",
+    "--tk-muted": "#5b6b71",
+    "--tk-border": "#e3e5e6",
+    "--tk-accent": "#2563eb",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#cc3d33",
+    "--tk-success": "#15803d",
+    "--tk-font": "Inter, Graphik, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--tk-font-display": "Poppins, Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--tk-mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "8px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, .08)"
+   },
+   "dark": {
+    "--tk-bg": "#0b1215",
+    "--tk-surface": "#141e22",
+    "--tk-surface-2": "#243138",
+    "--tk-fg": "#faf8f4",
+    "--tk-muted": "#9dadb3",
+    "--tk-border": "#2b383e",
+    "--tk-accent": "#7aa2ff",
+    "--tk-accent-fg": "#0b1215",
+    "--tk-danger": "#e57368",
+    "--tk-success": "#4ade80",
+    "--tk-font": "Inter, Graphik, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--tk-font-display": "Poppins, Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--tk-mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "8px",
+    "--tk-border-width": "1px",
+    "--tk-shadow": "0 4px 24px rgba(0, 0, 0, .6)"
+   },
+   "fire": {
+    "light": [
+     "#2563eb",
+     "#7ca1f3"
+    ],
+    "dark": [
+     "#7aa2ff",
+     "#afc7ff"
+    ]
+   },
+   "logo": "data:image/webp;base64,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",
+   "logoOpacity": 0.9
+  },
+  {
+   "id": "terracota",
+   "name": "Rich Terracota",
+   "about": "Warm cream, deep cocoa ink, terracotta accent and amber sun-glow.",
+   "light": {
+    "--tk-bg": "#f6ece1",
+    "--tk-surface": "#fcf5ec",
+    "--tk-surface-2": "#efdfcf",
+    "--tk-fg": "#3b1f16",
+    "--tk-muted": "#8a6657",
+    "--tk-border": "#e3cdb9",
+    "--tk-accent": "#a95439",
+    "--tk-accent-fg": "#ffffff",
+    "--tk-danger": "#b3261e",
+    "--tk-success": "#15803d",
+    "--tk-font": "\"Poppins\", \"Montserrat\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Playfair Display\", \"Iowan Old Style\", Georgia, \"Times New Roman\", serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "28px",
+    "--tk-border-width": "1.5px",
+    "--tk-shadow": "0 6px 28px rgba(122, 52, 30, .14)"
+   },
+   "dark": {
+    "--tk-bg": "#2a1410",
+    "--tk-surface": "#351a14",
+    "--tk-surface-2": "#43231a",
+    "--tk-fg": "#f6e6d6",
+    "--tk-muted": "#c5a18f",
+    "--tk-border": "#532c20",
+    "--tk-accent": "#d9805f",
+    "--tk-accent-fg": "#2a1410",
+    "--tk-danger": "#ff9a86",
+    "--tk-success": "#4ade80",
+    "--tk-font": "\"Poppins\", \"Montserrat\", \"Segoe UI\", system-ui, sans-serif",
+    "--tk-font-display": "\"Playfair Display\", \"Iowan Old Style\", Georgia, \"Times New Roman\", serif",
+    "--tk-mono": "ui-monospace, \"Cascadia Code\", \"SF Mono\", Menlo, Consolas, monospace",
+    "--tk-radius": "28px",
+    "--tk-border-width": "1.5px",
+    "--tk-shadow": "0 6px 28px rgba(0, 0, 0, .55)"
+   },
+   "fire": {
+    "light": [
+     "#b96247",
+     "#e9a23b"
+    ],
+    "dark": [
+     "#d9805f",
+     "#f0b04c"
+    ]
+   }
+  }
+ ]
+}

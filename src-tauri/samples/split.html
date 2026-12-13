@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<title>Dinner Bill Splitter</title>
+<style>
+  .tk-app { gap: 20px; }
+  .inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .tk-field input[type="number"] { width: 100%; }
+  .tk-field input[type="range"] { width: 100%; accent-color: var(--tk-accent); }
+  .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { padding: 14px 16px; }
+  .stat .tk-big { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stat.main { border-color: var(--tk-accent); }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .person { padding: 12px; text-align: center; }
+  .person .face { font-size: 22px; }
+  .person .amt { font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="tk-app">
+  <div class="inputs">
+    <label class="tk-field">Bill <span class="val" id="billV"></span>
+      <input type="number" id="bill" min="0" step="0.5" value="86.40"></label>
+    <label class="tk-field">Tip <span class="val" id="tipV"></span>
+      <input type="range" id="tip" min="0" max="30" step="1" value="15"></label>
+    <label class="tk-field">People <span class="val" id="countV"></span>
+      <input type="range" id="count" min="1" max="12" step="1" value="4"></label>
+  </div>
+  <div class="stats">
+    <div class="tk-card stat main"><div class="tk-muted">Each person pays</div><div class="tk-big" id="each"></div></div>
+    <div class="tk-card stat"><div class="tk-muted">Tip</div><div class="tk-big" id="tipAmt"></div></div>
+    <div class="tk-card stat"><div class="tk-muted">Total</div><div class="tk-big" id="total"></div></div>
+  </div>
+  <div class="people" id="people"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" });
+const faces = ["🙂", "😄", "😎", "🤓", "😋", "🥳", "😊", "🤠", "😃", "🧐", "😁", "🤗"];
+
+function compute() {
+  const bill = Math.max(0, +$("bill").value || 0), pct = +$("tip").value, n = +$("count").value;
+  const tip = bill * pct / 100, total = bill + tip;
+  // Work in cents so the shares always add up to the total.
+  const cents = Math.round(total * 100), base = Math.floor(cents / n), extra = cents - base * n;
+  $("billV").textContent = money.format(bill);
+  $("tipV").textContent = pct + "%";
+  $("countV").textContent = n;
+  $("each").textContent = money.format(cents / n / 100);
+  $("tipAmt").textContent = money.format(tip);
+  $("total").textContent = money.format(total);
+  $("people").innerHTML = Array.from({ length: n }, (_, i) =>
+    `<div class="tk-card person"><div class="face">${faces[i % faces.length]}</div><div class="tk-muted">Person ${i + 1}</div><div class="amt">${money.format((base + (i < extra ? 1 : 0)) / 100)}</div></div>`
+  ).join("");
+}
+
+for (const id of ["bill", "tip", "count"]) tk.on($(id), "input", compute, "recalculating");
+tk.safe("starting up", compute)();
+</script>
+</body>
+</html>

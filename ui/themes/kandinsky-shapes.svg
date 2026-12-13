@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- Kandinsky-style composition: colours are fixed, it is a background image. -->
+  <circle cx="270" cy="330" r="110" fill="#e8b62c"/>
+  <path d="M270 220 A110 110 0 0 1 380 330 L270 330 Z" fill="#1d1b1a"/>
+  <polygon points="150,480 230,250 390,480" fill="#8a5a9a" opacity=".85"/>
+  <polygon points="40,470 400,430 390,450 60,480" fill="#d8452f"/>
+  <polygon points="120,400 400,420 400,440 140,440" fill="#4a7fc0"/>
+  <g>
+    <rect x="236" y="300" width="22" height="22" fill="#1d1b1a"/><rect x="280" y="300" width="22" height="22" fill="#1d1b1a"/>
+    <rect x="258" y="322" width="22" height="22" fill="#1d1b1a"/><rect x="236" y="344" width="22" height="22" fill="#1d1b1a"/>
+    <rect x="280" y="344" width="22" height="22" fill="#1d1b1a"/>
+  </g>
+  <path d="M10 440 C60 390 120 450 170 410 S250 400 240 450" fill="none" stroke="#1d1b1a" stroke-width="16" stroke-linecap="round"/>
+  <line x1="60" y1="300" x2="400" y2="140" stroke="#1d1b1a" stroke-width="2"/>
+  <polygon points="330,110 360,150 300,150" fill="#d8452f"/>
+  <circle cx="365" cy="50" r="24" fill="#1d1b1a"/><circle cx="365" cy="50" r="13" fill="#b9b7d6"/>
+</svg>

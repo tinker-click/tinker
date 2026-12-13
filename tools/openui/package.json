@@ -1,0 +1,14 @@
+{
+  "name": "tenkts-openui",
+  "private": true,
+  "type": "module",
+  "description": "Builds the OpenUI renderer for widgets and the component section of the OpenUI system prompt.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@openuidev/lang-core": "1.0.1",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7"
+  }
+}

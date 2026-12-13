@@ -1,0 +1,94 @@
+/* The Publish dialog: publishing the app on screen as a web page. */
+#card.publish .publish-input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+#card.publish .publish-input:focus { outline: none; border-color: var(--accent); }
+#card.publish .publish-label { display: block; margin: 12px 0 8px; color: var(--muted); font-size: 0.92em; }
+#card.publish .publish-label .publish-input { margin-top: 4px; color: var(--fg); }
+#card.publish .publish-pictures { margin: 14px 0 0; padding: 10px 12px 12px; border: 1px solid var(--border); border-radius: 12px; }
+#card.publish .publish-pictures legend { padding: 0 6px; font-size: 0.92em; font-weight: 600; }
+#card.publish .publish-hint { margin: 0 0 10px; color: var(--muted); font-size: 0.88em; }
+#card.publish .publish-picture-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+#card.publish .publish-picture { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; }
+#card.publish .publish-picture:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#card.publish .publish-picture:has(input:checked) { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+#card.publish .publish-picture.off { opacity: 0.55; }
+#card.publish .publish-thumb { flex: none; width: 48px; height: 48px; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--muted) 18%, transparent); display: grid; place-items: center; }
+#card.publish .publish-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#card.publish .publish-picture-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#card.publish .publish-picture-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#card.publish .publish-picture-size { color: var(--muted); font-size: 0.85em; }
+#card.publish .publish-picture input[type=checkbox] { flex: none; width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+#card.publish .publish-row { display: flex; align-items: center; gap: 4px; }
+#card.publish .publish-shared-list { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 0.92em; }
+#card.publish .publish-shared-list li { padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--muted) 10%, transparent); }
+#card.publish .publish-shared-list strong { font-weight: 600; }
+#card.publish .publish-shared > .publish-hint:empty { display: none; }
+#card.publish label.publish-toggle { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); color: var(--fg); font-size: 0.92em; font-weight: 500; cursor: pointer; } /* beat the stacked #card label */
+#card.publish .publish-toggle .switch { margin: 0; }
+#card.publish .publish-code { padding-top: 12px; border-top: 1px solid var(--border); }
+#card.publish .publish-code .publish-label { margin: 0 0 6px; color: var(--fg); font-weight: 500; }
+#card.publish .publish-code .publish-row { align-items: stretch; gap: 8px; }
+#card.publish .publish-code .publish-input { flex: 1; min-width: 0; }
+#card.publish .publish-code .publish-hint { margin: 6px 0 0; }
+#card.publish .publish-code .publish-error:empty { display: none; }
+#card.publish .publish-suggest { flex: none; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; font-size: 0.92em; white-space: nowrap; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+#card.publish .publish-suggest:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#card.publish .publish-suggest:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#card .publish-check { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 0.92em; cursor: pointer; }
+#card .publish-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+#card.publish .publish-choice { display: flex; gap: 18px; }
+#card.publish .publish-choice .publish-check { margin-top: 0; }
+#card.publish .publish-prefix { color: var(--muted); white-space: nowrap; font-size: 0.92em; }
+#card.publish .publish-url { margin: 6px 0 0; color: var(--muted); font-size: 0.92em; word-break: break-all; }
+#card.publish .publish-state:empty { display: none; }
+#card.publish .publish-state { min-height: 1.2em; margin: 6px 0 0; color: var(--muted); font-size: 0.92em; }
+#card.publish .publish-error { margin: 8px 0 0; color: var(--danger, #c2410c); }
+#card.publish .actions button.danger { margin-right: auto; }
+
+#card.rename .rename-input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; }
+#card.rename .rename-input:focus { outline: none; border-color: var(--accent); }
+#card.rename .rename-error { margin: 0; color: var(--danger, #c0392b); font-size: 13px; }
+
+/* App > Add to Start menu…: the icon beside the name, and where the shortcut goes. */
+#card.app-export .app-export-row { display: flex; align-items: center; gap: 12px; }
+#card.app-export .app-export-icon { flex: none; width: 56px; height: 56px; }
+#card.app-export .app-export-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+#card.app-export .app-export-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Share > Send to…: the address and an optional note. */
+#card.send-app { max-width: 480px; }
+#card.send-app .send-field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
+#card.send-app .send-field input,
+#card.send-app .send-field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; font-size: 14px; resize: vertical; }
+#card.send-app .send-field input:focus,
+#card.send-app .send-field textarea:focus { outline: none; border-color: var(--accent); }
+#card.send-app .send-error { margin: 0; color: var(--danger, #c0392b); font-size: 13px; }
+#card.send-app label.send-share { flex-direction: row; align-items: center; gap: 8px; color: var(--fg); font-size: 14px; cursor: pointer; } /* beat the stacked #card label */
+#card.send-app label.send-share[hidden] { display: none; }
+#card.send-app .send-share-note { margin: -4px 0 0 24px; font-size: 13px; }
+
+/* Share > View Inbox: apps people sent you, each with Decline and Accept (or Open, once accepted). */
+#card.inbox .inbox-list li { align-items: flex-start; }
+#card.inbox .inbox-pic { flex: none; width: 56px; height: 42px; border-radius: 7px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; }
+#card.inbox .inbox-pic img { width: 100%; height: 100%; object-fit: cover; }
+#card.inbox .inbox-pic.tile { color: #fff; font-weight: 600; font-size: 18px; }
+#card.inbox .inbox-note { margin-top: 5px; padding: 6px 10px; border-left: 2px solid var(--border); color: var(--fg); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#card.inbox .inbox-acts { flex: none; display: flex; align-items: center; gap: 8px; align-self: center; }
+#card.inbox .inbox-list .del, #card.inbox .inbox-list .open { opacity: 1; }
+#card.inbox .accept { padding: 5px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--accent-fg, #fff); font-size: 13px; cursor: pointer; }
+#card.inbox .accept:hover { filter: brightness(1.08); }
+#card.inbox .accept:disabled { opacity: 0.5; cursor: default; }
+#card.inbox .inbox-done { color: var(--muted); font-size: 13px; }
+#card.inbox li.accepted .t { color: var(--muted); }
+
+/* Share > Who has its data…: each person with their role (a choice, for the owner) and Remove. */
+#card.people .people-acts { flex: none; display: flex; align-items: center; gap: 8px; }
+#card.people .people-list .del { opacity: 1; }
+#card.people select.people-role { padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; font-size: 13px; }
+#card.people select.people-role:focus { outline: none; border-color: var(--accent); }
+#card.people span.people-role { color: var(--muted); font-size: 13px; }
+#card.people .actions .add { margin-right: auto; }
+/* Preview as a visitor: the page in a frame, and what it could not give the app. */
+#card.publish .publish-preview-frame { position: relative; height: min(60vh, 640px); margin: 12px 0 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+#card.publish .publish-preview-report { margin: 12px 0 0; }
+#card.publish .publish-preview-report .publish-shared-list { margin-bottom: 8px; }
+#card.publish .actions .publish-preview-button { margin-right: auto; }

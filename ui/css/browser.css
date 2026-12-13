@@ -1,0 +1,72 @@
+/* ---------- browser view (native webview sits over #browser-view) ---------- */
+
+#browser {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 8px;
+  background: var(--bg);
+  z-index: 2;
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+.browser-bar button {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.browser-bar button:hover { background: var(--surface-2); color: var(--fg); }
+/* The way back to the app: labelled and outlined so it is found at a glance. */
+.browser-bar #browser-close {
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+  margin-left: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+}
+.browser-bar #browser-close:hover { border-color: var(--accent); background: var(--surface-2); }
+#browser-form { flex: 1; min-width: 0; }
+#browser-url {
+  width: 100%;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  outline: 0;
+  font-size: 14px;
+}
+#browser-url:focus { border-color: var(--accent); }
+#browser.loading #browser-url {
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 18%, transparent), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: loading 1.1s linear infinite;
+}
+@keyframes loading { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+#browser-view {
+  flex: 1;
+  min-height: 0;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}

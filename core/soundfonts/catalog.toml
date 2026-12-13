@@ -1,0 +1,52 @@
+# The fonts the Soundfonts card (/soundfonts) offers besides the built-in one.
+# None is shipped: each is downloaded from `url` and must have exactly `size`
+# bytes and this `sha256`. Pin `url` to a release or commit, never a branch, so
+# the file never changes under the checksum.
+
+[[font]]
+id = "sonifont"
+name = "SoniFont"
+author = "NitroShoe"
+about = "Mobile-phone style General MIDI sounds, small and bright, with reverb and chorus."
+size = 2015508
+url = "https://github.com/nitro-shoe/sonifont/releases/download/v1.1/SoniFont.sf2"
+sha256 = "025c670a13f2b63cf6c5bb05f9a5e2c78a3c97c632f6d5d4901e2b6db61ffb5f"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+homepage = "https://github.com/nitro-shoe/sonifont"
+
+[[font]]
+id = "generaluser-gs"
+name = "GeneralUser GS"
+author = "S. Christian Collins"
+about = "A well-balanced General MIDI and GS set: good pianos, strings and drums for its size."
+size = 32319396
+url = "https://github.com/mrbumpy409/GeneralUser-GS/raw/97049183643d5fc5a9322a69c5b09efb667c6c3a/GeneralUser-GS.sf2"
+sha256 = "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+license = "GeneralUser GS License v2.0"
+license_url = "https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt"
+homepage = "https://schristiancollins.com/generaluser.php"
+
+[[font]]
+id = "musescore-general-sf3"
+name = "MuseScore General (compressed)"
+author = "MuseScore"
+about = "MuseScore's default instruments, compressed: full quality in a fifth of the space."
+size = 39900972
+url = "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf3"
+sha256 = "5b85b6c2c61d10b2b91cddd41efcce7b25cd31c8271d511c73afafbef20b6fa3"
+license = "MIT"
+license_url = "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General_License.md"
+homepage = "https://musescore.org/en/handbook/4/soundfonts-and-sfz-files"
+
+[[font]]
+id = "musescore-general"
+name = "MuseScore General"
+author = "MuseScore"
+about = "The same instruments uncompressed. Large, but the quickest to load on slow computers."
+size = 215614036
+url = "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2"
+sha256 = "ee51d2c4b1525e70f19a45909c4fd7a2e26d91d115fa89dbf5a6bc413d8b9bf3"
+license = "MIT"
+license_url = "https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General_License.md"
+homepage = "https://musescore.org/en/handbook/4/soundfonts-and-sfz-files"

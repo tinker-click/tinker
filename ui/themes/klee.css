@@ -1,0 +1,41 @@
+/* Paul Klee -- watercolour patchwork on raw linen: ochre, terracotta, olive, teal and a few round suns. */
+html[data-theme="klee"] {
+  --bg: #efe4c8; --surface: #f6eed8; --surface-2: #e6d8b4; --fg: #3b2a22; --muted: #7d6a58; --border: #b9a27a;
+  --accent: #b34f20; --accent-fg: #fbf3df; --danger: #b8372f; --shadow: none;
+  --font: "Gill Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="klee"] {
+    --bg: #231a15; --surface: #2d221b; --surface-2: #392b21; --fg: #f0e2c0; --muted: #b3a283; --border: #6b5642;
+    --accent: #e8a923; --accent-fg: #231a15; --danger: #ee8a7f;
+  }
+}
+/* Vertical watercolour strips along the page, like the patchwork of the painting. */
+html[data-theme="klee"] body {
+  background-image:
+    linear-gradient(90deg,
+      color-mix(in srgb, #d9622b 14%, transparent) 0 7%,
+      color-mix(in srgb, #e8a923 16%, transparent) 7% 15%,
+      color-mix(in srgb, #8a4a52 12%, transparent) 15% 21%,
+      transparent 21% 79%,
+      color-mix(in srgb, #5f9a8a 14%, transparent) 79% 87%,
+      color-mix(in srgb, #8a9a3a 16%, transparent) 87% 94%,
+      color-mix(in srgb, #3f6aa0 12%, transparent) 94% 100%);
+  background-attachment: fixed;
+}
+html[data-theme="klee"] #app { z-index: 1; }
+html[data-theme="klee"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("klee-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="klee"] body::after { width: 220px; height: 264px; } }
+@media (prefers-color-scheme: dark) { html[data-theme="klee"] body::after { opacity: .7; } }
+html[data-theme="klee"] #title { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+html[data-theme="klee"] #composer, html[data-theme="klee"] #card { border-width: 2px; border-radius: 4px; }
+html[data-theme="klee"] #send { background: #e8c23a; color: #3b2a22; border: 2px solid #3b2a22; border-radius: 50%; }
+html[data-theme="klee"] .actions button.primary { background: #d9622b; color: #fbf3df; border-color: #8a3a16; }
+html[data-theme="klee"] .actions button { border-width: 2px; border-radius: 3px; }
+html[data-theme="klee"] { --fire: #d9622b; --fire-2: #e8c23a; }
+@media (prefers-color-scheme: dark) { html[data-theme="klee"] { --fire: #e8a923; --fire-2: #5f9a8a; } }
+html[data-theme="klee"] { --slot-radius: 4px; } /* matches the composer */

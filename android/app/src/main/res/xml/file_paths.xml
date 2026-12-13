@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app hands to other apps: app files made for Share… (LibraryActions.kt),
+     and copies of stored files to open or export (Files.kt). -->
+<paths>
+    <cache-path name="export" path="export/" />
+    <cache-path name="files" path="files/" />
+</paths>

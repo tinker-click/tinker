@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinker Floorplan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: an architect's sheet. A title block on top, the plan drawn on a grid, a room schedule beside it. */
+:root{
+  --paper:#e9eef3; --sheet:#f3f6f9; --ink:#18324f; --ink-2:#56708c; --wall:#18324f;
+  --room:#f8fafc; --grid:rgba(24,50,79,.07); --accent:#c45f12; --accent-soft:rgba(196,95,18,.13);
+  --glass:#dbeef5; --line:rgba(24,50,79,.16);
+  --b-desktop:#e1e9f1; --b-core:#e4e6f3; --b-mobile:#e1eeea; --b-records:#ece8e1; --b-server:#e8e4ef; --b-workshop:#e8eae2; --b-outside:transparent;
+  --f-title:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-body:Inter,system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0c2340; --sheet:#0f2a4b; --ink:#dbe8f5; --ink-2:#8eabc8; --wall:#cfe1f3;
+  --room:#11315a; --grid:rgba(219,232,245,.06); --accent:#ffb454; --accent-soft:rgba(255,180,84,.16);
+  --glass:#164a70; --line:rgba(219,232,245,.16);
+  --b-desktop:#0f2c50; --b-core:#112a55; --b-mobile:#0e3049; --b-records:#16304b; --b-server:#152a52; --b-workshop:#122e47;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0c2340; --sheet:#0f2a4b; --ink:#dbe8f5; --ink-2:#8eabc8; --wall:#cfe1f3;
+  --room:#11315a; --grid:rgba(219,232,245,.06); --accent:#ffb454; --accent-soft:rgba(255,180,84,.16);
+  --glass:#164a70; --line:rgba(219,232,245,.16);
+  --b-desktop:#0f2c50; --b-core:#112a55; --b-mobile:#0e3049; --b-records:#16304b; --b-server:#152a52; --b-workshop:#122e47;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+
+/* title block */
+header.tb{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end;border:1.5px solid var(--wall);background:var(--sheet);padding:14px 18px}
+.tb h1{font-family:var(--f-title);font-weight:600;font-size:34px;letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1;text-wrap:balance}
+.tb p{margin:6px 0 0;color:var(--ink-2);max-width:68ch}
+.tb .meta{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-family:var(--f-mono);font-size:11px;color:var(--ink-2);border-left:1px solid var(--line);padding-left:14px}
+.tb .meta b{color:var(--ink);font-weight:500}
+.controls{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 12.5px var(--f-body);color:var(--ink);background:var(--room);border:1.5px solid var(--wall);padding:6px 12px;cursor:pointer;border-radius:2px}
+button:hover{background:var(--accent-soft)}
+button:focus-visible,.room:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+button.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.hint{font-size:12px;color:var(--ink-2)}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1.5px solid var(--wall);background:var(--sheet);overflow-x:auto;position:relative}
+.plan svg{display:block;width:100%;min-width:980px;height:auto}
+
+/* svg */
+.gridbg{fill:url(#grid)}
+.bldg rect{stroke:var(--wall);stroke-width:5;stroke-linejoin:miter}
+.bldg text{font:600 13px var(--f-title);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-2)}
+.room{cursor:pointer;transition:opacity .35s}
+.room .floor{fill:var(--room);transition:fill .25s}
+.room.glass .floor{fill:url(#glass)}
+.room.outside .floor{fill:var(--sheet)}
+.room .walls{fill:none;stroke:var(--wall);stroke-width:2.5}
+.room.outside .walls{stroke-dasharray:7 5;stroke-width:1.5}
+.room.glass .walls{stroke-width:1.5}
+.room .t{font:600 15px var(--f-title);letter-spacing:.05em;text-transform:uppercase;fill:var(--ink)}
+.room .p{font:400 9.5px var(--f-mono);fill:var(--ink-2)}
+.room .f{font:400 9px var(--f-mono);fill:var(--ink)}
+.room .fb{fill:none;stroke:var(--ink-2);stroke-width:1}
+.room .area{font:500 9px var(--f-mono);fill:var(--ink-2)}
+.room:hover .floor{fill:var(--accent-soft)}
+.room.sel .floor{fill:var(--accent-soft)}
+.room.sel .walls{stroke:var(--accent)}
+.room.on-path .walls{stroke:var(--accent)}
+body.focus .room.dim{opacity:.32}
+.door .gap{stroke:var(--room);stroke-width:4.5}
+.door .jamb{stroke:var(--wall);stroke-width:1.5}
+.door .swing{fill:none;stroke:var(--ink-2);stroke-width:.8;stroke-dasharray:2 2}
+.room-door.outside .gap{stroke:var(--sheet)}
+.conduit{fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:5 5;opacity:.55;animation:flow 1.6s linear infinite;transition:opacity .3s,stroke .3s}
+.conduit.hot{stroke:var(--accent);opacity:1;stroke-width:2.2;animation-duration:.7s}
+body.focus .conduit:not(.hot){opacity:.12}
+body.touring .conduit:not(.hot){opacity:.12}
+.hit{fill:none;stroke:transparent;stroke-width:12;cursor:help}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.pkt{fill:var(--ink-2);opacity:.7}
+.pkt.hot{fill:var(--accent);opacity:1}
+body.focus .pkt:not(.hot),body.touring .pkt:not(.hot){opacity:.1}
+.token{fill:var(--accent)}
+.token-halo{fill:var(--accent);opacity:.25}
+.you text{font:600 12px var(--f-title);letter-spacing:.12em;fill:var(--accent)}
+.you circle{fill:var(--accent)}
+.note{font:400 10px var(--f-mono);fill:var(--ink-2)}
+.walls.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--sheet);font:500 11px var(--f-mono);padding:4px 8px;border-radius:2px;white-space:nowrap;transform:translate(-50%,-140%)}
+
+/* schedule panel */
+aside{border:1.5px solid var(--wall);background:var(--sheet);min-width:0}
+aside .hd{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+aside .hd span{font:600 12px var(--f-title);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+aside .bd{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+aside h2{font:600 24px var(--f-title);letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1.05;text-wrap:balance}
+aside code,.mono{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);overflow-wrap:anywhere}
+aside p{margin:0}
+aside h3{font:600 12px var(--f-title);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.files li{font:400 11.5px var(--f-mono);display:flex;gap:8px}
+.files li::before{content:"";width:7px;height:7px;border:1px solid var(--ink-2);flex:none;margin-top:5px}
+.doorlist button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;border-width:1px;padding:6px 8px;background:transparent}
+.doorlist button:hover{background:var(--accent-soft)}
+.doorlist .dir{font:500 11px var(--f-mono);color:var(--accent);grid-row:span 2;padding-top:1px}
+.doorlist .nm{font-weight:600}
+.doorlist .lb{font:400 11px var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere}
+.stat{display:flex;gap:16px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2)}
+.stat b{display:block;font:600 22px var(--f-title);color:var(--ink);letter-spacing:.02em}
+.dir-list{display:flex;flex-direction:column;gap:12px}
+.dir-list .grp h3{display:flex;align-items:center;gap:8px}
+.swatch{width:12px;height:12px;border:1.5px solid var(--wall);flex:none}
+.dir-list button{border:none;background:none;padding:2px 0;text-align:left;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dir-list button:hover{color:var(--accent);background:none}
+.dir-list ul{flex-direction:row;flex-wrap:wrap;gap:2px 12px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12.5px}
+.legend svg{width:36px;height:16px}
+
+.tour{border:1.5px solid var(--accent);background:var(--sheet);padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.tour .step{font:600 28px var(--f-title);color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.tour .txt{min-width:0}
+.tour .txt b{font:600 15px var(--f-title);letter-spacing:.05em;text-transform:uppercase;display:block}
+.tour .btns{display:flex;gap:6px}
+@media (max-width:640px){.tour{grid-template-columns:auto 1fr}.tour .btns{grid-column:1/-1}header.tb{grid-template-columns:1fr}.tb .meta{border-left:none;padding-left:0}}
+
+@media (prefers-reduced-motion:reduce){.conduit{animation:none}.walls.draw{animation:none;stroke-dasharray:none}}
+</style>
+
+<div class="wrap">
+  <header class="tb">
+    <div>
+      <h1>Tinker Floorplan</h1>
+      <p>The tinker.click repository drawn as a building. Each room is one part of the code, its floor area is its size in lines, and the doors are where one part calls another. Click a room to see what it holds and where its doors lead.</p>
+    </div>
+    <div class="meta" aria-label="Drawing details">
+      <span>Sheet</span><b>A-101 · Ground floor</b>
+      <span>Scale</span><b>area ≈ lines of code</b>
+      <span>Drawn</span><b>24 Nov 2026 · main @ 60709f06</b>
+    </div>
+    <div class="controls">
+      <button class="primary" id="tourBtn" type="button">▶ Follow a request</button>
+      <button id="flowBtn" type="button" aria-pressed="true">Moving traffic</button>
+      <button id="clearBtn" type="button">Clear selection</button>
+      <span class="hint">Hover a corridor for what passes through it. Esc clears.</span>
+    </div>
+  </header>
+
+  <div class="tour" id="tour" hidden>
+    <div class="step" id="tourStep">01</div>
+    <div class="txt"><b id="tourTitle"></b><span id="tourText"></span></div>
+    <div class="btns">
+      <button id="tourPrev" type="button">Back</button>
+      <button id="tourPause" type="button">Pause</button>
+      <button id="tourNext" type="button">Next</button>
+      <button id="tourEnd" type="button">End tour</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="plan" id="plan">
+      <svg id="svg" viewBox="0 0 1640 1040" role="img" aria-label="Floorplan of the Tinker codebase"></svg>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <aside aria-live="polite">
+      <div class="hd"><span id="panelKicker">Room schedule</span><span class="mono" id="panelCode"></span></div>
+      <div class="bd" id="panel"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const BUILDINGS = {
+  outside:  {name:"Outside", tint:"--b-outside"},
+  mobile:   {name:"Mobile annex", tint:"--b-mobile", rect:[30,190,300,340]},
+  core:     {name:"Engine · tinker-core", tint:"--b-core", rect:[350,190,640,340]},
+  desktop:  {name:"Desktop app · src-tauri + ui", tint:"--b-desktop", rect:[30,560,960,420]},
+  records:  {name:"Records hall · tenkts-store", tint:"--b-records", rect:[1020,190,250,340]},
+  workshop: {name:"Workshop", tint:"--b-workshop", rect:[1020,560,250,420]},
+  server:   {name:"Server · tinker.click", tint:"--b-server", rect:[1300,130,310,850]},
+};
+
+// [id, building, x, y, w, h, title, path, loc, blurb, files, kind]
+const ROOMS = [
+ ["providers","outside",370,30,380,110,"Model providers","api.anthropic.com · /v1 endpoints",0,
+  "Anthropic (Claude Opus 5.5 by default), OpenAI, OpenCode Go, Mistral, OpenRouter, local models through Ollama, LM Studio or llama.cpp, and any OpenAI-compatible endpoint.",
+  ["Anthropic /messages","OpenAI /chat/completions","Responses /responses"],"outside"],
+ ["jev","outside",770,30,200,110,"Prompt clarifier","Jev · a small fast model",0,
+  "Asked when a short first request is vague, when a library match is unsure, and, in the automatic prompt mode, which prompt parts and tools a request needs.",
+  ["fitting() in 1.2 s","route · pick_tools"],"outside"],
+ ["r2","outside",1040,40,210,100,"Off-site backup","Cloudflare R2 · Litestream",0,
+  "Litestream streams the server's SQLite database to R2 when the compose file runs with the backup profile.",
+  ["litestream.yml"],"outside"],
+ ["visitors","outside",1335,20,235,90,"The web","tinker.click/<handle>/<name>",0,
+  "People open published apps as ordinary web pages. A page can take answers from its visitors through tinker.shared.",
+  ["published pages","gallery visitors"],"outside"],
+
+ ["ffi","mobile",50,210,260,100,"UniFFI bridge","ffi/ · tinker-ffi",7265,
+  "tinker-core for the phone apps: a Conversation that runs requests through the shared agent loop and calls back into a Swift or Kotlin TurnListener. It also keeps the on-device library.",
+  ["conversation.rs","local.rs","model.rs","publish.rs"]],
+ ["ios","mobile",50,330,125,180,"iOS · iPad","ios/Tinker",109118,
+  "The native SwiftUI app for iPhone and iPad over the shared engine. The count includes its UI tests.",
+  ["AppModel.swift","Bridge.swift","LibraryAPI.swift","Chat.swift","Fire.swift"]],
+ ["android","mobile",185,330,125,180,"Android","android/app",27795,
+  "The native Kotlin app. Gradle builds the engine with cargo-ndk and generates the Kotlin bindings.",
+  ["MainActivity.kt","Workbench.kt","Api.kt","Browser.kt"]],
+
+ ["c-agent","core",370,210,190,145,"Agent loop","core/src/agent.rs",1125,
+  "Stream a response, run each tool call through a Host, add the results, and repeat until the model ends its turn (30 steps by default). The host brings the UI and the storage.",
+  ["agent.rs · MAX_STEPS","trace.rs · Tracer","shown.rs"]],
+ ["c-llm","core",580,210,190,145,"Model clients","core/src/llm · provider.rs",3146,
+  "Streaming clients for the Anthropic, OpenAI-compatible and Responses APIs over server-sent events. context.rs shortens long conversations to fit the model's window.",
+  ["anthropic.rs","openai.rs","responses.rs","sse.rs","context.rs"]],
+ ["c-prompts","core",790,210,190,145,"Prompt kitchen","core/prompts · blocks.rs",4119,
+  "System prompts are built from blocks in core/prompts/blocks and joined by recipes.toml. guide.rs keeps only the sections a request needs, and markers such as <now/> are filled in on each request.",
+  ["blocks.rs · recipes.toml","guide.rs","compose.rs","markers.rs"]],
+ ["c-tools","core",370,370,190,145,"Tools & screen","core/src/tools.rs · screen.rs",3544,
+  "Every tool definition sent to the model (render_ui, split_ui, apps_* and the rest), the window tree behind split screens, saved layouts and OpenUI apps.",
+  ["tools.rs","library_tools.rs","screen.rs","openui.rs","layouts.rs"]],
+ ["c-lib","core",580,370,190,145,"Library logic","fuzzy.rs · library.rs · coach.rs",8112,
+  "Decides whether a request opens a saved app: word and character-trigram scores, then open, offer choices, ask the clarifier, or build. The coach's questions improve a short first request.",
+  ["fuzzy.rs","library.rs · decide()","clarify.rs","coach.rs","like_app.rs"]],
+ ["c-priv","core",790,370,190,145,"Connectors & privacy","connectors · privacy · mcp.rs",10231,
+  "SQLite, PostgreSQL, SQL Server, email and plugin connectors; MCP servers over HTTP; the scrubber that swaps personal data for placeholders; the vault's Argon2id cryptography.",
+  ["connectors/sql.rs","privacy/tokens.rs","mcp.rs","vault.rs"]],
+
+ ["commands","desktop",50,580,250,160,"Command hall","src-tauri/src/commands",10738,
+  "Every Tauri command the page can invoke, one file per area: turns, the library, publishing, the inbox, groups, themes, settings and more.",
+  ["turns.rs · send_message","library.rs","publish.rs","app_files.rs","settings.rs"]],
+ ["agent","desktop",320,580,220,160,"Desktop agent","src-tauri/src/agent",2753,
+  "The desktop around the shared loop. A turn runs the library lookup, then tinker_core::agent::run with DesktopHost, which handles approvals, tools, saving and statistics. It also places and splits windows.",
+  ["turn.rs","library.rs","windows.rs","widget.rs","like.rs"]],
+ ["tools","desktop",560,580,200,160,"Tool shop","src-tauri/src/tools",1831,
+  "What each tool does once you allow it: files anywhere on the computer, web requests, shell commands, shared folders, stored files, and PowerPoint through an embedded JavaScript engine.",
+  ["sysop.rs","exec/fs.rs","exec/http.rs","exec/run.rs","exec/pptx.rs"]],
+ ["dconn","desktop",780,580,190,160,"Connector room","src-tauri/src/connectors",2520,
+  "The desktop's connector registry and settings pages: email over IMAP and SMTP, MCP servers run as programs over stdio, connector plugins, databases, and the app library itself.",
+  ["mod.rs · registry","email/","mcp/client.rs","plugin/","apps.rs"]],
+ ["foyer","desktop",50,760,360,200,"Foyer · host page","ui/",55524,
+  "Everything you see: a title and an input box. On Enter the composer glides to the bottom, tasks park in the rail, and overlays show pickers and approval dialogs. The count includes every translation in ui/locales.",
+  ["composer/input.js","stage/layout.js","agent.js","overlays.js","commands/registry.js","widgets/bridge.js"]],
+ ["security","desktop",430,760,160,200,"Security desk","approval.rs · widgets.rs",3369,
+  "Permission prompts wait here for your decision. widgets.rs stores generated HTML and serves it on widget:// with a strict CSP, and the window.tinker runtime is injected into every app.",
+  ["approval.rs","widgets.rs","widget_runtime.js","widget_kit.js","roles.rs"]],
+ ["sandbox","desktop",610,760,170,200,"Sandbox","<iframe src=\"widget://…\">",0,
+  "Model-generated apps run here, in isolated iframes with no network access. Files, the web, commands and data go through the bridge, and you approve each one.",
+  ["window.tinker","tinker.peer","tinker.shared","autofix → model"],"glass"],
+ ["services","desktop",800,760,170,200,"Utility room","browser · pdf · midi · speech",2349,
+  "Native helpers: the browser view, PDF and PNG export, MIDI, Whisper, Kokoro and Piper speech, SoundFonts, popup windows and desktop widgets.",
+  ["browser.rs","pdf.rs","midi.rs","speech.rs","desktop_widgets.rs"]],
+
+ ["store-api","records",1040,210,210,140,"Store trait","store/ · tenkts-store",4260,
+  "What the app needs from storage, with no UI dependency, so the same code runs in the desktop and in the server. ApiStore talks to a server over HTTP; dispatch is what the server runs for each request.",
+  ["store.rs · Store","api.rs · ApiStore","diff.rs","db.rs"]],
+ ["sqlite","records",1040,370,210,140,"Library stacks","store/src/sqlite",6051,
+  "SQLite with full-text search: prompts, apps and their versions, turns for /stats, stored files, connector settings and the vault's metadata.",
+  ["schema.rs","apps.rs","versions.rs","search.rs","trash.rs"]],
+
+ ["eval","workshop",1040,580,210,110,"Test kitchen","eval/ · tinker-eval",4628,
+  "Times the models Tinker talks to on a set of prompts and writes the results side by side as one HTML page.",
+  ["bench.rs","report.rs","tui.rs"]],
+ ["openui","workshop",1040,705,210,110,"OpenUI bench","tools/openui",1940,
+  "Builds and checks the openui-lang renderer that OpenUI apps load inside the sandbox.",
+  ["build.mjs","check.mjs","prompt.md"]],
+ ["site","workshop",1040,830,210,130,"Site & scripts","site-tui · scripts · docs",3915,
+  "A terminal UI that looks after the landing page, the build and release scripts, and the docs (another 14.4k lines of writing).",
+  ["site-tui/src/app.rs","scripts/","docs/ARCHITECTURE.md"]],
+
+ ["nginx","server",1335,150,235,65,"Front gate","nginx · deploy/containers",568,
+  "TLS and routing in front of the API, the published pages and the relay at wss://…/gun. All of it runs from compose.yaml.",
+  ["compose.yaml","nginx/"]],
+ ["s-api","server",1335,240,235,120,"Library API","server/ · tenkts-server",4509,
+  "Wraps a Store in the HTTP API, one library per signed-in person. It is the same store code the desktop runs in local mode, so both behave alike.",
+  ["main.rs","store_routes.rs","stores.rs"]],
+ ["s-auth","server",1335,375,235,150,"Accounts office","server/src/auth",18531,
+  "Sign-in with Google, GitHub, Apple or a password; groups, the inbox of apps people send you, invite codes, metering and billing.",
+  ["signin.rs","groups.rs","inbox.rs","invites.rs","metering.rs"]],
+ ["s-proxy","server",1335,540,235,100,"Model proxy","llm_proxy · clarifier_proxy",2757,
+  "When the server holds the model login, requests go through here to the model an administrator chose, and to the clarifier. Paddle takes the payments.",
+  ["llm_proxy.rs","clarifier_proxy.rs","paddle.rs"]],
+ ["s-web","server",1335,655,235,110,"Gallery & pages","server/src/web · gallery.rs",2820,
+  "The public gallery behind /discover, published pages and their link previews, and desktop widgets on the web.",
+  ["gallery.rs","web/host.rs","link_pages.rs"]],
+ ["gun","server",1335,780,235,80,"Shared-data relay","gun-node/ · tinker-gun",690,
+  "A GUN super node that relays tinker.shared data between a page's visitors, with pinned spaces and quotas per owner. tenkts-server drives it on a private control port.",
+  ["main.js","node.js","compact.js"]],
+ ["admin","server",1335,875,235,90,"Admin booth","tinker-cli · tui/",12930,
+  "tinker-cli changes the server's database with a backup and an audit entry each time; tinker-tui runs it over ssh for accounts, model logins, error reports and feedback.",
+  ["tinker_cli.rs","tui/src/app.rs"]],
+];
+
+// [from, to, label, via]
+const LINKS = [
+ ["you","foyer","you type a request"],
+ ["foyer","commands","invoke · agent:// events",[[230,660]]],
+ ["commands","agent","send_message → run_turn"],
+ ["agent","c-agent","agent::run(DesktopHost)",[[430,538],[570,538],[570,282]]],
+ ["agent","c-lib","library lookup · decide()",[[500,660],[500,550],[675,550]]],
+ ["c-agent","c-llm","stream a response"],
+ ["c-agent","c-prompts","system prompt",[[465,200],[885,200]]],
+ ["c-agent","c-tools","tool definitions"],
+ ["c-llm","providers","HTTPS · server-sent events",[[675,85]]],
+ ["agent","tools","execute_tool"],
+ ["tools","security","ask before running",[[660,750],[490,750],[490,860]]],
+ ["security","foyer","approval://request"],
+ ["agent","security","render_ui → widget://id",[[470,660],[470,860]]],
+ ["security","sandbox","served with a strict CSP",[[510,900],[695,900]]],
+ ["foyer","sandbox","postMessage bridge",[[330,860],[330,745],[720,745],[720,860]]],
+ ["foyer","services","browser view · PDF · MIDI · speech",[[150,860],[150,970],[885,970]]],
+ ["c-lib","jev","unsure match? ask the clarifier",[[780,442],[780,85]]],
+ ["c-prompts","jev","automatic prompt mode",[[885,85]]],
+ ["agent","store-api","save the app and a version",[[440,660],[440,552],[1005,552],[1005,280]]],
+ ["store-api","sqlite","SqliteStore · local mode"],
+ ["store-api","s-api","ApiStore over HTTP",[[1290,280],[1290,300]]],
+ ["s-api","sqlite","the same SqliteStore, one per person",[[1452,330],[1282,330],[1282,440]]],
+ ["sqlite","r2","Litestream (server copy)",[[1260,440],[1260,90]]],
+ ["agent","dconn","connector calls",[[520,660],[520,570],[875,570]]],
+ ["dconn","c-priv","Connector trait · privacy scrubber",[[885,660]]],
+ ["ffi","c-agent","the shared agent loop",[[465,260]]],
+ ["ios","ffi","Swift bindings"],
+ ["android","ffi","Kotlin bindings"],
+ ["ios","s-api","library over HTTP",[[40,420],[40,170],[1294,170],[1294,250],[1452,250]]],
+ ["android","s-api","library over HTTP",[[320,420],[320,178],[1284,178],[1284,265],[1452,265]]],
+ ["visitors","nginx","HTTPS"],
+ ["nginx","s-api","/v1/…"],
+ ["s-api","s-auth","who is signed in"],
+ ["s-auth","s-proxy","model credit · billing"],
+ ["s-proxy","providers","the server's model login",[[1628,590],[1628,8],[560,8]]],
+ ["s-proxy","jev","clarifier_proxy",[[1452,610],[1620,610],[1620,14],[870,14]]],
+ ["nginx","s-web","published pages",[[1585,182],[1585,710]]],
+ ["nginx","gun","wss://…/gun",[[1452,195],[1598,195],[1598,820]]],
+ ["s-web","gun","tinker.shared"],
+ ["s-auth","gun","control API · :8766",[[1316,450],[1316,820]]],
+ ["admin","s-auth","tinker-cli edits the database",[[1452,940],[1326,940],[1326,500],[1452,500]]],
+ ["eval","providers","times each model",[[1005,635],[1005,160],[560,160]]],
+ ["openui","security","openui_renderer.js",[[1012,760],[1012,754],[550,754],[550,860]]],
+];
+
+const TOUR = [
+ {links:["you>foyer"], room:"foyer", t:"You press Enter", x:"The composer glides to the bottom of the screen and ui/js/agent.js sends the request."},
+ {links:["foyer>commands","commands>agent"], room:"agent", t:"Into the backend", x:"The page invokes send_message with its session token; commands/turns.rs hands it to the desktop agent's turn."},
+ {links:["agent>c-lib"], room:"c-lib", t:"Check the library first", x:"The request is scored against your saved apps. One strong match opens at once; several appear as choices."},
+ {links:["c-lib>jev"], room:"jev", t:"Unsure? Ask the clarifier", x:"When scores fall in the uncertain band, the clarifier picks the apps that fit within 1.2 seconds."},
+ {links:["agent>c-agent","c-agent>c-prompts","c-agent>c-tools"], room:"c-agent", t:"Start the agent loop", x:"No match, so the shared loop starts with a system prompt built from blocks and the tool definitions."},
+ {links:["c-agent>c-llm","c-llm>providers"], room:"providers", t:"Call the model", x:"Text, thinking and tool calls stream back over server-sent events and show live under the spinner."},
+ {links:["agent>tools","tools>security","security>foyer"], room:"security", t:"Ask before acting", x:"A system tool such as read_file or run_command waits while the approval dialog asks you."},
+ {links:["agent>security","security>sandbox"], room:"sandbox", t:"Render the app", x:"render_ui stores the HTML and serves it on widget:// with a strict CSP. The new iframe cross-fades in."},
+ {links:["agent>store-api","store-api>sqlite","store-api>s-api"], room:"store-api", t:"Save it", x:"The app and a new version are saved, on this computer or on the server, and the turn is logged for /stats."},
+];
+
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("svg");
+const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R={}; ROOMS.forEach(r=>{const [id,b,x,y,w,h,title,path,loc,blurb,files,kind]=r;R[id]={id,b,x,y,w,h,title,path,loc,blurb,files,kind,cx:x+w/2,cy:y+h/2}});
+R.you={id:"you",x:230,y:1012,w:0,h:0,cx:230,cy:1012,title:"You"};
+const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"k":String(n);
+
+/* defs: grid and glass hatch */
+const defs=el("defs",{},svg);
+const g1=el("pattern",{id:"grid",width:20,height:20,patternUnits:"userSpaceOnUse"},defs);
+el("path",{d:"M20 0H0V20",fill:"none",stroke:"var(--grid)","stroke-width":1},g1);
+const gl=el("pattern",{id:"glass",width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+el("rect",{width:8,height:8,fill:"var(--glass)"},gl);
+el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"var(--room)","stroke-width":2.5},gl);
+el("rect",{class:"gridbg",x:0,y:0,width:1640,height:1040},svg);
+
+/* buildings */
+const gB=el("g",{},svg);
+for(const k in BUILDINGS){const b=BUILDINGS[k];if(!b.rect)continue;const [x,y,w,h]=b.rect;
+  const g=el("g",{class:"bldg"},gB);
+  el("rect",{x,y,width:w,height:h,fill:`var(${b.tint})`,class:reduce?"":"walls draw",pathLength:1},g);
+  const t=el("text",{x:x+8,y:y-8},g);t.textContent=b.name;}
+/* street names */
+[["Model street",420,162],["Server lane",1288,1000]].forEach(([s,x,y])=>{const t=el("text",{x,y,class:"note"},svg);t.textContent=s.toUpperCase()});
+
+/* routing */
+function inside(r,p){return r.w>0&&p[0]>r.x+.5&&p[0]<r.x+r.w-.5&&p[1]>r.y+.5&&p[1]<r.y+r.h-.5}
+function route(a,b,via){
+  let pts=[[a.cx,a.cy]];
+  if(via) pts.push(...via); else if(Math.abs(a.cx-b.cx)>1&&Math.abs(a.cy-b.cy)>1){
+    // pick elbow: horizontal first when rooms sit side by side
+    const side=Math.abs(a.cx-b.cx)>Math.abs(a.cy-b.cy);
+    pts.push(side?[b.cx,a.cy]:[a.cx,b.cy]);
+  }
+  pts.push([b.cx,b.cy]);
+  // straighten tiny misalignment for adjacent rooms
+  if(!via&&pts.length===2){const m=[(a.cx+b.cx)/2,(a.cy+b.cy)/2];
+    if(Math.abs(a.cy-b.cy)<40)pts=[[a.cx,m[1]],[b.cx,m[1]]]; else if(Math.abs(a.cx-b.cx)<40)pts=[[m[0],a.cy],[m[0],b.cy]];}
+  // densify
+  const d=[];for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1];const L=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(L));
+    for(let s=0;s<n;s++)d.push([x1+(x2-x1)*s/n,y1+(y2-y1)*s/n,i]);}
+  d.push([...pts[pts.length-1],pts.length-2]);
+  let i0=0;while(i0<d.length-1&&inside(a,d[i0]))i0++;
+  let i1=d.length-1;while(i1>i0&&inside(b,d[i1]))i1--;
+  const out=[[d[i0][0],d[i0][1]]];
+  for(let k=d[i0][2]+1;k<=d[i1][2];k++)out.push(pts[k]);
+  out.push([d[i1][0],d[i1][1]]);
+  return {pts:out,start:out[0],end:out[out.length-1],dirS:dirAt(out,0),dirE:dirAt(out,1)};
+}
+function dirAt(p,end){const [a,b]=end?[p[p.length-2],p[p.length-1]]:[p[0],p[1]];return[b[0]-a[0],b[1]-a[1]]}
+function wallSide(r,p){const c=[[Math.abs(p[0]-r.x),"l"],[Math.abs(p[0]-r.x-r.w),"r"],[Math.abs(p[1]-r.y),"t"],[Math.abs(p[1]-r.y-r.h),"b"]];c.sort((a,b)=>a[0]-b[0]);return c[0][1]}
+
+/* rooms */
+const gR=el("g",{},svg), gD=el("g",{},svg), gC=el("g",{},svg), gP=el("g",{},svg), gT=el("g",{},svg);
+const roomEls={};
+for(const id in R){const r=R[id];if(id==="you")continue;
+  const g=el("g",{class:"room"+(r.kind?" "+r.kind:""),tabindex:0,role:"button","aria-label":`${r.title}: ${r.path}`,"data-id":id},gR);
+  el("rect",{class:"floor",x:r.x,y:r.y,width:r.w,height:r.h},g);
+  el("rect",{class:"walls"+(reduce||r.kind==="outside"?"":" draw"),x:r.x,y:r.y,width:r.w,height:r.h,pathLength:1,style:`animation-delay:${.15+Math.random()*.5}s`},g);
+  const t=el("text",{class:"t",x:r.x+11,y:r.y+22},g);t.textContent=r.title;
+  const p=el("text",{class:"p",x:r.x+11,y:r.y+36},g);p.textContent=clip(r.path,(r.w-20)/5.9);
+  const lines=Math.max(0,Math.floor((r.h-62)/13));
+  r.files.slice(0,lines).forEach((f,i)=>{const yy=r.y+54+i*13;
+    el("rect",{class:"fb",x:r.x+12,y:yy-6,width:6,height:6},g);
+    const ft=el("text",{class:"f",x:r.x+23,y:yy},g);ft.textContent=clip(f,(r.w-34)/5.45);});
+  if(r.loc){const a=el("text",{class:"area",x:r.x+r.w-8,y:r.y+r.h-8,"text-anchor":"end"},g);a.textContent=fmt(r.loc)+" lines";}
+  const title=el("title",{},g);title.textContent=r.title;
+  roomEls[id]=g;
+  g.addEventListener("click",()=>select(id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}});
+}
+function clip(s,n){n=Math.floor(n);return s.length>n?s.slice(0,n-1)+"…":s}
+
+/* you marker */
+const you=el("g",{class:"you"},gT);
+el("circle",{cx:230,cy:1018,r:5},you);
+const yt=el("text",{x:242,y:1022},you);yt.textContent="YOU ENTER HERE";
+
+/* links */
+const links=[];
+LINKS.forEach(([f,t,label,via])=>{
+  const a=R[f],b=R[t];const rt=route(a,b,via);
+  const d="M"+rt.pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
+  const path=el("path",{class:"conduit",d},gC);
+  const hit=el("path",{class:"hit",d},gC);
+  const L={id:f+">"+t,from:f,to:t,label,path,hit,len:0,pkt:null,phase:Math.random()};
+  links.push(L);
+  door(a,rt.start,rt.dirS,false);door(b,rt.end,rt.dirE,true);
+  hit.addEventListener("mousemove",e=>showTip(e,`${R[f].title} → ${R[t].title}: ${label}`));
+  hit.addEventListener("mouseleave",hideTip);
+  hit.addEventListener("click",()=>select(t));
+});
+function door(r,p,dir,isEnd){
+  if(!r||r.w===0)return;
+  const s=wallSide(r,p),g=el("g",{class:"door room-door"+(r.kind==="outside"?" outside":"")},gD),hw=8;
+  const [x,y]=p;
+  if(s==="l"||s==="r"){
+    el("line",{class:"gap",x1:x,y1:y-hw,x2:x,y2:y+hw},g);
+    el("line",{class:"jamb",x1:x-3,y1:y-hw,x2:x+3,y2:y-hw},g);el("line",{class:"jamb",x1:x-3,y1:y+hw,x2:x+3,y2:y+hw},g);
+    const sx=s==="l"?1:-1;el("path",{class:"swing",d:`M${x} ${y-hw} L${x+sx*2*hw} ${y-hw} A${2*hw} ${2*hw} 0 0 ${sx>0?1:0} ${x} ${y+hw}`},g);
+  }else{
+    el("line",{class:"gap",x1:x-hw,y1:y,x2:x+hw,y2:y},g);
+    el("line",{class:"jamb",x1:x-hw,y1:y-3,x2:x-hw,y2:y+3},g);el("line",{class:"jamb",x1:x+hw,y1:y-3,x2:x+hw,y2:y+3},g);
+    const sy=s==="t"?1:-1;el("path",{class:"swing",d:`M${x-hw} ${y} L${x-hw} ${y+sy*2*hw} A${2*hw} ${2*hw} 0 0 ${sy>0?0:1} ${x+hw} ${y}`},g);
+  }
+}
+links.forEach(L=>{L.len=L.path.getTotalLength();L.pkt=el("circle",{class:"pkt",r:2.6},gP)});
+
+/* compass / scale */
+const cmp=el("g",{transform:"translate(1080 900)"},svg);
+/* (drawn inside the workshop's empty corner would collide; place in the margin) */
+cmp.remove();
+const sc=el("g",{transform:"translate(40 1006)"},svg);
+const sct=el("text",{class:"note",x:330,y:12},sc);sct.textContent="Doors mark a call between parts · dashed walls are outside the repository";
+
+/* tooltip */
+const tip=document.getElementById("tip"),plan=document.getElementById("plan");
+function showTip(e,s){const b=plan.getBoundingClientRect();tip.hidden=false;tip.textContent=s;tip.style.left=(e.clientX-b.left+plan.scrollLeft)+"px";tip.style.top=(e.clientY-b.top)+"px"}
+function hideTip(){tip.hidden=true}
+
+/* animation of packets */
+let moving=!reduce, last=performance.now();
+const token={g:el("g",{},gT),active:null};
+el("circle",{class:"token-halo",r:11},token.g);el("circle",{class:"token",r:5},token.g);token.g.style.display="none";
+function frame(now){
+  const dt=(now-last)/1000;last=now;
+  links.forEach(L=>{
+    if(!moving){L.pkt.style.display="none";return}
+    L.pkt.style.display="";
+    L.phase=(L.phase+dt*55/Math.max(L.len,1))%1;
+    const p=L.path.getPointAtLength(L.phase*L.len);L.pkt.setAttribute("cx",p.x);L.pkt.setAttribute("cy",p.y);
+  });
+  if(token.active){const a=token.active;a.t+=dt;const L=a.queue[a.i];
+    if(L){const u=Math.min(1,a.t/a.dur(L));const p=L.path.getPointAtLength(ease(u)*L.len);
+      token.g.setAttribute("transform",`translate(${p.x} ${p.y})`);
+      if(u>=1){a.i++;a.t=0;if(a.i>=a.queue.length){a.done&&a.done();token.active=a.loop?Object.assign(a,{i:0,t:-.6}):null}}}
+  }
+  requestAnimationFrame(frame);
+}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+requestAnimationFrame(frame);
+function runToken(ids,loop){
+  const q=ids.map(id=>links.find(l=>l.id===id)).filter(Boolean);
+  if(!q.length){token.g.style.display="none";token.active=null;return}
+  token.g.style.display="";
+  token.active={queue:q,i:0,t:0,loop,dur:L=>reduce?0.01:Math.min(1.6,.45+L.len/600)};
+}
+
+/* selection + panel */
+const panel=document.getElementById("panel"),kicker=document.getElementById("panelKicker"),code=document.getElementById("panelCode");
+let selected=null;
+function select(id,fromHash){
+  if(touring)endTour();
+  selected=id;
+  document.body.classList.toggle("focus",!!id);
+  const rel=new Set([id]);
+  links.forEach(L=>{const hot=L.from===id||L.to===id;L.path.classList.toggle("hot",hot);L.pkt.classList.toggle("hot",hot);if(hot){rel.add(L.from);rel.add(L.to)}});
+  for(const k in roomEls){roomEls[k].classList.toggle("sel",k===id);roomEls[k].classList.toggle("dim",!!id&&!rel.has(k))}
+  if(!id){renderDirectory();return}
+  renderRoom(id);
+  if(!fromHash){try{history.replaceState(null,"","#"+id)}catch(e){location.hash=id}}
+}
+function renderRoom(id){
+  const r=R[id];const b=BUILDINGS[r.b];
+  kicker.textContent=b.name;code.textContent="";
+  const outs=links.filter(l=>l.from===id),ins=links.filter(l=>l.to===id);
+  const doorBtn=(l,dir)=>{const o=dir==="out"?l.to:l.from;return `<li><button type="button" data-go="${o}" data-link="${l.id}"><span class="dir">${dir==="out"?"→":"←"}</span><span class="nm">${esc(R[o].title)}</span><span class="lb">${esc(l.label)}</span></button></li>`};
+  panel.innerHTML=`
+   <div><h2>${esc(r.title)}</h2><code>${esc(r.path)}</code></div>
+   <p>${esc(r.blurb)}</p>
+   ${r.loc?`<div class="stat"><span><b>${r.loc.toLocaleString("en")}</b>lines</span><span><b>${share(r.loc)}</b>of the drawn code</span></div>`:""}
+   <div><h3>On this floor</h3><ul class="files">${r.files.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
+   ${outs.length?`<div><h3>Doors out</h3><ul class="doorlist">${outs.map(l=>doorBtn(l,"out")).join("")}</ul></div>`:""}
+   ${ins.length?`<div><h3>Doors in</h3><ul class="doorlist">${ins.map(l=>doorBtn(l,"in")).join("")}</ul></div>`:""}
+   <button type="button" id="backDir">← All rooms</button>`;
+  panel.querySelectorAll("[data-go]").forEach(btn=>{
+    btn.addEventListener("mouseenter",()=>runToken([btn.dataset.link],true));
+    btn.addEventListener("mouseleave",()=>runToken([]));
+    btn.addEventListener("click",()=>{const L=links.find(l=>l.id===btn.dataset.link);select(btn.dataset.go);runToken([L.id],false)});
+  });
+  document.getElementById("backDir").addEventListener("click",()=>select(null));
+}
+const totalLoc=ROOMS.reduce((s,r)=>s+r[8],0);
+const share=n=>(n/totalLoc*100).toFixed(n/totalLoc<.01?1:0)+"%";
+function renderDirectory(){
+  kicker.textContent="Room schedule";code.textContent=ROOMS.filter(r=>r[1]!=="outside").length+" rooms";
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  const groups={};ROOMS.forEach(r=>(groups[r[1]]??=[]).push(r));
+  panel.innerHTML=`
+   <p>Seven blocks around one engine. The desktop app and both phone apps run the same agent loop from <span class="mono">core/</span>; the library store is shared by the desktop and the server.</p>
+   <div class="legend">
+     <svg viewBox="0 0 36 16"><rect x="2" y="2" width="32" height="12" fill="var(--room)" stroke="var(--wall)" stroke-width="2"/></svg><span>A part of the code; floor area follows its line count</span>
+     <svg viewBox="0 0 36 16"><line x1="2" y1="8" x2="34" y2="8" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="5 4"/></svg><span>Corridor: one part calling another, in the direction of travel</span>
+     <svg viewBox="0 0 36 16"><line x1="18" y1="1" x2="18" y2="15" stroke="var(--wall)" stroke-width="2"/><line x1="18" y1="4" x2="18" y2="12" stroke="var(--sheet)" stroke-width="4"/></svg><span>Door: where a corridor enters a room</span>
+     <svg viewBox="0 0 36 16"><rect x="2" y="2" width="32" height="12" fill="url(#glass)" stroke="var(--wall)" stroke-width="1"/></svg><span>Glass room: the sandbox apps run in</span>
+     <svg viewBox="0 0 36 16"><rect x="2" y="2" width="32" height="12" fill="none" stroke="var(--wall)" stroke-width="1.2" stroke-dasharray="4 3"/></svg><span>Outside the repository</span>
+   </div>
+   <div class="dir-list">${Object.entries(groups).map(([k,rs])=>`<div class="grp"><h3><span class="swatch" style="background:var(${BUILDINGS[k].tint==="--b-outside"?"--sheet":BUILDINGS[k].tint})"></span>${esc(BUILDINGS[k].name)}</h3><ul>${rs.map(r=>`<li><button type="button" data-room="${r[0]}">${esc(r[6])}</button></li>`).join("")}</ul></div>`).join("")}</div>`;
+  panel.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.room)));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* tour */
+let touring=false,ti=0,tTimer=null,paused=false;
+const tourBox=document.getElementById("tour");
+function showStep(i){
+  ti=(i+TOUR.length)%TOUR.length;const s=TOUR[ti];
+  document.getElementById("tourStep").textContent=String(ti+1).padStart(2,"0");
+  document.getElementById("tourTitle").textContent=s.t;document.getElementById("tourText").textContent=s.x;
+  const ids=new Set(s.links);const rel=new Set();
+  links.forEach(L=>{const hot=ids.has(L.id);L.path.classList.toggle("hot",hot);L.pkt.classList.toggle("hot",hot);if(hot){rel.add(L.from);rel.add(L.to)}});
+  for(const k in roomEls){roomEls[k].classList.toggle("sel",k===s.room);roomEls[k].classList.toggle("on-path",rel.has(k));roomEls[k].classList.toggle("dim",!rel.has(k))}
+  document.body.classList.add("focus");
+  renderRoom(s.room);kicker.textContent="Step "+(ti+1)+" of "+TOUR.length;
+  runToken(s.links,false);
+  clearTimeout(tTimer);if(!paused)tTimer=setTimeout(()=>showStep(ti+1),5200);
+}
+function startTour(){if(selected){selected=null}touring=true;paused=false;document.body.classList.add("touring");tourBox.hidden=false;document.getElementById("tourPause").textContent="Pause";showStep(0);tourBox.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})}
+function endTour(){touring=false;clearTimeout(tTimer);tourBox.hidden=true;document.body.classList.remove("touring","focus");runToken([]);
+  for(const k in roomEls)roomEls[k].classList.remove("on-path","sel","dim");links.forEach(L=>{L.path.classList.remove("hot");L.pkt.classList.remove("hot")});}
+document.getElementById("tourBtn").onclick=startTour;
+document.getElementById("tourNext").onclick=()=>showStep(ti+1);
+document.getElementById("tourPrev").onclick=()=>showStep(ti-1);
+document.getElementById("tourPause").onclick=e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause";if(paused)clearTimeout(tTimer);else tTimer=setTimeout(()=>showStep(ti+1),2500)};
+document.getElementById("tourEnd").onclick=()=>{endTour();select(null)};
+document.getElementById("clearBtn").onclick=()=>{endTour();select(null)};
+const flowBtn=document.getElementById("flowBtn");
+if(reduce){flowBtn.setAttribute("aria-pressed","false")}
+flowBtn.onclick=()=>{moving=!moving;flowBtn.setAttribute("aria-pressed",String(moving));document.querySelectorAll(".conduit").forEach(c=>c.style.animationPlayState=moving?"running":"paused")};
+if(reduce)document.querySelectorAll(".conduit").forEach(c=>c.style.animationPlayState="paused");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){endTour();select(null)}
+  if(touring&&e.key==="ArrowRight")showStep(ti+1);if(touring&&e.key==="ArrowLeft")showStep(ti-1)});
+
+function fromHash(){const h=location.hash.slice(1);if(h&&R[h]&&h!=="you")select(h,true);else select(null,true)}
+addEventListener("hashchange",fromHash);
+fromHash();
+</script>

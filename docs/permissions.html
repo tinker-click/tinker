@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinker Permissions Matrix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* One table: what each role can do, grouped by menu, with where it is enforced. */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --fg:#1b2430; --muted:#5d6b7a; --line:#c9d1da; --head:#e8ecf0;
+  --yes:#2b7a4b; --yes-soft:#e3f2e8; --no:#b42318; --no-soft:#fbe7e5; --part:#9a6700; --part-soft:#fbf1d9;
+  --f-ui:"Instrument Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a212a; --fg:#e6ebf0; --muted:#93a1b0; --line:#34404d; --head:#212a35;
+  --yes:#5fc489; --yes-soft:#17301f; --no:#ff8a80; --no-soft:#3a1b19; --part:#e8b949; --part-soft:#33290f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a212a; --fg:#e6ebf0; --muted:#93a1b0; --line:#34404d; --head:#212a35;
+  --yes:#5fc489; --yes-soft:#17301f; --no:#ff8a80; --no-soft:#3a1b19; --part:#e8b949; --part-soft:#33290f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-ui);margin:0;padding-inline:16px}
+main{max-width:1100px;margin:0 auto;padding-block:24px 40px;display:grid;gap:20px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;margin:0 0 8px}
+p,li{max-width:75ch}
+.sub{color:var(--muted);margin:4px 0 0}
+code{font:.85em var(--f-mono)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.roles section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.roles h3{margin:0 0 4px;font-size:1rem}
+.roles p{margin:0;color:var(--muted);font-size:.92rem}
+.wrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:840px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--head);position:sticky;top:0;font-size:.9rem}
+th.r,td.c{text-align:center;width:8%}
+tbody th[colspan]{background:var(--head);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.w{font-size:.85rem;color:var(--muted);width:18%}
+.d{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.y,.n,.p{display:inline-block;min-width:2.2em;padding:1px 6px;border-radius:4px;font-weight:600;font-size:.85rem}
+.y{color:var(--yes);background:var(--yes-soft)}
+.n{color:var(--no);background:var(--no-soft)}
+.p{color:var(--part);background:var(--part-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted)}
+ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Permissions matrix</h1>
+  <p class="sub">What each role can do on a Tinker server, menu by menu, and where each limit is enforced. The library on this computer (offline mode) has no roles: everyone can do everything there.</p>
+</header>
+
+<div class="roles">
+  <section><h3>Administrator</h3><p>Everything, including the Model menu: provider, model, effort, system prompts and the model's tools.</p></section>
+  <section><h3>Power User</h3><p>Everything but the Model menu. Uses the model the server's model login names.</p></section>
+  <section><h3>Verified User</h3><p>A user whose account is at least a week old: the server makes every user one on the seventh day. For now the same rights as a user.</p></section>
+  <section><h3>User</h3><p>Builds, changes and shares apps; makes themes, art and design systems; changes settings. No Tools menu, debug window or Model menu.</p></section>
+  <section><h3>Guest</h3><p>Browses the gallery and copies apps; runs, renames and deletes their copies; changes settings. No model at all.</p></section>
+</div>
+
+<div class="legend">
+  <span><span class="y">Yes</span> allowed</span>
+  <span><span class="p">Part</span> allowed with limits (see note)</span>
+  <span><span class="n">No</span> hidden from menus and the / menu, shortcut does nothing, refused if called</span>
+</div>
+
+<div class="wrap">
+<table>
+<thead>
+<tr><th>Feature</th><th class="r">Admin</th><th class="r">Power User</th><th class="r">Verified User</th><th class="r">User</th><th class="r">Guest</th><th>Enforced by</th></tr>
+</thead>
+<tbody>
+<tr><th colspan="7">Chatbox and model</th></tr>
+<tr><th>Ask the model in the chatbox<span class="d">Requests, <code>/r</code>, <code>/w</code>, <code>/ws</code>, <code>/scholar</code>, <code>/open-ui</code>, the prompt coach. A guest's text stops with a message.</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server (no model login), app, UI</td></tr>
+
+<tr><th colspan="7">Model menu</th></tr>
+<tr><th>Provider, model and prompt clarifier<span class="d"><code>/model</code>, <code>/model-login</code>, <code>/model-logout</code>, <code>/classification-login</code>, <code>/classification-logout</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">App, UI</td></tr>
+<tr><th>Effort, system prompts, model tools<span class="d"><code>/effort</code>, <code>/prompt-select-system</code>, <code>/model-tools</code>, <code>/prompt-test</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">App, UI</td></tr>
+
+<tr><th colspan="7">Gallery and My apps</th></tr>
+<tr><th>Browse the gallery<span class="d"><code>/discover</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">—</td></tr>
+<tr><th>Copy a gallery app to my library</th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">Server (guests: copies only)</td></tr>
+<tr><th>Run, rename and delete my apps<span class="d"><code>/my-apps</code>, <code>/rename</code>, <code>/app-delete</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">—</td></tr>
+<tr><th>Rate gallery apps</th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">—</td></tr>
+
+<tr><th colspan="7">App menu</th></tr>
+<tr><th>Build new apps and change apps<span class="d">Edit, rebuild, versions, citations, prompts, <code>/clear</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Open or import an app file<span class="d"><code>/open-app</code>, <code>/import-app</code>, “Open a file…”</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Edit menu: Undo and Redo</th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">UI</td></tr>
+
+<tr><th colspan="7">Share menu</th></tr>
+<tr><th>Make public, publish to the web, send to a person, inbox, save as a file</th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+
+<tr><th colspan="7">Tools and View menus</th></tr>
+<tr><th>Themes and corner art<span class="d"><code>/theme</code>, <code>/art</code>. A guest may pick a theme (File › Current theme, mobile Settings) but not make one. On the desktop they are in the View menu.</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="p">Part</span></td><td class="w">Server (custom themes), app, UI</td></tr>
+<tr><th>Design systems<span class="d"><code>/design-systems</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Shared folders<span class="d"><code>/folders</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Usage statistics<span class="d"><code>/stats</code>: an administrator sees the whole server's (every account together, no prompts or app titles); everyone else sees their own requests</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Export, import or merge the whole library<span class="d"><code>/export-all</code>, <code>/import-all</code>, <code>/import-local-db</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Recently deleted apps<span class="d"><code>/purge-deleted-apps</code>; the “Recently Deleted” screen on Android and iOS</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">Server, app, UI</td></tr>
+<tr><th>Stored files, connectors, SoundFonts, speech<span class="d"><code>/files</code>, <code>/connectors</code>, <code>/soundfonts</code>, <code>/speech</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">App, UI</td></tr>
+<tr><th>Mode, synonyms, security<span class="d"><code>/mode</code>, <code>/synonyms</code>, <code>/security</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">App, UI</td></tr>
+<tr><th>Debug window and debug log<span class="d"><code>/debug</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="c"><span class="n">No</span></td><td class="w">App, UI</td></tr>
+
+<tr><th colspan="7">Settings and the app around it</th></tr>
+<tr><th>Settings<span class="d"><code>/settings</code>. Guests don't see the citation and prompt-coach rows.</span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="p">Part</span></td><td class="w">UI</td></tr>
+<tr><th>Windows and layout<span class="d"><code>/new</code>, <code>/close</code>, <code>/present</code>, <code>/layout</code>, <code>/close-window</code></span></th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">—</td></tr>
+<tr><th>Sign in and out, go online or offline, status, help, updates, quit</th>
+  <td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="c"><span class="y">Yes</span></td><td class="w">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<section>
+  <h2>How the limits are enforced</h2>
+  <ul>
+    <li><strong>Server</strong>: the library API refuses the call for that role (RPC methods in <code>server/src/lib.rs</code> <code>forbidden()</code>, and checks on the export, merge and site endpoints).</li>
+    <li><strong>App</strong>: the desktop backend refuses the command whatever calls it (<code>src-tauri/src/roles.rs</code>). The model's API key lives on the person's computer while they use it, so the Model menu and the rest of the Tools menu are kept here.</li>
+    <li><strong>UI</strong>: the item is left out of the menus and the / menu, and its shortcut does nothing (<code>isAvailable</code> in <code>ui/js/commands/registry.js</code>; <code>Commands.kt</code> on Android, <code>SlashCommands.swift</code> on iOS).</li>
+  </ul>
+  <p>The first account on a server is an administrator; later ones get <code>TENKTS_SERVER_DEFAULT_ROLE</code> (<code>user</code> unless set); a user becomes a verified user a week after their account was made. Change a role with <code>tenkts-server role &lt;email&gt; &lt;role&gt;</code>. See <code>docs/SERVER.md</code>.</p>
+</section>
+</main>
+</body>
+</html>

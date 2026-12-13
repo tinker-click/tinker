@@ -1,0 +1,1554 @@
+[
+  {
+    "name": "Studio White",
+    "about": "Restrained, product-first: vast white space, near-black type, one blue for actions.",
+    "colors": [
+      {
+        "name": "Text",
+        "value": "#1d1d1f",
+        "use": "Headlines and body text"
+      },
+      {
+        "name": "Secondary text",
+        "value": "#6e6e73",
+        "use": "Captions, legal, supporting copy"
+      },
+      {
+        "name": "Background",
+        "value": "#ffffff",
+        "use": "Main page background"
+      },
+      {
+        "name": "Surface",
+        "value": "#f5f5f7",
+        "use": "Alternate sections, cards, footers"
+      },
+      {
+        "name": "Action blue",
+        "value": "#0071e3",
+        "use": "Primary buttons, links"
+      },
+      {
+        "name": "Link blue (dark)",
+        "value": "#2997ff",
+        "use": "Links on dark sections"
+      },
+      {
+        "name": "Dark section",
+        "value": "#000000",
+        "use": "Hero tiles for premium products"
+      },
+      {
+        "name": "Hairline",
+        "value": "#d2d2d7",
+        "use": "Dividers, input borders"
+      },
+      {
+        "name": "Success",
+        "value": "#008009",
+        "use": "Availability, confirmations"
+      },
+      {
+        "name": "Error",
+        "value": "#e30000",
+        "use": "Form errors"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Display",
+        "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Inter, sans-serif",
+        "use": "Headlines 28px and up"
+      },
+      {
+        "role": "Text",
+        "family": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Inter, sans-serif",
+        "use": "Body, UI, captions"
+      },
+      {
+        "role": "Mono",
+        "family": "ui-monospace, Menlo, monospace",
+        "use": "Code, specs"
+      }
+    ],
+    "guide": "## Principles\n- The product is the hero. Every screen has one message and one image.\n- Remove until it breaks, then add one thing back. No decoration without a job.\n- Confidence through scale: huge headline, short sentence, lots of air.\n\n## Layout & spacing\n- Centered single column for marketing; max content width ~980px, hero tiles full-bleed.\n- 8px base unit; section padding 80-120px vertical on desktop, 48-64px mobile.\n- Stacked full-width \"tiles\" alternating white, #f5f5f7 and black.\n\n## Type scale\n- Hero 56-80px / 600 weight / -0.015em tracking / 1.05 line-height.\n- Section title 40-48px / 600. Subhead 21-28px / 400-500.\n- Body 17px / 400 / 1.47 line-height. Caption 12-14px in secondary text.\n- Tight negative tracking at large sizes, normal at body sizes.\n\n## Components\n- Primary button: pill (980px radius), #0071e3 fill, white 17px text, 8px 16px padding.\n- Text links with a trailing chevron \">\" for \"Learn more\" / \"Buy\".\n- Cards: 18-28px radius, #f5f5f7 or white on grey, no borders, no shadows (or very soft).\n- Navigation: thin 44px translucent bar with backdrop blur, 12px links.\n- Inputs: 12px radius, 1px #d2d2d7 border, 56px tall with floating label.\n\n## Imagery & motion\n- Studio product photography on pure white or black; precise, shadowless.\n- Scroll-linked reveals, slow eased fades (cubic-bezier(0.28,0.11,0.32,1)), never bouncy.\n\n## Voice\n- Short, declarative, a little playful. Sentence fragments are fine.\n- Lead with benefit, then the spec.\n\n## Avoid\n- More than one accent color, gradients on UI chrome, dense grids of text, drop shadows on everything."
+  },
+  {
+    "name": "Faceplate",
+    "about": "Functional minimalism: warm greys, quiet geometry, one signal color per object.",
+    "colors": [
+      {
+        "name": "Ink",
+        "value": "#1a1a1a",
+        "use": "Primary text, product black"
+      },
+      {
+        "name": "Graphite",
+        "value": "#3a3a38",
+        "use": "Secondary surfaces, dark panels"
+      },
+      {
+        "name": "Warm grey",
+        "value": "#8c8a85",
+        "use": "Secondary text, labels"
+      },
+      {
+        "name": "Ash",
+        "value": "#c9c6bf",
+        "use": "Borders, disabled, plastic housings"
+      },
+      {
+        "name": "Bone",
+        "value": "#ebe8e1",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "Paper",
+        "value": "#f7f5f0",
+        "use": "Main background"
+      },
+      {
+        "name": "Signal yellow",
+        "value": "#f2b705",
+        "use": "The one key that matters"
+      },
+      {
+        "name": "Signal green",
+        "value": "#4f8a3c",
+        "use": "On / go / success"
+      },
+      {
+        "name": "Signal orange",
+        "value": "#e0611a",
+        "use": "Highlight, record, attention"
+      },
+      {
+        "name": "Signal red",
+        "value": "#c62a1f",
+        "use": "Errors, stop"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Akzidenz-Grotesk\", \"Helvetica Neue\", Helvetica, Inter, Arial, sans-serif",
+        "use": "All text"
+      },
+      {
+        "role": "Numerals",
+        "family": "\"Akzidenz-Grotesk\", \"Helvetica Neue\", \"IBM Plex Sans\", sans-serif",
+        "use": "Dials, scales, data"
+      }
+    ],
+    "guide": "## Principles\n- Useful, understandable, unobtrusive, honest, long-lasting, thorough, and as little design as possible.\n- Hierarchy through grey values, not through many colors.\n- Color is functional: only the single most important control gets a signal color.\n\n## Layout & spacing\n- Strict modular grid (12 columns, 24px gutters); align everything to it.\n- 8px unit; generous margins, controls grouped in tidy clusters like a radio faceplate.\n- Rounded rectangles with consistent small radii (4-8px); circles for primary controls.\n\n## Type scale\n- Lowercase or sentence case, never shouty. Headline 40px / 500, title 24px / 500, body 16px / 400 / 1.5.\n- Labels 11-12px, letter-spaced +0.04em, warm grey; like printed legends on a device.\n- Tabular numerals for all figures.\n\n## Components\n- Buttons: flat, Bone or Ash fill, Ink text, 6px radius; the one primary action in Signal yellow or green.\n- Toggles and sliders look physical: round knobs, clear on/off states.\n- Cards: Paper on Bone, 1px Ash border, no shadow.\n- Icons: thin geometric line icons, 1.5px stroke.\n\n## Imagery\n- Objects shot frontally, even soft light, neutral backgrounds; diagrams over lifestyle shots.\n\n## Voice\n- Plain, precise, modest. Explain what it does. No superlatives.\n\n## Avoid\n- Ornament, gradients, more than one signal color per view, trendy effects that date quickly."
+  },
+  {
+    "name": "Blueprint Toy",
+    "about": "Playful industrial: engineering-drawing layouts, mono labels, bright primaries on grey aluminium.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#0f0f0f",
+        "use": "Text, outlines, device body"
+      },
+      {
+        "name": "Aluminium",
+        "value": "#d6d6d3",
+        "use": "Panels, cards"
+      },
+      {
+        "name": "Light grey",
+        "value": "#ececea",
+        "use": "Page background"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Surfaces, text on dark"
+      },
+      {
+        "name": "Signal orange",
+        "value": "#ff5a00",
+        "use": "Primary accent, highlights, focus"
+      },
+      {
+        "name": "Encoder blue",
+        "value": "#1f63d6",
+        "use": "Accent 1"
+      },
+      {
+        "name": "Encoder green",
+        "value": "#1fa84f",
+        "use": "Accent 2, success"
+      },
+      {
+        "name": "Encoder white",
+        "value": "#f4f4f2",
+        "use": "Accent 3 on dark"
+      },
+      {
+        "name": "Mid grey",
+        "value": "#7d7d7a",
+        "use": "Secondary text, dimension lines"
+      },
+      {
+        "name": "Warning red",
+        "value": "#e8261c",
+        "use": "Record, errors"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Mono",
+        "family": "\"Space Mono\", \"IBM Plex Mono\", ui-monospace, monospace",
+        "use": "Labels, specs, nav, numbers"
+      },
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Longer body copy"
+      }
+    ],
+    "guide": "## Principles\n- Serious engineering, unserious attitude. Make tools that feel like toys and toys that are real tools.\n- Show the guts: exploded views, part numbers, dimensions, specs as decoration.\n- Primary colors are functional and coded (blue/green/white/orange = encoder 1-4).\n\n## Layout & spacing\n- Technical-drawing feel: thin 1px black rules, visible grid, generous empty grey.\n- Small text, big objects. Content blocks numbered (01, 02...) and labelled like a manual.\n- 4px unit; tight internal spacing, wide outer margins.\n\n## Type scale\n- Mostly small: 11-14px mono, lowercase, letter-spaced +0.02em.\n- Product names large but light: 48-72px, 400 weight, lowercase.\n- Body 14-15px / 1.5. Spec tables in mono with tabular figures.\n\n## Components\n- Buttons: rectangular, 0-2px radius, 1px black outline, mono lowercase label; primary filled Signal orange.\n- Chips: tiny pill tags in the four encoder colors.\n- Cards: Aluminium on Light grey, no shadow, part-number caption top-left.\n- Iconography: pixel or line glyphs, like an LCD screen; animated 1-bit illustrations welcome.\n\n## Imagery\n- Products on flat light grey, top-down or isometric; illustrations in flat primaries.\n\n## Voice\n- Dry, witty, lowercase, terse. Specs instead of adjectives. Occasional absurd humour.\n\n## Avoid\n- Gradients, glassmorphism, rounded \"friendly\" SaaS look, stock lifestyle photos, title case."
+  },
+  {
+    "name": "Dot Matrix",
+    "about": "Monochrome with a dot-matrix soul: black, white, one red, transparent textures and glyph lights.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Primary background"
+      },
+      {
+        "name": "Off-black",
+        "value": "#141414",
+        "use": "Cards on black"
+      },
+      {
+        "name": "Graphite",
+        "value": "#2a2a2a",
+        "use": "Borders, dividers on dark"
+      },
+      {
+        "name": "Grey",
+        "value": "#8a8a8a",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Light grey",
+        "value": "#e8e8e8",
+        "use": "Surfaces in light mode"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Text on dark, light background"
+      },
+      {
+        "name": "Signal red",
+        "value": "#d71921",
+        "use": "The single accent: record dot, alerts, key CTA"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Display (dot matrix)",
+        "family": "Doto, \"DotGothic16\", monospace",
+        "use": "Headlines, numbers, glyph-style labels"
+      },
+      {
+        "role": "Sans",
+        "family": "\"Space Grotesk\", Inter, sans-serif",
+        "use": "Body and UI"
+      },
+      {
+        "role": "Mono",
+        "family": "\"Space Mono\", ui-monospace, monospace",
+        "use": "Specs, small labels"
+      }
+    ],
+    "guide": "## Principles\n- Strip it back to black, white and a red dot. Technology should be transparent, literally and figuratively.\n- Retro-futurism: dot-matrix type, LED glyphs, industrial transparency.\n- Red appears once per view at most.\n\n## Layout & spacing\n- Dark-first. Asymmetric editorial grid, lots of black space.\n- 8px unit; big blocks of whitespace between sections (120px+).\n- Dotted grid textures and thin 1px dividers as structure.\n\n## Type scale\n- Dot-matrix display 48-120px, uppercase, for one word or a number.\n- Sans headings 28-40px / 500; body 16px / 400 / 1.5; labels 12px uppercase mono +0.08em.\n\n## Components\n- Buttons: pill, white fill / black text on dark; or outlined 1px white. Red only for the key CTA.\n- Toggles and widgets: round, monochrome, dot-matrix numerals.\n- Cards: #141414, 16-24px radius, no shadow, subtle 1px #2a2a2a border.\n- Icons: monoline, or built from dots.\n\n## Imagery\n- Products on pure black or white; transparent backs showing internals; light patterns.\n\n## Voice\n- Short, confident, a bit cheeky. Lowercase is OK.\n\n## Avoid\n- Multiple accent colors, photographic backgrounds behind text, heavy gradients, skeuomorphism."
+  },
+  {
+    "name": "Quiet Room",
+    "about": "Calm, architectural, sound-as-shape: warm neutrals, big type, quiet black-and-white interface.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Primary text, primary buttons"
+      },
+      {
+        "name": "Charcoal",
+        "value": "#292929",
+        "use": "Dark sections"
+      },
+      {
+        "name": "Stone",
+        "value": "#6b6862",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Sand",
+        "value": "#d9d3c7",
+        "use": "Borders, muted surfaces"
+      },
+      {
+        "name": "Linen",
+        "value": "#f2efe9",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Main background"
+      },
+      {
+        "name": "Shadow green",
+        "value": "#3f4a3c",
+        "use": "Product color accent"
+      },
+      {
+        "name": "Ember",
+        "value": "#e8532b",
+        "use": "Rare highlight, promotions"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Neue Haas Grotesk Display\", \"Helvetica Neue\", Inter, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Numerals",
+        "family": "Inter, sans-serif",
+        "use": "Volume, data, prices"
+      }
+    ],
+    "guide": "## Principles\n- Design recedes so sound can lead. Objects and rooms, not gadgets.\n- Black-and-white UI, warm neutral environments, color comes from products and photography.\n- Subtle motion can hint at sound.\n\n## Layout & spacing\n- Wide, airy editorial layouts; full-bleed room photography alternating with text blocks.\n- 8px unit; 96-160px vertical section rhythm on desktop.\n- Content max width ~1280px, text columns ~640px.\n\n## Type scale\n- Display 64-96px / 500 / -0.02em; H2 40px / 500; body 18px / 400 / 1.55; small 14px.\n- Generous line height, comfortable reading measure.\n\n## Components\n- Buttons: pill, black fill / white text; secondary is outlined black 1px.\n- Cards: no border, no radius or a soft 8px; image on top, title + price below.\n- Controls (volume, playback): circular, monochrome, large touch targets.\n- Navigation: simple top bar, thin, white.\n\n## Imagery\n- Real, lived-in rooms with soft daylight; products integrated, never floating.\n\n## Voice\n- Warm, sensory, confident, unhurried. Talk about how it feels to listen.\n\n## Avoid\n- Tech-spec overload, neon, busy interfaces."
+  },
+  {
+    "name": "Gallery Modern",
+    "about": "Gallery-like modernism: white space, black type, and the saturated colors of mid-century classics.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#111111",
+        "use": "Text, logo"
+      },
+      {
+        "name": "Grey",
+        "value": "#6f6f6f",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Light grey",
+        "value": "#e6e6e3",
+        "use": "Borders, panels"
+      },
+      {
+        "name": "Off-white",
+        "value": "#f6f5f2",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Main background"
+      },
+      {
+        "name": "Classic red",
+        "value": "#c8102e",
+        "use": "Accent, highlights"
+      },
+      {
+        "name": "Ochre",
+        "value": "#d29a2a",
+        "use": "Accent, warm counterpoint"
+      },
+      {
+        "name": "Ocean",
+        "value": "#2b5c7e",
+        "use": "Accent, cool counterpoint"
+      },
+      {
+        "name": "Sea foam",
+        "value": "#a6c9b8",
+        "use": "Soft accent"
+      },
+      {
+        "name": "Walnut",
+        "value": "#6b4a32",
+        "use": "Material accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Helvetica, Inter, Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Serif (editorial)",
+        "family": "\"Times New Roman\", Georgia, serif",
+        "use": "Occasional quotes, archival stories"
+      }
+    ],
+    "guide": "## Principles\n- The museum and the catalogue: furniture shown like art, information presented like a catalogue raisonné.\n- White space and black type; color comes from the designs themselves.\n- Credit the designer, always, with the object's name and year.\n\n## Layout & spacing\n- Strict grid (12 col), large images, small captions. Lots of white.\n- 8px unit; images edge to edge or set in generous margins.\n\n## Type scale\n- Headlines 40-64px / 400 (not bold) / tight tracking. Body 16px / 1.5. Captions 12-13px grey.\n- Designer names and years as metadata in small caps style.\n\n## Components\n- Buttons: rectangular, 0 radius, black fill / white text or 1px black outline.\n- Product cards: image on Off-white, name, designer, year. No shadows.\n- Filters as text tabs with underline for active.\n\n## Imagery\n- Objects isolated on white or in significant architecture.\n\n## Voice\n- Cultured, knowledgeable, understated; history and authorship over sales talk.\n\n## Avoid\n- Discounts-first retail patterns, loud badges, rounded \"app\" styling."
+  },
+  {
+    "name": "Ergonomic Modern",
+    "about": "Mid-century confidence: a red square mark, crisp white pages, research-led storytelling.",
+    "colors": [
+      {
+        "name": "Signature red",
+        "value": "#c8102e",
+        "use": "Logo, key accents, sale tags"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "use": "Text"
+      },
+      {
+        "name": "Slate",
+        "value": "#5b5b5b",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Line grey",
+        "value": "#d9d9d9",
+        "use": "Borders, dividers"
+      },
+      {
+        "name": "Cloud",
+        "value": "#f4f3f1",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Main background"
+      },
+      {
+        "name": "Pattern orange",
+        "value": "#e67e22",
+        "use": "Pattern and playful accents"
+      },
+      {
+        "name": "Textile teal",
+        "value": "#2a7f86",
+        "use": "Accent (clocks, textiles)"
+      },
+      {
+        "name": "Mesh graphite",
+        "value": "#3b3d3f",
+        "use": "Dark product sections"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Helvetica, Inter, Arial, sans-serif",
+        "use": "UI and body"
+      },
+      {
+        "role": "Display",
+        "family": "\"Neue Haas Grotesk Display\", \"Helvetica Neue\", Inter, sans-serif",
+        "use": "Headlines"
+      }
+    ],
+    "guide": "## Principles\n- Design for the human body, backed by research. Show the why (ergonomics, studies) not just the what.\n- Mid-century heritage meets contemporary performance.\n- One red mark carries the identity; keep everything else neutral.\n\n## Layout & spacing\n- Clean modular grid, large product images, short paragraphs.\n- 8px unit; 64-112px section spacing.\n\n## Type scale\n- Headlines 36-56px / 500. Body 16-17px / 1.6. Eyebrows 12px uppercase +0.1em.\n\n## Components\n- Buttons: square-cornered (2px), black fill / white text; secondary outline. Red reserved for brand or sale.\n- Spec tables: two columns, hairline dividers.\n- Configurator: swatch chips (circles) for fabrics and finishes.\n\n## Imagery\n- Bright offices and homes, real people working; detailed close-ups of mesh, joints, mechanisms.\n\n## Voice\n- Thoughtful, human, evidence-based.\n\n## Avoid\n- Clutter, too much red, generic corporate stock photography."
+  },
+  {
+    "name": "Swiss Poster",
+    "about": "Bold modernism: heavy Helvetica, black and white, and red as punctuation.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text, primary buttons"
+      },
+      {
+        "name": "Poster red",
+        "value": "#e2231a",
+        "use": "Accent, graphic punctuation"
+      },
+      {
+        "name": "Dark grey",
+        "value": "#4a4a4a",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Mid grey",
+        "value": "#9b9b9b",
+        "use": "Captions, disabled"
+      },
+      {
+        "name": "Light grey",
+        "value": "#ebebeb",
+        "use": "Panels, borders"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Saddle tan",
+        "value": "#b08a5a",
+        "use": "Leather / material accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Display",
+        "family": "\"Neue Haas Grotesk Display\", \"Helvetica Neue\", Helvetica, sans-serif",
+        "use": "Big headlines, bold weight"
+      }
+    ],
+    "guide": "## Principles\n- A few typefaces (one, really), a strict grid, black/white/red.\n- Timeless over trendy. Typography is the main graphic element.\n- Architecture-grade precision.\n\n## Layout & spacing\n- Rigid grid with heavy black rules; text blocks flush left, ragged right.\n- Big contrast in scale: one huge word next to small text.\n- 8px unit; content often justified to grid edges.\n\n## Type scale\n- Display 64-120px / 700 / -0.03em, lowercase or sentence case.\n- Body 16px / 400 / 1.45. Captions 12px. Only two or three sizes per page.\n\n## Components\n- Buttons: rectangle, 0 radius, black fill / white text; text links underlined.\n- Thick 4-8px black rules to divide sections; red bars or squares as accents.\n- Product cards: image on white, name in bold, designer in regular.\n\n## Imagery\n- Furniture in architectural spaces (glass and steel), clean shadows.\n\n## Voice\n- Authoritative, concise, design-literate.\n\n## Avoid\n- Script fonts, rounded corners, more than two typefaces, colors beyond black/white/red."
+  },
+  {
+    "name": "Unbleached",
+    "about": "Unadorned quality: unbleached naturals, a burgundy mark, quiet Japanese restraint.",
+    "colors": [
+      {
+        "name": "Burgundy",
+        "value": "#7f0019",
+        "use": "Logo, key accent, price highlights"
+      },
+      {
+        "name": "Ink",
+        "value": "#3c3c3c",
+        "use": "Primary text (never pure black)"
+      },
+      {
+        "name": "Stone",
+        "value": "#7a7570",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Kraft",
+        "value": "#c8b18b",
+        "use": "Packaging accent, tags"
+      },
+      {
+        "name": "Unbleached",
+        "value": "#ede8de",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "Rice paper",
+        "value": "#f8f6f1",
+        "use": "Main background"
+      },
+      {
+        "name": "Line",
+        "value": "#d8d3c8",
+        "use": "Hairline borders"
+      },
+      {
+        "name": "Oak",
+        "value": "#b89366",
+        "use": "Natural material accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Helvetica Neue\", Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Serif",
+        "family": "\"Hiragino Mincho ProN\", \"Noto Serif JP\", Georgia, serif",
+        "use": "Editorial essays, philosophy pages"
+      }
+    ],
+    "guide": "## Principles\n- Quality without a label. Not \"this is what I want\" but \"this will do\", in the best sense.\n- Emptiness (kū): the design is a vessel the user fills.\n- Natural, unbleached, unadorned. Materials and process are the story.\n\n## Layout & spacing\n- Calm grid with abundant margins; images of single objects, centered.\n- 8px unit; low density, slow reading pace.\n\n## Type scale\n- Small and modest: headlines 24-32px / 400; body 14-15px / 1.8 line height (generous, Japanese-style).\n- Burgundy only for the logo, prices or one highlight.\n\n## Components\n- Buttons: rectangular, 2px radius, Ink outline or Burgundy fill with white text.\n- Tags look like kraft paper labels: Kraft background, small text.\n- Cards: no shadow, hairline border or none; product photo on Rice paper.\n- Icons: thin, simple, functional.\n\n## Imagery\n- Single objects on neutral backgrounds, soft daylight; homes with wood, linen, plants.\n\n## Voice\n- Humble, factual, quietly philosophical. Describe material, size, care.\n\n## Avoid\n- Logos as decoration, bright colors, sales urgency (\"hurry!\"), heavy type."
+  },
+  {
+    "name": "Flat Pack",
+    "about": "Affordable everyday design: bold blue and yellow, friendly Noto type, clear prices and flat-pack honesty.",
+    "colors": [
+      {
+        "name": "Bold blue",
+        "value": "#0058a3",
+        "use": "Brand, primary buttons, links"
+      },
+      {
+        "name": "Bold yellow",
+        "value": "#ffdb00",
+        "use": "Logo, price tags, highlights"
+      },
+      {
+        "name": "Black",
+        "value": "#111111",
+        "use": "Text, secondary buttons"
+      },
+      {
+        "name": "Dark grey",
+        "value": "#484848",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Grey",
+        "value": "#929292",
+        "use": "Disabled, captions"
+      },
+      {
+        "name": "Border",
+        "value": "#dfdfdf",
+        "use": "Dividers, inputs"
+      },
+      {
+        "name": "Light grey",
+        "value": "#f5f5f5",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Member red",
+        "value": "#cc0008",
+        "use": "Member prices, errors"
+      },
+      {
+        "name": "Positive green",
+        "value": "#0a8a00",
+        "use": "In stock, success"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Noto Sans\", Verdana, Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Numerals",
+        "family": "\"Noto Sans\", sans-serif",
+        "use": "Prices, bold and large"
+      }
+    ],
+    "guide": "## Principles\n- Form, function, quality, sustainability and low price, all five at once.\n- Clarity over cleverness. Pictograms over words where possible (assembly instructions).\n- Blue and yellow are the identity; most UI is black and white.\n\n## Layout & spacing\n- Clear product grids (2/3/4 columns), big photos, price prominent.\n- 8px unit; comfortable density, scannable.\n\n## Type scale\n- Headlines 24-36px / 700. Body 14-16px / 1.5. Prices 24-32px / 700 with small superscript decimals.\n\n## Components\n- Primary button: pill, black fill (or Bold blue), white bold text, 56px tall.\n- Price tag: yellow box with black bold price, like the in-store labels.\n- Product card: image, name in bold caps, description, price, rating.\n- Badges: \"New\", \"Last chance\" small rectangular labels.\n\n## Imagery\n- Real homes, small apartments, families, kids; lots of daylight; inclusive casting.\n- Line pictograms, wordless instructions with a friendly little figure.\n\n## Voice\n- Warm, direct, a bit humorous; product names in caps.\n\n## Avoid\n- Luxury tone, hidden prices, tiny low-contrast type, dark mode moods."
+  },
+  {
+    "name": "Cutaway",
+    "about": "Engineering on display: black and grey, metallic product colors, cutaways and data.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text, dark hero sections"
+      },
+      {
+        "name": "Iron",
+        "value": "#333333",
+        "use": "Dark surfaces"
+      },
+      {
+        "name": "Steel",
+        "value": "#666666",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Nickel",
+        "value": "#a8a8a8",
+        "use": "Borders, metallic accent"
+      },
+      {
+        "name": "Mist",
+        "value": "#ebebeb",
+        "use": "Panels"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Fuchsia",
+        "value": "#c6197a",
+        "use": "Signature product accent"
+      },
+      {
+        "name": "Copper",
+        "value": "#b87333",
+        "use": "Premium product accent"
+      },
+      {
+        "name": "Purple",
+        "value": "#5b2a86",
+        "use": "Accent"
+      },
+      {
+        "name": "Engineering yellow",
+        "value": "#ffcc00",
+        "use": "Callouts, technical highlights"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "Futura, \"Futura PT\", Jost, \"Century Gothic\", sans-serif",
+        "use": "Headlines and UI"
+      },
+      {
+        "role": "Body",
+        "family": "Futura, Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "use": "Body copy"
+      }
+    ],
+    "guide": "## Principles\n- Solve the problem others ignore, then show exactly how. Engineering is the aesthetic.\n- Visible technology: transparent housings, exposed mechanisms, colored functional parts.\n- Every claim backed by a number.\n\n## Layout & spacing\n- Dark, dramatic hero sections; product cutaways with labelled callouts.\n- 8px unit; big product, small dense spec blocks.\n\n## Type scale\n- Geometric sans. Headlines 40-64px / 500, sentence case. Body 16px / 1.5. Data 48px numerals with small units.\n\n## Components\n- Buttons: rectangular, 0-4px radius, black fill / white text; outline secondary.\n- Spec rows: numeral + unit + label (\"230 W power\").\n- Callout lines: thin 1px leader lines with dots pointing at components.\n- Comparison tables with checkmarks.\n\n## Imagery\n- Studio shots on black or white, macro details, x-ray cutaways, airflow visualizations, lab footage.\n\n## Voice\n- Confident, technical, \"the engineer explains\". Facts and figures.\n\n## Avoid\n- Soft lifestyle fluff, pastel palettes, unsubstantiated adjectives, over-decorating the UI (the product is busy enough)."
+  },
+  {
+    "name": "Precision Grey",
+    "about": "Exacting automotive restraint: near-black on cool white, precise grays, narrow type, red only for errors.",
+    "colors": [
+      {
+        "name": "Primary",
+        "value": "#010205",
+        "use": "Text, primary buttons"
+      },
+      {
+        "name": "Background base",
+        "value": "#ffffff",
+        "use": "Main background"
+      },
+      {
+        "name": "Background surface",
+        "value": "#eeeff2",
+        "use": "Cards, panels"
+      },
+      {
+        "name": "Background shading",
+        "value": "#010205a6",
+        "use": "Overlays, modals backdrop"
+      },
+      {
+        "name": "Contrast low",
+        "value": "#d8d8db",
+        "use": "Borders, dividers"
+      },
+      {
+        "name": "Contrast medium",
+        "value": "#6b6d70",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Contrast high",
+        "value": "#535457",
+        "use": "Tertiary text, icons"
+      },
+      {
+        "name": "Success",
+        "value": "#018a16",
+        "use": "Success states"
+      },
+      {
+        "name": "Warning",
+        "value": "#ff9b00",
+        "use": "Warnings"
+      },
+      {
+        "name": "Error",
+        "value": "#d5001c",
+        "use": "Errors"
+      },
+      {
+        "name": "Info",
+        "value": "#2762ec",
+        "use": "Info states"
+      },
+      {
+        "name": "Dark background",
+        "value": "#0e0e12",
+        "use": "Dark theme base"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Arial Narrow\", Arial, \"Heiti SC\", SimHei, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Display",
+        "family": "Arial, sans-serif",
+        "use": "Hero headlines (semi-bold)"
+      }
+    ],
+    "guide": "## Principles\n- Continuity: evolve, never revolutionize. Recognizable at a glance.\n- Precision and restraint; the product provides the emotion.\n- Accessible by default (target WCAG AA).\n\n## Layout & spacing\n- Grid: 14 columns fluid, safe-zone margins scale with viewport.\n- Spacing scale: 4, 8, 16, 24, 32, 48, 64, 80px (static); fluid spacing for sections.\n\n## Type scale\n- Display large ~ 3.5-5rem / 600. Heading XXL 3rem, XL 2.25rem, L 1.75rem, M 1.25rem / 600.\n- Text: large 1.25rem, medium 1rem (base), small 0.875rem, x-small 0.75rem / 400; line height ~1.5.\n\n## Components\n- Buttons: 4px radius, primary = Primary fill / white text; secondary = outline; ghost = text with icon.\n- Inputs: 4px radius, 1px Contrast medium border, 54px tall, label above.\n- Cards / tiles: 8px radius, image with gradient scrim and text on top.\n- Icons: thin, precise, 24px.\n- Focus: 2px outline in the current text color, offset 2px.\n\n## Imagery\n- Cars on wet asphalt, studio black, golden-hour landscapes; low angles, sharp light.\n\n## Voice\n- Confident, precise, emotive but brief.\n\n## Avoid\n- Playful illustration, rounded bubbly UI, color for decoration."
+  },
+  {
+    "name": "Nordic Calm",
+    "about": "Scandinavian calm: off-black, soft greys, natural tones, clean humanist type and human-centered care.",
+    "colors": [
+      {
+        "name": "Primary",
+        "value": "#141414",
+        "use": "Text, primary buttons"
+      },
+      {
+        "name": "Secondary",
+        "value": "#707070",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Ornament",
+        "value": "#d1d1d1",
+        "use": "Borders, dividers"
+      },
+      {
+        "name": "Surface",
+        "value": "#f5f5f5",
+        "use": "Cards, sections"
+      },
+      {
+        "name": "Background",
+        "value": "#ffffff",
+        "use": "Main background"
+      },
+      {
+        "name": "Accent blue",
+        "value": "#2a609d",
+        "use": "Links, focus, selection"
+      },
+      {
+        "name": "Birch",
+        "value": "#e7e1d6",
+        "use": "Warm neutral sections"
+      },
+      {
+        "name": "Forest",
+        "value": "#33473b",
+        "use": "Nature / EV accent"
+      },
+      {
+        "name": "Success",
+        "value": "#1a6c31",
+        "use": "Success"
+      },
+      {
+        "name": "Error",
+        "value": "#bf2012",
+        "use": "Errors"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Body and UI"
+      },
+      {
+        "role": "Display",
+        "family": "\"Archivo\", \"Helvetica Neue\", sans-serif",
+        "use": "Big uppercase headlines (sparingly)"
+      }
+    ],
+    "guide": "## Principles\n- Human-centric: designed around people, safety and calm.\n- Scandinavian restraint: light, natural materials, nothing unnecessary.\n- Sustainability and electrification as quiet confidence, not hype.\n\n## Layout & spacing\n- Lots of white and off-white; full-bleed imagery with short overlaid statements.\n- 8px unit; 64-128px section rhythm.\n\n## Type scale\n- Display 48-72px / 300-500 (light, airy); headings 24-32px / 500; body 16px / 1.6.\n- Wide uppercase only for campaign headlines.\n\n## Components\n- Buttons: 4px radius, Primary fill / white text; outline secondary; text links with arrow.\n- Cards: no shadow, Surface background, 4px radius.\n- Configurator: large color swatches as circles, clear selected ring.\n- Icons: thin rounded line icons.\n\n## Imagery\n- Nordic landscapes, soft daylight, families, interiors with wool, wood and glass.\n\n## Voice\n- Calm, caring, honest. Never aggressive about speed.\n\n## Avoid\n- Aggressive motorsport cues, saturated colors, dense spec walls up front."
+  },
+  {
+    "name": "Crimson Motion",
+    "about": "Flowing motion: deep crystal red against black and metal grey, crafted Japanese minimalism.",
+    "colors": [
+      {
+        "name": "Crystal red",
+        "value": "#9b111e",
+        "use": "Hero accent, key CTAs"
+      },
+      {
+        "name": "Deep red",
+        "value": "#6b0b15",
+        "use": "Pressed / depth of the red"
+      },
+      {
+        "name": "Jet black",
+        "value": "#101010",
+        "use": "Text, dark sections"
+      },
+      {
+        "name": "Metal grey",
+        "value": "#5c5e60",
+        "use": "Secondary text, metallic accent"
+      },
+      {
+        "name": "Rhodium",
+        "value": "#a7a9ac",
+        "use": "Borders, metal"
+      },
+      {
+        "name": "Ceramic",
+        "value": "#e9e9e6",
+        "use": "Panels"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "Montserrat, \"Helvetica Neue\", Arial, sans-serif",
+        "use": "Headlines (wide, uppercase)"
+      },
+      {
+        "role": "Body",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Body and UI"
+      }
+    ],
+    "guide": "## Principles\n- Capture the moment energy turns into motion. Surfaces that reflect light like a living thing.\n- Japanese craft (takumi): \"less is more\", with depth. Ma (meaningful space).\n- Crystal red is the signature; use it like jewelry.\n\n## Layout & spacing\n- Dark cinematic hero sections, wide letter-spaced headlines, long horizontal compositions.\n- 8px unit; generous negative space.\n\n## Type scale\n- Headlines 40-64px uppercase / 500 / +0.08em tracking. Body 16px / 1.6. Small labels 12px +0.1em.\n\n## Components\n- Buttons: rectangular, 0 radius, thin 1px outline in white (on dark) or black; primary filled Crystal red.\n- Cards: dark, edge-to-edge image, title overlaid low-left.\n- Thin horizontal rules and long arrows for \"discover\" links.\n\n## Imagery\n- Reflections gliding over body surfaces, studio light, dusk landscapes, craftspeople's hands.\n\n## Voice\n- Poetic but concise; talks about the joy of movement.\n\n## Avoid\n- Clutter, cartoonish icons, using red for errors and brand at the same time (make errors orange-red #d9480f)."
+  },
+  {
+    "name": "Atelier Orange",
+    "about": "Maison craftsmanship: saturated orange and chocolate, cream paper, witty illustration and elegant serif.",
+    "colors": [
+      {
+        "name": "Atelier orange",
+        "value": "#f37021",
+        "use": "Brand, packaging, key accents"
+      },
+      {
+        "name": "Chocolate",
+        "value": "#3b2314",
+        "use": "Text alternative, ribbons, dark accents"
+      },
+      {
+        "name": "Black",
+        "value": "#1c1c1c",
+        "use": "Primary text"
+      },
+      {
+        "name": "Taupe",
+        "value": "#8b7d6b",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Parchment",
+        "value": "#efe7da",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "Cream",
+        "value": "#faf7f2",
+        "use": "Main background"
+      },
+      {
+        "name": "Line",
+        "value": "#d9cfc1",
+        "use": "Hairlines"
+      },
+      {
+        "name": "Saddle",
+        "value": "#a0522d",
+        "use": "Leather accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Serif",
+        "family": "\"Cormorant Garamond\", \"Didot\", Georgia, serif",
+        "use": "Headlines, editorial"
+      },
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Navigation, UI, small text"
+      }
+    ],
+    "guide": "## Principles\n- Craftsmanship and time: the workshop tradition. Quality before trend.\n- Playfulness inside luxury: whimsical illustrations, annual themes, surprise.\n- One saturated orange carries the identity.\n\n## Layout & spacing\n- Spacious editorial layouts, product on cream, illustrated vignettes between sections.\n- 8px unit; slow pacing, never crowded.\n\n## Type scale\n- Serif headlines 32-56px / 400 (light, elegant). Sans UI 12-14px uppercase +0.08em. Body 15-16px / 1.6.\n\n## Components\n- Buttons: rectangular, thin 1px Black outline, small uppercase sans; primary filled Black or orange.\n- Navigation: discreet, centered wordmark, small uppercase links.\n- Product cards: object on cream, name in serif, price small.\n- Illustrated loaders, hand-drawn line art (decorative textile-style motifs).\n\n## Imagery\n- Still lifes with wit, artisans' hands, rich leather close-ups, surreal set design.\n\n## Voice\n- Refined, poetic, quietly humorous. Never \"buy now\" urgency.\n\n## Avoid\n- Discounts, loud badges, generic sans-serif-only luxury cliché, logo spam."
+  },
+  {
+    "name": "Apothecary",
+    "about": "Cohesive and literate: amber glass, cream paper, botanical restraint, and erudite quotations.",
+    "colors": [
+      {
+        "name": "Ink",
+        "value": "#333333",
+        "use": "Primary text"
+      },
+      {
+        "name": "Soft black",
+        "value": "#252525",
+        "use": "Dark sections, primary buttons"
+      },
+      {
+        "name": "Ash",
+        "value": "#666666",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Cream",
+        "value": "#fffef2",
+        "use": "Main background"
+      },
+      {
+        "name": "Parchment",
+        "value": "#f6f5e8",
+        "use": "Section backgrounds, cards"
+      },
+      {
+        "name": "Line",
+        "value": "#d5d4c5",
+        "use": "Hairlines"
+      },
+      {
+        "name": "Amber",
+        "value": "#6b4423",
+        "use": "Bottle glass accent"
+      },
+      {
+        "name": "Olive",
+        "value": "#5e6146",
+        "use": "Botanical accent"
+      },
+      {
+        "name": "Terracotta",
+        "value": "#a65d3f",
+        "use": "Warm accent in store palettes"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Suisse Int'l\", \"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Body, UI, navigation"
+      },
+      {
+        "role": "Serif",
+        "family": "\"Zapf Humanist\", \"EB Garamond\", Georgia, serif",
+        "use": "Headlines, quotations, literary moments"
+      }
+    ],
+    "guide": "## Principles\n- Every touchpoint (bottle label, store, website, tone) is one coherent voice.\n- Intelligence and sensory pleasure: literature and botany, not glamour.\n- Each store is unique, but the materials and restraint are constant.\n\n## Layout & spacing\n- Generous cream space, two-column editorial blocks, product images with warm natural light.\n- 8px unit; slow, considered pacing.\n\n## Type scale\n- Serif headlines 28-48px / 400. Body 15-16px / 1.6. Labels 12px uppercase +0.06em.\n- Long-form copy is welcome; it should read like a good essay.\n\n## Components\n- Buttons: rectangular, 0 radius, Soft black fill / cream text; secondary thin outline.\n- Product label style: small, left-aligned, dense text blocks like the bottle labels.\n- Quotations: large serif with attribution in small sans.\n- Cards: no shadow, no radius, image + name + short note on ingredients.\n\n## Imagery\n- Amber bottles, raw materials (stone, timber, brass), botanicals, soft shadows, considered still lifes.\n\n## Voice\n- Erudite, warm, gently witty; references writers and philosophers. Never hype.\n\n## Avoid\n- Before/after beauty clichés, bright colors, exclamation marks, rounded app UI."
+  },
+  {
+    "name": "Summit Earth",
+    "about": "Function with values: outdoor earth tones, a sunset gradient, utilitarian type, activism up front.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text, primary buttons"
+      },
+      {
+        "name": "Charcoal",
+        "value": "#333333",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Stone",
+        "value": "#d6d1c4",
+        "use": "Borders, muted panels"
+      },
+      {
+        "name": "Oat",
+        "value": "#f4f0e6",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Deep navy",
+        "value": "#1d2b4f",
+        "use": "Brand, sky top"
+      },
+      {
+        "name": "Sky",
+        "value": "#4c7fb8",
+        "use": "Sky middle, links"
+      },
+      {
+        "name": "Sunset magenta",
+        "value": "#b84a7a",
+        "use": "Gradient accent"
+      },
+      {
+        "name": "Sunset orange",
+        "value": "#e8833a",
+        "use": "Gradient accent, highlights"
+      },
+      {
+        "name": "Forest",
+        "value": "#2f4f3a",
+        "use": "Activism, environmental content"
+      },
+      {
+        "name": "Alert red",
+        "value": "#c8102e",
+        "use": "Errors, urgent calls to action"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Display",
+        "family": "\"Roboto Condensed\", \"Oswald\", \"Arial Narrow\", sans-serif",
+        "use": "Bold condensed headlines"
+      },
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Body and UI"
+      },
+      {
+        "role": "Serif",
+        "family": "Georgia, \"Times New Roman\", serif",
+        "use": "Long-form stories, essays"
+      }
+    ],
+    "guide": "## Principles\n- Mission is visible on every page.\n- Build the best product, cause no unnecessary harm. Durability and repair over newness.\n- The landscape is the hero; the gear is in service of it.\n\n## Layout & spacing\n- Full-bleed outdoor photography with bold condensed headlines; long-form editorial stories.\n- 8px unit; practical, scannable product listings.\n\n## Type scale\n- Display 48-80px condensed / 700, often uppercase. Body 16px / 1.6. Labels 12px uppercase.\n\n## Components\n- Buttons: rectangular, 2px radius, black fill / white text; outline secondary.\n- Product cards: photo on white or Oat, name, colors as small swatches, price.\n- Activism modules: dark Forest or Deep navy full-width bands with a clear action.\n- Tags: \"Certified\", \"Recycled\" small text pills.\n\n## Imagery\n- Real athletes and ambassadors in real weather; film grain, mud, snow; no glossy studio fakery.\n\n## Voice\n- Direct, honest, sometimes blunt. Plain language, values-led.\n\n## Avoid\n- Greenwashing vagueness, fast-fashion urgency, over-polished studio aesthetics."
+  },
+  {
+    "name": "Luminous Docs",
+    "about": "Precision with polish: deep navy, vivid violet, luminous gradients, and documentation as a product.",
+    "colors": [
+      {
+        "name": "Violet",
+        "value": "#635bff",
+        "use": "Primary buttons, links, brand"
+      },
+      {
+        "name": "Violet dark",
+        "value": "#4b44d6",
+        "use": "Hover / pressed primary"
+      },
+      {
+        "name": "Deep navy",
+        "value": "#0a2540",
+        "use": "Headlines, dark sections"
+      },
+      {
+        "name": "Slate",
+        "value": "#425466",
+        "use": "Body text"
+      },
+      {
+        "name": "Mist",
+        "value": "#adbdcc",
+        "use": "Muted text on dark"
+      },
+      {
+        "name": "Hairline",
+        "value": "#e3e8ee",
+        "use": "Borders, dividers"
+      },
+      {
+        "name": "Ghost",
+        "value": "#f6f9fc",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background, cards"
+      },
+      {
+        "name": "Cyan",
+        "value": "#00d4ff",
+        "use": "Gradient accent"
+      },
+      {
+        "name": "Orange",
+        "value": "#ff7a59",
+        "use": "Gradient accent"
+      },
+      {
+        "name": "Magenta",
+        "value": "#ff5996",
+        "use": "Gradient accent"
+      },
+      {
+        "name": "Success",
+        "value": "#228403",
+        "use": "Success"
+      },
+      {
+        "name": "Danger",
+        "value": "#df1b41",
+        "use": "Errors"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "Inter, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Mono",
+        "family": "\"Source Code Pro\", Menlo, ui-monospace, monospace",
+        "use": "Code, API references"
+      }
+    ],
+    "guide": "## Principles\n- Make complex things feel simple and precise. Craft is a competitive advantage.\n- Documentation, dashboards and marketing are one system.\n- Color is a reward: neutral interface, vivid gradient moments.\n\n## Layout & spacing\n- 12-column grid, max width 1080px, diagonal skewed section backgrounds (~-6deg).\n- 4px base unit; 8/16/24/32/48/64/96 scale.\n\n## Type scale\n- Hero 56-72px / 500 / -0.02em, navy. H2 32-40px / 500. Body 16-18px / 1.55 slate.\n- Eyebrow labels 14px / 600 violet.\n\n## Components\n- Primary button: pill, violet fill, white 15px / 500 text, arrow that slides on hover.\n- Secondary: text button with arrow, or white with subtle shadow.\n- Cards: white, 8px radius, layered soft shadows (0 50px 100px -20px rgba(50,50,93,.25), 0 30px 60px -30px rgba(0,0,0,.3)).\n- Code blocks: dark navy #0a2540 background, syntax colors from the gradient palette, tabs per language.\n- Inputs: 6px radius, 1px hairline, violet focus ring.\n\n## Imagery & motion\n- Animated mesh gradients (cyan, violet, orange, magenta), crisp product UI mockups, isometric illustrations.\n- Smooth, physics-y micro-interactions.\n\n## Voice\n- Clear, smart, developer-respectful. Show the code.\n\n## Avoid\n- Gradients on body text or small UI, heavy borders, playful cartoon illustration."
+  },
+  {
+    "name": "Midnight Console",
+    "about": "Fast, dark, opinionated: near-black surfaces, crisp Inter type, indigo accent, keyboard-first.",
+    "colors": [
+      {
+        "name": "Background",
+        "value": "#08090a",
+        "use": "App and page background"
+      },
+      {
+        "name": "Surface",
+        "value": "#0f1011",
+        "use": "Panels, sidebars"
+      },
+      {
+        "name": "Elevated",
+        "value": "#1c1d1f",
+        "use": "Cards, menus, popovers"
+      },
+      {
+        "name": "Border",
+        "value": "#23252a",
+        "use": "Dividers, outlines"
+      },
+      {
+        "name": "Text",
+        "value": "#f7f8f8",
+        "use": "Primary text"
+      },
+      {
+        "name": "Text secondary",
+        "value": "#b4bcd0",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Text muted",
+        "value": "#8a8f98",
+        "use": "Tertiary text, placeholders"
+      },
+      {
+        "name": "Indigo",
+        "value": "#5e6ad2",
+        "use": "Primary accent, selection, focus"
+      },
+      {
+        "name": "Indigo bright",
+        "value": "#7170ff",
+        "use": "Hover, links"
+      },
+      {
+        "name": "Green",
+        "value": "#4cb782",
+        "use": "Done / success"
+      },
+      {
+        "name": "Yellow",
+        "value": "#f2c94c",
+        "use": "In progress / warning"
+      },
+      {
+        "name": "Red",
+        "value": "#eb5757",
+        "use": "Urgent / errors"
+      },
+      {
+        "name": "Light background",
+        "value": "#f7f8f8",
+        "use": "Light theme base"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Inter Variable\", Inter, -apple-system, \"Segoe UI\", sans-serif",
+        "use": "UI and body"
+      },
+      {
+        "role": "Display",
+        "family": "\"Inter Display\", \"Inter Variable\", Inter, sans-serif",
+        "use": "Marketing headlines"
+      },
+      {
+        "role": "Mono",
+        "family": "\"Berkeley Mono\", \"JetBrains Mono\", ui-monospace, monospace",
+        "use": "IDs, shortcuts, code"
+      }
+    ],
+    "guide": "## Principles\n- Built for speed: every action has a keyboard shortcut; the UI never makes you wait.\n- Opinionated defaults over endless configuration.\n- Quality in the details: alignment, timing, contrast. Calm, low-chroma interface; color = status.\n\n## Layout & spacing\n- Dense but breathable app layout: sidebar 240px, list rows 36-40px tall.\n- 4px unit; 4/8/12/16/24/32/48.\n- Marketing: centered, dark, glowing gradient light-leaks behind product shots.\n\n## Type scale\n- App: 13px base / 500 for labels, 12px meta. Headers 15-20px / 600.\n- Marketing hero 56-72px / 600 / -0.03em, with a subtle white-to-grey text gradient.\n\n## Components\n- Buttons: 6px radius, 28-32px tall; primary indigo fill; secondary Elevated with 1px Border.\n- Command menu (Cmd+K): centered, Elevated, 12px radius, large search input, keyboard hints in mono chips.\n- Status icons: small circles (backlog dotted, in progress half-filled, done check).\n- Menus: 8px radius, 1px Border, soft shadow, 28px rows.\n- Focus: 2px indigo ring.\n\n## Motion\n- Fast (100-200ms) and eased; no bounce. Hover states are instant.\n\n## Voice\n- Crisp, confident, product-builder language.\n\n## Avoid\n- Bright saturated surfaces, big rounded bubbly controls, slow animations, emoji-heavy copy."
+  },
+  {
+    "name": "Coral Cards",
+    "about": "Warm welcome: coral on white, rounded type, photo-first cards and generous radii.",
+    "colors": [
+      {
+        "name": "Coral",
+        "value": "#ff385c",
+        "use": "Brand, primary CTAs (often as gradient)"
+      },
+      {
+        "name": "Coral dark",
+        "value": "#e00b41",
+        "use": "Gradient end, pressed"
+      },
+      {
+        "name": "Charcoal",
+        "value": "#222222",
+        "use": "Primary text, secondary buttons"
+      },
+      {
+        "name": "Fog",
+        "value": "#717171",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Hairline",
+        "value": "#dddddd",
+        "use": "Borders, dividers"
+      },
+      {
+        "name": "Faint",
+        "value": "#f7f7f7",
+        "use": "Section backgrounds, hover"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Teal",
+        "value": "#00a699",
+        "use": "Legacy accent, success"
+      },
+      {
+        "name": "Tangerine",
+        "value": "#fc642d",
+        "use": "Legacy accent, highlights"
+      },
+      {
+        "name": "Plum",
+        "value": "#92174d",
+        "use": "Premium accent"
+      },
+      {
+        "name": "Error",
+        "value": "#c13515",
+        "use": "Errors"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Nunito Sans\", -apple-system, \"Helvetica Neue\", sans-serif",
+        "use": "Everything"
+      }
+    ],
+    "guide": "## Principles\n- Make strangers feel at home. Human, warm, trustworthy.\n- Photos are the product; UI frames them and steps back.\n- Unified, universal, iconic, conversational.\n\n## Layout & spacing\n- Responsive card grid (1-6 columns), 24px gutters; sticky search bar.\n- 8px unit; 24px page margins mobile, 40-80px desktop.\n\n## Type scale\n- Headline 26-32px / 600; section 22px / 600; body 16px / 400 / 1.5; meta 14px Fog.\n\n## Components\n- Primary button: 8px radius, Coral gradient (#e61e4d to #d70466), white 16px / 600.\n- Secondary: Charcoal fill or 1px Charcoal outline, 8px radius.\n- Listing card: 12px-radius photo carousel (square-ish), heart icon top-right, title / distance / dates / price below; a small badge in a white pill.\n- Search bar: big pill with segmented fields and a round Coral search button.\n- Inputs: 8px radius, 1px #b0b0b0 border, label inside, 56px tall.\n- Shadows: soft 0 6px 16px rgba(0,0,0,0.12) on floating elements.\n\n## Imagery & icons\n- Bright, real interiors and hosts; 3D-rendered icons for categories (recent style), rounded line icons in UI.\n\n## Voice\n- Friendly, inclusive, simple; second person.\n\n## Avoid\n- Clutter, too many badges, dark mode moods, sharp corners."
+  },
+  {
+    "name": "Rangefinder",
+    "about": "Tool-like purity: one small red mark, black and silver, German precision and reportage photography.",
+    "colors": [
+      {
+        "name": "Signal red",
+        "value": "#e20612",
+        "use": "One small mark, single key accent"
+      },
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text, dark sections, camera body"
+      },
+      {
+        "name": "Anthracite",
+        "value": "#2b2b2b",
+        "use": "Dark surfaces"
+      },
+      {
+        "name": "Grey",
+        "value": "#6e6e6e",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Silver",
+        "value": "#c7c7c7",
+        "use": "Borders, chrome accent"
+      },
+      {
+        "name": "Light grey",
+        "value": "#f2f2f2",
+        "use": "Panels"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Helvetica, Inter, Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Numerals",
+        "family": "\"Helvetica Neue\", Inter, sans-serif",
+        "use": "Specs, focal lengths, apertures"
+      }
+    ],
+    "guide": "## Principles\n- Remove everything that doesn't serve the picture.\n- The camera is a tool; the photograph is the point.\n- The red mark is sacred: once, small, never repeated as decoration.\n\n## Layout & spacing\n- Black and white sections, images large and uncropped, captions credited to photographers.\n- 8px unit; precise alignment, wide margins.\n\n## Type scale\n- Headlines 40-64px / 300-400 (light), sentence case. Body 16px / 1.6. Specs 14px tabular.\n\n## Components\n- Buttons: rectangular, 0 radius, 1px outline; primary black fill (white text) or white fill on dark.\n- Spec tables: two columns, hairline dividers, numerals right-aligned.\n- Image galleries: full-bleed, photographer name and camera / lens below.\n\n## Imagery\n- Black-and-white reportage, street photography; product shots in chrome and black on grey.\n\n## Voice\n- Reverent, precise, understated; speaks to photographers as craftspeople.\n\n## Avoid\n- Red beyond the one mark, heavy UI, filters on photography, playful tone."
+  },
+  {
+    "name": "Sculpted Aluminium",
+    "about": "Sculptural luxury: aluminium, oak and warm tones, black and white UI, objects as art.",
+    "colors": [
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text, primary buttons, dark sections"
+      },
+      {
+        "name": "Graphite",
+        "value": "#2d2d2d",
+        "use": "Dark surfaces"
+      },
+      {
+        "name": "Smoke",
+        "value": "#767676",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Natural aluminium",
+        "value": "#c9c6c0",
+        "use": "Borders, metal accent"
+      },
+      {
+        "name": "Pearl",
+        "value": "#efede9",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Gold tone",
+        "value": "#c5a46d",
+        "use": "Premium finish accent"
+      },
+      {
+        "name": "Oak",
+        "value": "#b48a5a",
+        "use": "Material accent"
+      },
+      {
+        "name": "Sand",
+        "value": "#d8c8b0",
+        "use": "Warm neutral accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "\"Helvetica Neue\", Inter, Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Display",
+        "family": "\"Neue Haas Grotesk Display\", \"Helvetica Neue\", Inter, sans-serif",
+        "use": "Large light headlines"
+      }
+    ],
+    "guide": "## Principles\n- Objects as sculpture: form, material and sound in equal measure, designed to last decades.\n- Scandinavian craft; materials (anodised aluminium, oak, leather, fabric) are the color palette.\n- The interface is black and white; let the finishes speak.\n\n## Layout & spacing\n- Gallery layouts, products floating in large fields of Pearl or black, asymmetric compositions.\n- 8px unit; very generous white space.\n\n## Type scale\n- Headlines 48-80px / 300 (light) / -0.02em. Body 16px / 1.6. Labels 12px uppercase +0.1em.\n\n## Components\n- Buttons: pill or 0 radius (pick one per product), black fill / white text; outline secondary.\n- Finish selector: circular swatches of real materials (photographed textures).\n- Cards: no border, product on Pearl, name and price small below.\n- Controls echo the products: round dials, thin rings, precise ticks.\n\n## Imagery\n- Studio light raking across aluminium and oak; architect-designed interiors.\n\n## Voice\n- Sensory, confident, artful.\n\n## Avoid\n- Tech-spec-first presentation, bright colors, crowded grids, cheap-feeling stock interiors."
+  },
+  {
+    "name": "Primary Blocks",
+    "about": "Systematic play: bright red and yellow, primary block colors, rounded friendly type, modular grids.",
+    "colors": [
+      {
+        "name": "Block red",
+        "value": "#e3000b",
+        "use": "Logo, primary brand accent"
+      },
+      {
+        "name": "Block yellow",
+        "value": "#ffcf00",
+        "use": "Logo, highlights, CTAs on dark"
+      },
+      {
+        "name": "Black",
+        "value": "#000000",
+        "use": "Text"
+      },
+      {
+        "name": "Dark grey",
+        "value": "#4a4a4a",
+        "use": "Secondary text"
+      },
+      {
+        "name": "Light grey",
+        "value": "#f4f4f4",
+        "use": "Section backgrounds"
+      },
+      {
+        "name": "White",
+        "value": "#ffffff",
+        "use": "Background"
+      },
+      {
+        "name": "Block blue",
+        "value": "#006cb7",
+        "use": "Links, primary buttons"
+      },
+      {
+        "name": "Block green",
+        "value": "#00852b",
+        "use": "Success, ages / nature themes"
+      },
+      {
+        "name": "Bright orange",
+        "value": "#f57d20",
+        "use": "Accent"
+      },
+      {
+        "name": "Lavender",
+        "value": "#a5a5cb",
+        "use": "Soft accent"
+      },
+      {
+        "name": "Dark azure",
+        "value": "#009fe3",
+        "use": "Accent"
+      }
+    ],
+    "fonts": [
+      {
+        "role": "Sans",
+        "family": "Nunito, \"Helvetica Neue\", Arial, sans-serif",
+        "use": "Everything"
+      },
+      {
+        "role": "Display",
+        "family": "Nunito, \"Arial Rounded MT Bold\", sans-serif",
+        "use": "Bold headlines"
+      }
+    ],
+    "guide": "## Principles\n- Quality and safety first.\n- A system of play: design in modules that click together.\n- Play for all ages; joyful, imaginative, but never chaotic.\n\n## Layout & spacing\n- Modular card grids that snap to an 8px grid; bold color blocks per theme.\n- 8px unit; comfortable spacing, large touch targets for kids.\n\n## Type scale\n- Headlines 32-56px / 700-800, sentence case, friendly geometric. Body 16px / 1.5. Prices 20px / 700.\n\n## Components\n- Buttons: 4-8px radius, Block blue fill / white bold text; on dark use Block yellow fill / black text.\n- Product cards: white, 4px radius, box art on Light grey, set number, piece count, age badge (e.g. \"9+\").\n- Badges: age and piece count chips with simple icons.\n- Decorative: simple dots and block-shaped dividers (sparingly).\n\n## Imagery\n- Box art and builds on white; kids and adults building together; stop-motion style play.\n\n## Voice\n- Enthusiastic, inclusive, simple. Avoid jargon; speak to both kids and parents.\n\n## Avoid\n- Muddy colors, violence-focused imagery, cluttered layouts, small low-contrast text."
+  }
+]

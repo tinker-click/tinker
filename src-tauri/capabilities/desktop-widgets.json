@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-widgets",
+  "description": "Desktop widget windows (desktop-widget.html): theme events and dragging the frameless window. The app inside talks to the page via postMessage.",
+  "windows": ["deskwidget-*"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

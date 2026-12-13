@@ -1,0 +1,100 @@
+[package]
+name = "tinker-core"
+version = "0.9.4"
+description = "Tinker's engine: model clients, tool definitions, system prompt and the agent loop"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "tinker_core"
+path = "src/lib.rs"
+
+[features]
+default = ["llm"]
+# The model clients and everything that calls the model. Without it the crate
+# is only fuzzy matching, titles, providers and the prompt text (the library
+# store and the server use it that way).
+llm = ["dep:reqwest", "dep:futures-util", "dep:anyhow", "dep:tokio", "dep:base64", "dep:percent-encoding", "dep:sha2"]
+# Text out of dropped documents (Word, PowerPoint, OpenDocument, PDF) and text files.
+documents = ["dep:zip", "dep:quick-xml", "dep:pdf-extract"]
+# CSV and Excel files as SQLite databases, and reading them for the model (the desktop and iOS apps).
+tabular = ["dep:rusqlite", "dep:calamine", "dep:csv", "dep:base64"]
+# SoundFonts: the catalog, the built-in font and the fonts kept in a folder (the desktop and iOS apps).
+soundfonts = ["dep:zip", "dep:sha2", "dep:percent-encoding"]
+# Speech to text: the model catalog, the models kept in a folder, and Whisper (whisper.cpp, built with
+# cmake, which is why it is a feature: the server and the TUI do not need it).
+speech = ["soundfonts", "dep:whisper-rs", "dep:base64"]
+# Text to speech: Kokoro and Piper voices run by sherpa-onnx (its build fetches prebuilt libraries, so only the
+# desktop app turns it on for now).
+voices = ["speech", "dep:sherpa-onnx", "dep:piper-phonemize-sys", "dep:tar", "dep:bzip2"]
+# Pictures the model fetches from the web, scaled and re-encoded to fit its context (the desktop and mobile apps).
+images = ["dep:image", "dep:base64"]
+# Connectors (SQLite, Postgres, SQL Server, email, plugins), the privacy of what the model sees
+# of databases, and the vault's cryptography: the desktop and the mobile apps.
+connectors = ["llm", "tabular", "dep:tokio-postgres", "dep:tokio-postgres-rustls", "dep:tiberius", "dep:tokio-util",
+  "dep:bytes", "dep:imap", "dep:mail-parser", "dep:lettre", "dep:rustls", "dep:webpki-roots", "dep:ammonia",
+  "dep:sha2", "dep:hmac", "dep:regex", "dep:aho-corasick", "dep:argon2", "dep:chacha20poly1305", "dep:uuid",
+  "rusqlite/backup", "rusqlite/column_metadata", "tokio/net", "tokio/io-util", "tokio/macros"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The local time for the system prompt's markers (`<now/>`…); the version the desktop app uses.
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+# The prompt coach's rules (coach/*.toml); the same version the desktop app uses.
+toml = { version = "0.8", default-features = false, features = ["parse"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"], optional = true }
+futures-util = { version = "0.3", optional = true }
+anyhow = { version = "1", optional = true }
+tokio = { version = "1", features = ["time", "sync", "rt"], optional = true }
+base64 = { version = "0.22", optional = true }
+percent-encoding = { version = "2", optional = true }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"], optional = true }
+# The same versions calamine (Excel, in the desktop app) already brings in.
+zip = { version = "4", default-features = false, features = ["deflate"], optional = true }
+quick-xml = { version = "0.37", optional = true }
+pdf-extract = { version = "0.12", optional = true }
+sha2 = { version = "0.10", optional = true }
+rusqlite = { version = "0.40", features = ["bundled"], optional = true }
+calamine = { version = "0.30", features = ["dates"], optional = true }
+csv = { version = "1", optional = true }
+whisper-rs = { version = "0.16", optional = true }
+tar = { version = "0.4", optional = true }
+bzip2 = { version = "0.4", optional = true }
+tokio-postgres = { version = "0.7", optional = true }
+tokio-postgres-rustls = { version = "0.14", default-features = false, features = ["ring"], optional = true }
+tiberius = { version = "0.13", default-features = false, features = ["chrono", "tds73", "winauth", "rustls-webpki-roots"], optional = true }
+tokio-util = { version = "0.7", features = ["compat"], optional = true }
+bytes = { version = "1", optional = true }
+imap = { version = "2.4", default-features = false, optional = true }
+mail-parser = { version = "0.11", optional = true }
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "tokio1-rustls-tls"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+webpki-roots = { version = "1", optional = true }
+ammonia = { version = "4", optional = true }
+hmac = { version = "0.12", optional = true }
+regex = { version = "1", optional = true }
+aho-corasick = { version = "1", optional = true }
+argon2 = { version = "0.5", optional = true }
+chacha20poly1305 = { version = "0.10", optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+# Linked statically where that works. On Windows its libraries use the static C runtime and whisper.cpp
+# the dynamic one, which cannot share an executable, so there it stays in DLLs beside the app.
+[target.'cfg(windows)'.dependencies]
+sherpa-onnx = { version = "2.0.1", default-features = false, features = ["shared"], optional = true }
+piper-phonemize-sys = { version = "1.5.9", default-features = false, features = ["shared"], optional = true }
+[target.'cfg(not(windows))'.dependencies]
+sherpa-onnx = { version = "2.0.1", optional = true }
+piper-phonemize-sys = { version = "1.5.9", optional = true }
+
+# Metal on the Apple targets (the desktop and iOS apps).
+[target.'cfg(target_vendor = "apple")'.dependencies]
+whisper-rs = { version = "0.16", features = ["metal"], optional = true }
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends
+# The tests that talk to a small server of their own.
+tokio = { version = "1", features = ["rt", "macros", "net", "io-util", "time"] }

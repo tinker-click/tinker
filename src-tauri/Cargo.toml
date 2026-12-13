@@ -1,0 +1,73 @@
+[package]
+name = "tenkts"
+version = "0.9.4"
+description = "A full-screen agent that builds the interface you ask for, on the fly"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "tenkts_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tinkerclick"
+path = "src/main.rs"
+
+[features]
+# The Mac App Store build (scripts/build-macos.sh appstore): runs in the App Sandbox,
+# so no self-update, no shell commands, no local MCP servers, and login items go
+# through SMAppService. See docs/MACOS_APPSTORE.md.
+appstore = ["dep:objc2-service-management"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable", "tray-icon"] } # unstable: child webviews (browser view); tray-icon: keeps running for desktop widgets
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "process", "time", "fs", "io-util", "macros", "rt", "net"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+toml = "0.8"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+base64 = "0.22"
+percent-encoding = "2"
+tenkts-store = { path = "../store" }
+tinker-core = { path = "../core", features = ["documents", "soundfonts", "speech", "tabular", "voices", "connectors", "images"] }
+rusqlite = { version = "0.40", features = ["bundled", "backup", "column_metadata"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2" # "done" when a turn ends while the user is in another app
+tauri-plugin-autostart = "2" # Settings > Run at startup
+heic = { version = "0.1", features = ["av1"] } # decode HEIC and AVIF photos, stored as JPEG
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "tiff", "ico"] } # pictures stored as JPEG
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+rquickjs = { version = "0.14", default-features = false } # runs PptxGenJS for create_presentation
+zip = { version = "4", default-features = false, features = ["deflate"] } # SoundFonts that come zipped (/soundfonts)
+midir = "0.11" # MIDI devices for apps (midi.rs): CoreMIDI, WinMM, ALSA
+tauri-plugin-updater = "2" # installs a new version in place (commands/update.rs)
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Reads how far the title bar covers the window, to place the browser view (browser.rs), and draws
+# the SF Symbols the interface shows (symbols.rs).
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSView", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSFontDescriptor", "objc2-core-foundation"] }
+# The SF Symbols the interface shows on macOS (symbols.rs).
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSData", "NSDictionary"] }
+# Settings > Run at startup in the App Store build (login_item.rs), where Launch Agents are not allowed.
+objc2-service-management = { version = "0.3", optional = true, default-features = false, features = ["std", "SMAppService", "objc2", "objc2-foundation"] }
+
+[target.'cfg(windows)'.dependencies]
+# WebView2's PrintToPdf, for /export-to-pdf (pdf.rs). Same versions as wry uses.
+webview2-com = "0.39"
+windows-core = "0.62"
+# Export as app (app_shortcut.rs): Start-menu shortcuts and each app's own taskbar identity.
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Storage_EnhancedStorage", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_UI_Shell", "Win32_UI_Shell_PropertiesSystem"] }
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends

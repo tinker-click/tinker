@@ -1,0 +1,6 @@
+*
+!gun-node/package.json
+!gun-node/package-lock.json
+!gun-node/src
+!ui/js/data/shared-rules.js
+!ui/js/data/gun-host.js

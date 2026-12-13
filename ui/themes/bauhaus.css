@@ -1,0 +1,42 @@
+/* Bauhaus -- a printed poster: cream stock, black, mustard and dusty pink. */
+html[data-theme="bauhaus"] {
+  --bg: #ebe3d2; --surface: #f3ecdd; --surface-2: #e3dac6; --fg: #1c1b19; --muted: #6a655c; --border: #1c1b19;
+  --accent: #1c1b19; --accent-fg: #f3ecdd; --danger: #c0463f; --shadow: none;
+  --font: "Futura", "Century Gothic", "Jost", "Segoe UI", system-ui, sans-serif;
+  --serif: "Bebas Neue", "League Gothic", "Oswald", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="bauhaus"] {
+    --bg: #1a1917; --surface: #22211e; --surface-2: #2b2926; --fg: #ebe3d2; --muted: #a39c8e; --border: #ebe3d2;
+    --accent: #e6b43c; --accent-fg: #1a1917; --danger: #ec8a83;
+  }
+  html[data-theme="bauhaus"] body::after { opacity: .75; }
+}
+html[data-theme="bauhaus"] #app { z-index: 1; }
+html[data-theme="bauhaus"] body {
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--fg) 2.5%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 1.5%, transparent) 0 1px, transparent 1px 4px);
+  background-attachment: fixed;
+}
+html[data-theme="bauhaus"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("bauhaus-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="bauhaus"] body::after { width: 220px; height: 264px; } }
+html[data-theme="bauhaus"] #title { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(44px, 6vw, 72px); line-height: .95; }
+html[data-theme="bauhaus"] #app.active #title { font-size: 22px; }
+html[data-theme="bauhaus"] #composer, html[data-theme="bauhaus"] #card, html[data-theme="bauhaus"] .choice,
+html[data-theme="bauhaus"] #slash, html[data-theme="bauhaus"] #suggest, html[data-theme="bauhaus"] #browser-view,
+html[data-theme="bauhaus"] #browser-url, html[data-theme="bauhaus"] #send, html[data-theme="bauhaus"] .actions button,
+html[data-theme="bauhaus"] #card input, html[data-theme="bauhaus"] #card .prompt-edit, html[data-theme="bauhaus"] .choice .n,
+html[data-theme="bauhaus"] .lib-list .del, html[data-theme="bauhaus"] #card pre.detail, html[data-theme="bauhaus"] .md code,
+html[data-theme="bauhaus"] .md pre, html[data-theme="bauhaus"] .list li, html[data-theme="bauhaus"] #slash li,
+html[data-theme="bauhaus"] #suggest li { border-radius: 0; }
+html[data-theme="bauhaus"] #composer, html[data-theme="bauhaus"] #card { border-width: 3px; }
+html[data-theme="bauhaus"] #send { background: #e6b43c; color: #1c1b19; border: 2px solid #1c1b19; }
+html[data-theme="bauhaus"] .actions button.primary { background: #e39a98; color: #1c1b19; border-color: #1c1b19; }
+html[data-theme="bauhaus"] .actions button { border-width: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+html[data-theme="bauhaus"] { --fire: #d99a1c; --fire-2: #e39a98; }
+@media (prefers-color-scheme: dark) { html[data-theme="bauhaus"] { --fire: #e6b43c; --fire-2: #f0b6b4; } }
+html[data-theme="bauhaus"] { --slot-radius: 0px; } /* matches the composer */

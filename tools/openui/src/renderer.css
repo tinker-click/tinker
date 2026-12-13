@@ -1,0 +1,85 @@
+/* What the OpenUI components need beyond the widget kit (tk-*). Theme tokens only. */
+:root {
+  --oui-c1: var(--tk-accent);
+  --oui-c2: color-mix(in oklab, var(--tk-accent) 55%, var(--tk-success));
+  --oui-c3: color-mix(in oklab, var(--tk-accent) 35%, var(--tk-danger));
+  --oui-c4: color-mix(in oklab, var(--tk-accent) 50%, var(--tk-muted));
+  --oui-c5: var(--tk-success);
+  --oui-c6: color-mix(in oklab, var(--tk-danger) 70%, var(--tk-fg));
+  --oui-warn: color-mix(in oklab, var(--tk-danger) 45%, #e0a800);
+}
+#openui-root { width: 100%; }
+.oui-root { padding-bottom: 24px; }
+.oui-stack > *, .oui-card > * { min-width: 0; }
+.oui-stack[style*="row"] > .oui-card, .oui-stack[style*="row"] > .oui-stat { flex: 1 1 0; }
+.oui-card.sunk { background: var(--tk-surface-2); box-shadow: none; }
+.oui-card.clear { background: transparent; border-color: transparent; box-shadow: none; padding: 0; }
+.oui-header { display: flex; flex-direction: column; gap: 2px; }
+.oui-text p { margin: 0 0 0.6em; }
+.oui-text p:last-child { margin-bottom: 0; }
+.oui-text ul, .oui-text ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+.oui-text h3, .oui-text h4, .oui-text h5, .oui-text h6 { margin: 0.4em 0; font-family: var(--tk-font-display); }
+.oui-text.small, .oui-text.small-heavy { font-size: 0.88em; }
+.oui-text.large, .oui-text.large-heavy { font-size: 1.2em; }
+.oui-text.small-heavy, .oui-text.large-heavy { font-weight: 600; }
+.oui-text a { color: var(--tk-accent); }
+.oui-stat { display: flex; flex-direction: column; gap: 4px; }
+.oui-trend { font-size: 0.45em; margin-left: 8px; vertical-align: middle; }
+.oui-trend.up { color: var(--tk-success); }
+.oui-trend.down { color: var(--tk-danger); }
+.oui-trend.flat { color: var(--tk-muted); }
+.oui-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8em; white-space: nowrap;
+  background: var(--tk-surface-2); color: var(--tk-fg); border: var(--tk-border-width) solid var(--tk-border);
+}
+.oui-tag.info { color: var(--tk-accent); border-color: var(--tk-accent); }
+.oui-tag.success { color: var(--tk-success); border-color: var(--tk-success); }
+.oui-tag.warning { color: var(--oui-warn); border-color: var(--oui-warn); }
+.oui-tag.danger { color: var(--tk-danger); border-color: var(--tk-danger); }
+.oui-callout {
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--tk-radius);
+  background: var(--tk-surface-2); border-left: 4px solid var(--tk-muted);
+}
+.oui-callout.info { border-left-color: var(--tk-accent); }
+.oui-callout.success { border-left-color: var(--tk-success); }
+.oui-callout.warning { border-left-color: var(--oui-warn); }
+.oui-callout.error { border-left-color: var(--tk-danger); }
+.oui-sep { border: 0; border-top: var(--tk-border-width) solid var(--tk-border); margin: 4px 0; width: 100%; }
+.oui-sep.vertical { border-top: 0; border-left: var(--tk-border-width) solid var(--tk-border); width: 0; align-self: stretch; margin: 0 4px; }
+.oui-img { border-radius: var(--tk-radius); display: block; }
+.oui-tabbar { display: flex; gap: 4px; border-bottom: var(--tk-border-width) solid var(--tk-border); margin-bottom: 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.oui-tab {
+  background: none; border: 0; color: var(--tk-muted); padding: 8px 12px; cursor: pointer; font: inherit;
+  border-bottom: 2px solid transparent;
+}
+.oui-tab:hover { color: var(--tk-fg); }
+.oui-tab.on { color: var(--tk-fg); border-bottom-color: var(--tk-accent); }
+.oui-list { margin: 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 2px; }
+.oui-list.plain { list-style: none; padding-left: 0; }
+.oui-list > li { padding: 6px 8px; border-radius: var(--tk-radius); }
+.oui-list > li > div { display: inline-flex; flex-direction: column; vertical-align: top; }
+.oui-list > li:has(> .tk-btn) { display: flex; align-items: center; gap: 8px; }
+.oui-list > li.clickable { cursor: pointer; }
+.oui-list > li.clickable:hover { background: var(--tk-surface-2); }
+.oui-table-wrap { overflow-x: auto; }
+.oui-table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; }
+.oui-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.oui-buttons.column { flex-direction: column; align-items: stretch; }
+.tk-btn.small { padding: 4px 10px; font-size: 0.88em; }
+.tk-btn.large { padding: 12px 20px; font-size: 1.08em; }
+.oui-form { display: flex; flex-direction: column; gap: 12px; }
+.oui-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.oui-check input { width: 1.1em; height: 1.1em; accent-color: var(--tk-accent); }
+.oui-slider { display: flex; align-items: center; gap: 10px; }
+.oui-slider input { flex: 1; accent-color: var(--tk-accent); }
+.oui-chart-wrap { display: flex; flex-direction: column; gap: 8px; }
+.oui-chart { width: 100%; height: auto; overflow: visible; }
+.oui-chart .grid { stroke: var(--tk-border); stroke-width: 1; }
+.oui-chart .tick { fill: var(--tk-muted); font-size: 11px; }
+.oui-chart .axis { fill: var(--tk-muted); font-size: 12px; }
+.oui-chart rect:hover, .oui-chart .slice:hover { opacity: 0.85; }
+.oui-chart.pie { max-width: 220px; }
+.oui-pie { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.oui-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85em; color: var(--tk-muted); }
+.oui-legend.column { flex-direction: column; gap: 6px; }
+.oui-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }

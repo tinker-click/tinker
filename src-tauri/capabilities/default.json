@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the main and debug windows. Generated widgets never get IPC access; they talk to the host page via postMessage.",
+  "windows": ["main", "debug"],
+  "permissions": ["core:default", "core:window:allow-set-title", "dialog:allow-confirm"]
+}

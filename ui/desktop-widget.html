@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tinker widget</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      body {
+        background: var(--tk-bg, #fff);
+        color: var(--tk-fg, #222);
+        font: 13px/1.4 var(--tk-font, system-ui, sans-serif);
+        border: 1px solid var(--tk-border, #ddd);
+        box-sizing: border-box;
+      }
+      iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+      #bar {
+        position: fixed; inset: 0 0 auto 0; height: 28px;
+        display: flex; align-items: center; gap: 2px; padding: 0 4px 0 10px;
+        background: var(--tk-surface, #f4f4f4); border-bottom: 1px solid var(--tk-border, #ddd);
+        opacity: 0; transition: opacity .15s; z-index: 1;
+      }
+      body:hover #bar, #bar:focus-within, body.waiting #bar { opacity: 1; }
+      #title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: default; color: var(--tk-muted, #666); }
+      #bar button {
+        width: 24px; height: 22px; padding: 0; border: 0; border-radius: 4px;
+        background: none; color: var(--tk-fg, #222); font-size: 14px; cursor: pointer;
+      }
+      #bar button:hover { background: var(--tk-surface-2, #e6e6e6); }
+      #bar button.pin { font-size: 12px; filter: grayscale(1); opacity: .45; }
+      #bar button.pin[aria-pressed="true"] { filter: none; opacity: 1; background: var(--tk-surface-2, #e6e6e6); }
+      #bar button.close:hover { background: var(--tk-danger, #c00); color: #fff; }
+      #note {
+        position: fixed; inset: 28px 0 0 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center;
+      }
+      #note[hidden] { display: none; }
+      body.app-window { border: 0; }
+      body.app-window #bar { display: none; }
+      body.app-window #note { inset: 0; }
+      #note button {
+        padding: 6px 14px; border: 0; border-radius: var(--tk-radius, 8px);
+        background: var(--tk-accent, #2563eb); color: var(--tk-accent-fg, #fff); font: inherit; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="waiting">
+    <div id="bar">
+      <span id="title" data-tauri-drag-region></span>
+      <button type="button" class="pin" title="Keep on top" aria-pressed="false">📌</button>
+      <button type="button" class="open" title="Open in Tinker">↗</button>
+      <button type="button" class="close" title="Remove from desktop">×</button>
+    </div>
+    <div id="note" hidden><p></p><button type="button">Open Tinker</button></div>
+    <script type="module" src="js/desktop-widget.js"></script>
+  </body>
+</html>

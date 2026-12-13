@@ -1,0 +1,18 @@
+# Git history of one repository, through the reference MCP git server.
+# Needs uv (uvx). Try: "Show a commit-activity heatmap, the top contributors
+# and a timeline of what changed this month."
+id = "git"
+name = "Git repository"
+description = "Reads the history, branches and diffs of one Git repository."
+publisher = "Example"
+version = "1"
+command = "uvx"
+args = ["mcp-server-git", "--repository", "{{repo}}"]
+guide = "Use it to look at the commit history, authors, branches and diffs of the user's repository. Its tools need the repository folder as repo_path: use the folder under Set up with, unless the user names another."
+
+[[fields]]
+key = "repo"
+label = "Repository folder"
+placeholder = 'C:\Projects\my-repo'
+help = "The folder that contains the .git folder."
+required = true

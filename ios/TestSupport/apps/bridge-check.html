@@ -1,0 +1,24 @@
+<!doctype html><html><head><title>Bridge check</title><style>
+body{display:block;padding:16px} button{font-size:18px;padding:10px 14px;margin:4px} #out p{margin:6px 0;font-size:18px}
+</style></head><body><h1>Bridge check</h1>
+<div>
+<button id="s">Storage</button><button id="a">Ask</button><button id="f">Fetch</button><button id="d">Fetch denied</button>
+<button id="w">Save file</button><button id="o">Open file</button><button id="b">Browse</button><button id="p">Popup</button><button id="x">Run</button>
+</div><div id="out"></div>
+<script>
+const out = (t) => { const p = document.createElement("p"); p.textContent = t; document.getElementById("out").prepend(p); };
+const on = (id, fn) => document.getElementById(id).onclick = async () => { try { await fn(); } catch (e) { out(id + " error: " + e.message); } };
+on("s", async () => { await tenkts.storage.set("bridge-check", {n: 42}); const v = await tenkts.storage.get("bridge-check"); out("storage " + (v && v.n === 42 ? "ok" : "bad")); });
+on("a", async () => { const r = await tenkts.ask("Say hi"); out("ask ok: " + r); });
+on("f", async () => { const r = await tenkts.fetch("http://127.0.0.1:8799/v1/models"); out("fetch " + r.status + " " + (r.body.includes("mock-builder") ? "ok" : "bad")); });
+on("d", async () => { try { await tenkts.fetch("http://127.0.0.1:8799/v1/models?again=1"); out("fetch not denied"); } catch (e) { out("fetch denied"); } });
+on("w", async () => { const r = await tenkts.files.save("bridge-check.txt", "hello from the bridge"); window.fid = r.file.id;
+  const l = await tenkts.files.list({query: "bridge-check"}); const c = await tenkts.files.read(r.file.id);
+  out("files " + (c.content === "hello from the bridge" && l.count > 0 ? "ok" : "bad")); });
+on("o", async () => { await tenkts.files.open(window.fid); out("opened"); });
+on("b", async () => { await tenkts.browse("http://127.0.0.1:8799/v1/models"); out("browsed"); });
+on("p", async () => { const w = window.open("", "display"); if (!w) { out("popup blocked"); return; }
+  w.document.title = "Display"; w.document.body.innerHTML = "<h1 style='font-family:sans-serif'>Second screen</h1>";
+  out(window.open("", "display") === w ? "popup ok" : "popup not reused"); });
+on("x", async () => { try { await tenkts.run("ls"); out("run ran"); } catch (e) { out("run: " + e.message); } });
+</script></body></html>

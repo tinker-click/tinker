@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tinker.eval</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #fff; --fg: #1b1f27; --muted: #667085; --line: #e3e6ec;
+  --bar: #e9ecf2; --good: #12805c; --bad: #c0392b; --code: #f1f3f7;
+  --c0: #3b6fd4; --c1: #d9772b; --c2: #2f9e6f; --c3: #a35bc7; --c4: #c2415d; --c5: #2a9db5; --c6: #8a8f1f; --c7: #6b7280;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161b; --card: #1c1f26; --fg: #e8eaee; --muted: #9aa3b2; --line: #2b303a;
+    --bar: #2a2f39; --good: #4cc38a; --bad: #ef7b6c; --code: #12141a;
+    --c0: #6c9cff; --c1: #f0a05a; --c2: #5fd1a0; --c3: #c792ea; --c4: #ee7d97; --c5: #5ec7dc; --c6: #c8cc55; --c7: #9aa3b2;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1400px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0 0 4px; font-size: 22px; }
+h1 span { color: var(--muted); font-weight: 400; }
+h2 { font-size: 16px; margin: 32px 0 12px; }
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.meta b { color: var(--fg); font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.best { color: var(--good); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: baseline; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+.chart h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.brow { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 70px; gap: 8px; align-items: center; margin: 5px 0; font-size: 12px; }
+.brow .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { background: var(--bar); border-radius: 4px; height: 12px; overflow: hidden; }
+.fill { height: 100%; border-radius: 4px; }
+.brow .val { text-align: right; font-variant-numeric: tabular-nums; }
+.prompt { margin-top: 24px; }
+.prompt > header { margin-bottom: 8px; }
+.prompt h3 { margin: 0; font-size: 15px; }
+.prompt p { margin: 4px 0 0; color: var(--muted); font-size: 13px; white-space: pre-wrap; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.col h4 { margin: 0 0 8px; font-size: 13px; display: flex; align-items: center; }
+.col h4 small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.metric { margin: 7px 0; font-size: 12px; }
+.metric .l { display: flex; justify-content: space-between; color: var(--muted); }
+.metric .l b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.metric .l b.best { color: var(--good); }
+.fail { color: var(--bad); font-size: 12px; white-space: pre-wrap; margin-top: 8px; }
+.check { font-size: 12px; margin-top: 8px; }
+.check.good { color: var(--good); }
+.check.bad { color: var(--bad); }
+.check ul { margin: 4px 0 0; padding-left: 18px; white-space: normal; }
+.runs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
+.runs button, .btn { font: inherit; font-size: 12px; background: var(--code); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.runs button.on, .btn.on { background: var(--fg); color: var(--bg); }
+.out { margin-top: 10px; }
+.out pre { background: var(--code); border-radius: 6px; padding: 10px; max-height: 340px; overflow: auto; font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; }
+.out iframe { width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 6px; background: #fff; margin-top: 6px; }
+.tag { font-size: 11px; color: var(--muted); }
+.empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>tinker.eval <span>model speed, side by side</span></h1>
+  <div class="meta" id="meta"></div>
+  <h2>Summary</h2>
+  <div class="card table-wrap"><table id="summary"></table></div>
+  <div class="charts" id="charts"></div>
+  <h2>By prompt</h2>
+  <div id="prompts"></div>
+</main>
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const COLORS = 8;
+const $ = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return e;
+};
+const color = i => `var(--c${i % COLORS})`;
+// Results from before several system prompts name only the one.
+const SYSTEMS = D.systems && D.systems.length ? D.systems : [D.system];
+const sysOf = s => s.system ?? 0;
+// A column per model and system prompt it ran under.
+const V = [];
+D.models.forEach((m, mi) => SYSTEMS.forEach((name, si) => {
+  if (D.samples.some(s => s.model === mi && sysOf(s) === si)) V.push({ m, mi, si, name });
+}));
+const label = v => SYSTEMS.length > 1 ? `${v.m.model} · ${v.name}` : `${v.m.model}`;
+const tagOf = v => v.m.login || v.m.provider;
+const mine = (v, s) => s.model === v.mi && sysOf(s) === v.si;
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+const fmtMs = v => v == null ? "–" : v >= 10000 ? (v / 1000).toFixed(1) + " s" : v >= 1000 ? (v / 1000).toFixed(2) + " s" : Math.round(v) + " ms";
+const fmtTps = v => v == null ? "–" : v.toFixed(1) + " tok/s";
+const fmtN = v => v == null ? "–" : Math.round(v).toLocaleString();
+
+const METRICS = [
+  { key: "first_text_ms", name: "Time to first text", fmt: fmtMs, lower: true },
+  { key: "total_ms", name: "Total time", fmt: fmtMs, lower: true },
+  { key: "tokens_per_sec", name: "Speed after first text", fmt: fmtTps, lower: false },
+  { key: "output_tokens", name: "Output tokens", fmt: fmtN, lower: null },
+];
+
+// openui-lang apps carry what the app would report about their program
+// (`openui_errors`: empty when it renders); others are not checked.
+const CHECKED = D.samples.some(s => s.openui_errors);
+const broken = s => s.openui_errors && s.openui_errors.length > 0;
+const ok = (vi, pi) => D.samples.filter(s => s.ok && mine(V[vi], s) && (pi == null || s.prompt === pi));
+const med = (list, key) => median(list.map(s => s[key]).filter(v => v != null));
+
+document.getElementById("meta").append(
+  $("b", {}, new Date(D.created).toLocaleString()), SYSTEMS.length > 1 ? " · system prompts " : " · system prompt ", $("b", {}, SYSTEMS.join(", ")),
+  " · effort ", $("b", {}, D.effort), " · max tokens ", $("b", {}, fmtN(D.max_tokens)),
+  " · ", $("b", {}, D.prompts.length), " prompts × ", $("b", {}, D.models.length), " models", ...(SYSTEMS.length > 1 ? [" × ", $("b", {}, SYSTEMS.length), " system prompts"] : []), " × ", $("b", {}, D.runs), D.runs === 1 ? " run" : " runs",
+  " · medians over runs");
+
+// Summary table
+const stats = V.map((v, mi) => {
+  const all = D.samples.filter(s => mine(v, s)), good = ok(mi);
+  return {
+    mi, calls: all.length, failed: all.length - good.length,
+    first_text_ms: med(good, "first_text_ms"), total_ms: med(good, "total_ms"),
+    tokens_per_sec: med(good, "tokens_per_sec"), output_tokens: med(good, "output_tokens"),
+    input: good.reduce((a, s) => a + s.input_tokens + s.cache_read_tokens + s.cache_write_tokens, 0),
+    output: good.reduce((a, s) => a + s.output_tokens, 0),
+    time: good.reduce((a, s) => a + s.total_ms, 0),
+    checked: all.filter(s => s.openui_errors).length,
+    broken: all.filter(broken).length,
+  };
+});
+function bestOf(vals, lower) {
+  const v = vals.filter(x => x != null);
+  if (!v.length || lower == null || v.length < 2) return null;
+  return lower ? Math.min(...v) : Math.max(...v);
+}
+const cols = [
+  ["Median first text", "first_text_ms", fmtMs, true],
+  ["Median total", "total_ms", fmtMs, true],
+  ["Median speed", "tokens_per_sec", fmtTps, false],
+  ["Median output tok", "output_tokens", fmtN, null],
+  ["Input tok", "input", fmtN, null],
+  ["Output tok", "output", fmtN, null],
+  ["Time spent", "time", fmtMs, null],
+];
+const table = document.getElementById("summary");
+table.append($("tr", {}, $("th", {}, SYSTEMS.length > 1 ? "Model · system prompt" : "Model"), cols.map(c => $("th", {}, c[0])), $("th", {}, "Failed"), CHECKED ? $("th", { title: "openui-lang apps whose program has problems the app would report" }, "OpenUI broken") : null));
+const bests = cols.map(c => bestOf(stats.map(s => s[c[1]]), c[3]));
+for (const s of stats) {
+  const v = V[s.mi];
+  table.append($("tr", {},
+    $("td", {}, $("span", { class: "dot", style: `background:${color(s.mi)}` }), label(v), " ", $("span", { class: "tag" }, tagOf(v))),
+    cols.map((c, i) => $("td", { class: bests[i] != null && s[c[1]] === bests[i] ? "best" : "" }, c[2](s[c[1]]))),
+    $("td", { style: s.failed ? "color:var(--bad)" : "" }, `${s.failed} / ${s.calls}`),
+    CHECKED ? $("td", { style: s.broken ? "color:var(--bad)" : "" }, s.checked ? `${s.broken} / ${s.checked}` : "–") : null));
+}
+
+// Summary bar charts
+function barChart(title, rows, fmt, lower) {
+  const vals = rows.map(r => r.v).filter(v => v != null);
+  const max = Math.max(...vals, 1e-9);
+  const best = bestOf(vals, lower);
+  return $("div", { class: "card chart" }, $("h3", {}, title),
+    rows.map(r => $("div", { class: "brow" },
+      $("div", { class: "name", title: r.name }, r.name),
+      $("div", { class: "track" }, r.v != null ? $("div", { class: "fill", style: `width:${Math.max(r.v / max * 100, 1)}%;background:${color(r.mi)}` }) : null),
+      $("div", { class: "val", style: best != null && r.v === best ? "color:var(--good);font-weight:600" : "" }, fmt(r.v)))));
+}
+const charts = document.getElementById("charts");
+for (const m of METRICS.slice(0, 3))
+  charts.append(barChart(m.name + " (median)", stats.map(s => ({ name: label(V[s.mi]), mi: s.mi, v: s[m.key] })), m.fmt, m.lower));
+
+// Per prompt, one column per model and system prompt
+const container = document.getElementById("prompts");
+D.prompts.forEach((p, pi) => {
+  const sec = $("section", { class: "prompt" },
+    $("header", {}, $("h3", {}, p.title || p.id), $("p", {}, p.prompt)));
+  const grid = $("div", { class: "cols" });
+  const perModel = V.map((v, mi) => {
+    const all = D.samples.filter(s => mine(v, s) && s.prompt === pi).sort((a, b) => a.run - b.run);
+    const good = all.filter(s => s.ok);
+    return { mi, all, good, vals: Object.fromEntries(METRICS.map(x => [x.key, med(good, x.key)])) };
+  });
+  const bestFor = k => bestOf(perModel.map(x => x.vals[k]), METRICS.find(m => m.key === k).lower);
+  const best = Object.fromEntries(METRICS.map(m => [m.key, bestFor(m.key)]));
+  const maxFor = k => Math.max(...perModel.map(x => x.vals[k] ?? 0), 1e-9);
+
+  for (const pm of perModel) {
+    const v = V[pm.mi];
+    const col = $("div", { class: "card col" },
+      $("h4", {}, $("span", { class: "dot", style: `background:${color(pm.mi)}` }), label(v), $("small", {}, tagOf(v))));
+    if (!pm.all.length) col.append($("div", { class: "empty" }, "not run"));
+    for (const x of METRICS) {
+      const v = pm.vals[x.key];
+      if (pm.good.length === 0) break;
+      col.append($("div", { class: "metric" },
+        $("div", { class: "l" }, x.name, $("b", { class: best[x.key] != null && v === best[x.key] ? "best" : "" }, x.fmt(v))),
+        $("div", { class: "track" }, v != null ? $("div", { class: "fill", style: `width:${Math.max(v / maxFor(x.key) * 100, 1)}%;background:${color(pm.mi)}` }) : null)));
+    }
+    if (pm.good.length) {
+      const first = pm.good[0];
+      col.append($("div", { class: "tag" },
+        `in ${fmtN(med(pm.good, "input_tokens"))} tok` + (med(pm.good, "cache_read_tokens") ? ` (+${fmtN(med(pm.good, "cache_read_tokens"))} cached)` : "") +
+        ` · stop ${first.stop || "?"}` + (pm.good.some(s => s.thinking) ? " · thinking" : "")));
+    }
+    for (const s of pm.all.filter(s => !s.ok)) col.append($("div", { class: "fail" }, `run ${s.run + 1}: ${s.error}`));
+    for (const s of pm.all.filter(s => s.openui_errors)) {
+      col.append(broken(s)
+        ? $("div", { class: "check bad" }, `run ${s.run + 1}: openui-lang program has ${s.openui_errors.length} problem${s.openui_errors.length === 1 ? "" : "s"}`,
+            $("ul", {}, s.openui_errors.map(e => $("li", {}, e))))
+        : $("div", { class: "check good" }, `run ${s.run + 1}: openui-lang program checks out`));
+    }
+
+    // Response viewer: pick a run, show text or a live preview
+    const withText = pm.good.filter(s => s.text);
+    if (withText.length) {
+      const out = $("div", { class: "out" });
+      let cur = withText[0], preview = false;
+      const runs = $("div", { class: "runs" });
+      const body = $("div");
+      const draw = () => {
+        [...runs.children].forEach(b => b.classList.toggle("on", b.dataset.run === String(cur.run)));
+        body.replaceChildren();
+        if (preview) body.append($("iframe", { sandbox: "allow-scripts", srcdoc: htmlOf(cur.text) }));
+        else body.append($("pre", {}, cur.text));
+      };
+      withText.forEach(s => runs.append($("button", { "data-run": s.run, title: `${fmtMs(s.total_ms)}, ${s.output_tokens} tokens`, onclick: () => { cur = s; draw(); } }, `run ${s.run + 1}`)));
+      const toggle = $("button", { class: "btn", onclick: () => { preview = !preview; toggle.classList.toggle("on", preview); draw(); } }, "preview");
+      const looksHtml = withText.some(s => /<(!doctype|html|body|div|svg|script)/i.test(s.text));
+      const head = $("div", { class: "runs" });
+      head.append(runs, looksHtml ? toggle : "");
+      out.append(head, body);
+      draw();
+      col.append(out);
+    }
+    grid.append(col);
+  }
+  sec.append(grid);
+  container.append(sec);
+});
+
+// A response may wrap the document in a ```html fence or explain around it.
+function htmlOf(text) {
+  const fence = text.match(/```(?:html)?\s*\n([\s\S]*?)```/i);
+  return fence ? fence[1] : text;
+}
+</script>
+</body>
+</html>

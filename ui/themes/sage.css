@@ -1,0 +1,40 @@
+/* Sage.is -- the sage.is look: white and paper, ink-black text, Sage blue accent,
+   the Sage leaf mark in the corner. Ported from the "Sage Leaf" custom theme
+   (create_theme), as theme.js customCss rendered it. */
+html[data-theme="sage"] {
+  --bg: #ffffff; --surface: #faf8f4; --surface-2: #e7e8e9; --fg: #0b1215; --muted: #5b6b71; --border: #e3e5e6;
+  --accent: #2563eb; --accent-fg: #ffffff; --danger: #cc3d33;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .08);
+  --font: Inter, Graphik, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Poppins, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fire: #2563eb; --fire-2: color-mix(in srgb, #2563eb 60%, white);
+  --slot-radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="sage"] {
+    --bg: #0b1215; --surface: #141e22; --surface-2: #243138; --fg: #faf8f4; --muted: #9dadb3; --border: #2b383e;
+    --accent: #7aa2ff; --accent-fg: #0b1215; --danger: #e57368;
+    --shadow: 0 4px 24px rgba(0, 0, 0, .6);
+    --fire: #7aa2ff; --fire-2: color-mix(in srgb, #7aa2ff 60%, white);
+  }
+}
+html[data-theme="sage"] #composer, html[data-theme="sage"] #card,
+html[data-theme="sage"] .choice, html[data-theme="sage"] #browser-view { border-radius: 8px; }
+html[data-theme="sage"] #card input, html[data-theme="sage"] #card .prompt-edit,
+html[data-theme="sage"] #browser-url, html[data-theme="sage"] .lib-list li,
+html[data-theme="sage"] .diff, html[data-theme="sage"] .md pre,
+html[data-theme="sage"] .actions button { border-radius: 8px; }
+html[data-theme="sage"] #title, html[data-theme="sage"] h1, html[data-theme="sage"] h2 { font-family: var(--serif); }
+html[data-theme="sage"] #send, html[data-theme="sage"] .actions button.primary { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="sage"] :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+/* The Sage leaf mark: a roomy box with its own padding, so the mark never
+   touches the box edge or the window edge. */
+html[data-theme="sage"] body::after {
+  content: ""; position: fixed; right: 40px; bottom: 40px; box-sizing: border-box; padding: 24px;
+  width: min(560px, 46vw); height: min(340px, 34vh); pointer-events: none; z-index: 0; opacity: .9;
+  background: url("sage-leaf.webp") no-repeat center bottom / contain; background-origin: content-box;
+}
+@media (max-width: 960px) {
+  html[data-theme="sage"] body::after { right: 16px; bottom: 16px; width: min(300px, 60vw); height: min(180px, 24vh); }
+}

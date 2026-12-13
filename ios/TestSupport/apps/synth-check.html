@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Synth check</title></head><body style="display:block;padding:24px;background:var(--tk-bg);color:var(--tk-fg)">
+<h1 style="font-family:var(--tk-font-display)">Synth check</h1><p id="s" style="font-size:22px">synth loading</p>
+<script>
+const say = (t) => { document.getElementById('s').textContent = t; };
+tk.synth.ready()
+  .then(() => { say('synth ready: ' + tk.synth.font.name); tk.synth.play(0, 'C4', 0.2); })
+  .catch((e) => say('synth failed: ' + ((e && e.message) || e)));
+</script></body></html>

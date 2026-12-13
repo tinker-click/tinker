@@ -1,0 +1,16 @@
+# An MCP server run as a program. Needs Node.js (npx). The first start
+# downloads the server, so it can take a minute.
+id = "files"
+name = "Project files"
+description = "Reads and writes files in one folder, through the reference MCP filesystem server."
+publisher = "Example"
+version = "1"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "{{folder}}"]
+
+[[fields]]
+key = "folder"
+label = "Folder"
+placeholder = 'C:\Users\me\Documents'
+help = "The only folder the server can reach."
+required = true

@@ -1,0 +1,35 @@
+[package]
+name = "tenkts-store"
+version = "0.9.4"
+description = "The TenKts library store: SQLite implementation, HTTP API client and request dispatcher"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "tenkts_store"
+path = "src/lib.rs"
+
+[features]
+default = ["client"]
+# The HTTP client (`ApiStore`). The server does not need it.
+client = ["dep:ureq"]
+# `api::testing::conformance`, for the server's own tests.
+testing = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.40", features = ["bundled", "backup", "functions"] }
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+base64 = "0.22"
+sha2 = "0.10"
+# Only the parts without the model clients: fuzzy matching and titles.
+tinker-core = { path = "../core", default-features = false }
+ureq = { version = "2", optional = true, default-features = false, features = ["json", "tls"] }
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends

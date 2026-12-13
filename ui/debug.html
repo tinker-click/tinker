@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TenKts debug</title>
+    <link rel="stylesheet" href="debug.css" />
+    <script type="module" src="debug.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>TenKts debug</strong>
+      <span id="count" class="muted"></span>
+      <span id="rates" class="muted" title="Last turn: streamed events and generated words (thinking, text, tool input) per second of streaming time, excluding tool execution"></span>
+      <span class="spacer"></span>
+      <label><input type="checkbox" id="follow" checked /> Follow</label>
+      <label><input type="checkbox" id="raw" /> Raw events</label>
+      <button id="collapse" type="button">Collapse all</button>
+      <button id="copy" type="button">Copy log</button>
+      <button id="clear" type="button">Clear</button>
+    </header>
+    <main id="log"></main>
+  </body>
+</html>

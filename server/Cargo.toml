@@ -1,0 +1,53 @@
+[package]
+name = "tenkts-server"
+version = "0.9.4"
+description = "The TenKts library server: keeps the apps, versions and files of the desktop app behind an HTTP API"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "tenkts_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tenkts-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "tinker-cli"
+path = "src/tinker_cli.rs"
+
+[dependencies]
+tenkts-store = { path = "../store", default-features = false, features = ["client"] }
+# The rules of shared page data (`tinker_core::shared`), as the desktop app reads them,
+# and, with `llm`, the agent loop and the model clients for the web demo (`web/`).
+tinker-core = { path = "../core", default-features = false, features = ["llm"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+# Calls of `user` accounts to the model provider, streamed through the server (`llm_proxy`).
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+serde_json = "1"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+sha2 = "0.10"
+# Checks the signature on Paddle's webhooks (`paddle`).
+hmac = "0.12"
+argon2 = "0.5"
+# Sign in with Apple: the client secret is a JWT signed with the server's ES256 key.
+p256 = { version = "0.13", features = ["ecdsa", "pem"] }
+# Google Play's service-account JWT is RS256 (`stores`); ring is already built for rustls.
+ring = "0.17"
+chacha20poly1305 = "0.10"
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "tokio1-rustls-tls"] }
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends
+tenkts-store = { path = "../store", features = ["client", "testing"] }
+tokio = { version = "1", features = ["io-util"] }

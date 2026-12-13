@@ -1,0 +1,468 @@
+# The prompt coach's rules (see core/src/coach.rs): which questions a short
+# first request gets, and the choices each question offers. Only ids live
+# here; the words that match a rule and every text people read are in the
+# language files next to this one (en.toml is the reference).
+#
+# - `max_words`: a request with more words than this is detailed enough and
+#   gets no questions (a rule may set its own).
+# - `after`: the question is only asked once one of these choices
+#   ("question.option") is picked.
+# - `multi`: more than one choice may be picked.
+
+max_words = 6
+
+[[rule]]
+id = "timer"
+
+[[rule.question]]
+id = "kind"
+options = ["pomodoro", "countdown", "stopwatch"]
+
+[[rule.question]]
+id = "alert"
+after = ["kind.pomodoro", "kind.countdown"]
+options = ["sound", "flash"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["big", "log"]
+
+[[rule]]
+id = "todo"
+
+[[rule.question]]
+id = "organise"
+options = ["simple", "priority", "due", "projects"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["progress", "filter"]
+
+[[rule]]
+id = "chart"
+
+[[rule.question]]
+id = "data"
+options = ["paste", "file", "sample"]
+
+[[rule.question]]
+id = "kind"
+options = ["bar", "line", "pie", "auto"]
+
+[[rule]]
+id = "calculator"
+
+[[rule.question]]
+id = "kind"
+options = ["basic", "scientific", "loan", "tip"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["history", "keyboard"]
+
+[[rule]]
+id = "game"
+
+[[rule.question]]
+id = "genre"
+options = ["arcade", "puzzle", "word", "cards"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["score", "sound"]
+
+[[rule]]
+id = "converter"
+
+[[rule.question]]
+id = "what"
+options = ["units", "currency", "data", "zones"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["swap", "copy"]
+
+[[rule]]
+id = "notes"
+
+[[rule.question]]
+id = "kind"
+options = ["plain", "markdown", "journal", "sticky"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["save", "tags"]
+
+[[rule]]
+id = "habit"
+
+[[rule.question]]
+id = "period"
+options = ["daily", "weekly"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["streaks", "calendar"]
+
+[[rule]]
+id = "budget"
+
+[[rule.question]]
+id = "kind"
+options = ["expenses", "budget", "split"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["chart", "csv"]
+
+[[rule]]
+id = "study"
+
+[[rule.question]]
+id = "kind"
+options = ["flashcards", "quiz", "typing"]
+
+[[rule.question]]
+id = "source"
+options = ["mine", "samples"]
+
+[[rule]]
+id = "clock"
+
+[[rule.question]]
+id = "kind"
+options = ["analog", "digital", "world", "alarm"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["seconds", "fullscreen"]
+
+# Before "random", so "random password" is a password.
+[[rule]]
+id = "password"
+
+[[rule.question]]
+id = "kind"
+options = ["random", "words", "pin"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["strength", "copy"]
+
+[[rule]]
+id = "random"
+
+[[rule.question]]
+id = "kind"
+options = ["dice", "coin", "wheel", "list"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["history", "sound"]
+
+[[rule]]
+id = "drawing"
+
+[[rule.question]]
+id = "kind"
+options = ["free", "pixel", "diagram"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["undo", "png"]
+
+[[rule]]
+id = "planner"
+
+[[rule.question]]
+id = "view"
+options = ["day", "week", "month"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["colours", "save"]
+
+[[rule]]
+id = "kanban"
+
+[[rule.question]]
+id = "columns"
+options = ["basic", "extended"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["drag", "save"]
+
+[[rule]]
+id = "workout"
+
+[[rule.question]]
+id = "kind"
+options = ["log", "interval", "plan"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["chart", "save"]
+
+[[rule]]
+id = "recipe"
+
+[[rule.question]]
+id = "kind"
+options = ["book", "meals", "shopping", "scale"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["save", "print"]
+
+[[rule]]
+id = "website"
+
+[[rule.question]]
+id = "kind"
+options = ["landing", "portfolio", "blog", "event"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["contact", "menu"]
+
+[[rule]]
+id = "form"
+
+[[rule.question]]
+id = "kind"
+options = ["survey", "contact", "signup", "poll"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["validation", "results"]
+
+[[rule]]
+id = "document"
+
+[[rule.question]]
+id = "kind"
+options = ["invoice", "resume", "letter", "certificate"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["print", "save"]
+
+[[rule]]
+id = "presentation"
+
+[[rule.question]]
+id = "kind"
+options = ["slides", "photos", "pitch"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["autoplay", "fullscreen"]
+
+[[rule]]
+id = "map"
+
+[[rule.question]]
+id = "kind"
+options = ["places", "route", "world"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["list", "save"]
+
+[[rule]]
+id = "weather"
+
+[[rule.question]]
+id = "source"
+options = ["live", "manual"]
+
+[[rule.question]]
+id = "view"
+options = ["today", "week", "chart"]
+
+[[rule]]
+id = "music"
+
+[[rule.question]]
+id = "kind"
+options = ["piano", "drums", "metronome", "player"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["record", "visual"]
+
+[[rule]]
+id = "typing"
+
+[[rule.question]]
+id = "kind"
+options = ["test", "lessons", "game"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["chart", "keyboard"]
+
+[[rule]]
+id = "color"
+
+[[rule.question]]
+id = "kind"
+options = ["picker", "palette", "gradient", "contrast"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["copy", "save"]
+
+[[rule]]
+id = "qr"
+
+[[rule.question]]
+id = "kind"
+options = ["make", "barcode", "scan"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["download", "history"]
+
+[[rule]]
+id = "text"
+
+[[rule.question]]
+id = "kind"
+options = ["count", "case", "compare", "clean"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["copy", "save"]
+
+[[rule]]
+id = "dev"
+
+[[rule.question]]
+id = "kind"
+options = ["json", "regex", "encode", "ids"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["copy", "history"]
+
+[[rule]]
+id = "image"
+
+[[rule.question]]
+id = "kind"
+options = ["edit", "meme", "collage", "resize"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["download", "drop"]
+
+[[rule]]
+id = "contacts"
+
+[[rule.question]]
+id = "kind"
+options = ["book", "crm", "team"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["csv", "save"]
+
+[[rule]]
+id = "inventory"
+
+[[rule.question]]
+id = "kind"
+options = ["home", "shop", "collection"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["csv", "save"]
+
+[[rule]]
+id = "scoreboard"
+
+[[rule.question]]
+id = "kind"
+options = ["game", "match", "points"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["rounds", "undo"]
+
+# Before "tracker", so "time tracker" tracks time.
+[[rule]]
+id = "time"
+
+[[rule.question]]
+id = "kind"
+options = ["timer", "manual"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["totals", "csv"]
+
+# What a tracker is for when no other rule says ("mood tracker"); after the
+# trackers of their own (habits, expenses, workouts, time).
+[[rule]]
+id = "tracker"
+
+[[rule.question]]
+id = "what"
+options = ["mood", "sleep", "water", "weight"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["chart", "save"]
+
+# A request that names no kind of app ("make an app", "a tool"). Last, so any
+# other rule that also matches wins ("a game app" is a game).
+[[rule]]
+id = "app"
+
+[[rule.question]]
+id = "purpose"
+options = ["track", "calculate", "play", "data", "write", "plan"]
+
+[[rule.question]]
+id = "look"
+options = ["minimal", "playful", "pro"]
+
+[[rule.question]]
+id = "extras"
+multi = true
+options = ["save", "export"]

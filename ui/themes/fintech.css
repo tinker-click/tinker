@@ -1,0 +1,47 @@
+/* Fintech -- crisp polish: pale blue-grey canvas, navy ink, blurple accent,
+   soft layered shadows, a subtle aurora gradient in the corner. */
+html[data-theme="fintech"] {
+  --bg: #f6f9fc; --surface: #ffffff; --surface-2: #eef2f8; --fg: #0a2540; --muted: #596b82; --border: #e0e6ed;
+  --accent: #635bff; --accent-fg: #ffffff; --danger: #df1b41;
+  --shadow: 0 2px 5px rgba(60, 66, 87, 0.08), 0 1px 1px rgba(0, 0, 0, 0.06), 0 15px 35px rgba(60, 66, 87, 0.08);
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --serif: var(--font);
+  --mono: "Source Code Pro", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --fire: #635bff; --fire-2: #00d4ff;
+  --slot-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="fintech"] {
+    --bg: #0a2540; --surface: #0f3050; --surface-2: #163a5e; --fg: #f6f9fc; --muted: #9db0c7; --border: #24476b;
+    --accent: #7a73ff; --accent-fg: #06121f; --danger: #ff6b85;
+    --shadow: 0 2px 5px rgba(0, 0, 0, 0.25), 0 15px 35px rgba(0, 0, 0, 0.3);
+    --fire: #7a73ff; --fire-2: #00d4ff;
+  }
+}
+/* Aurora wash in the top-right, fading into the canvas. */
+html[data-theme="fintech"] body {
+  letter-spacing: -0.003em;
+  background-image:
+    radial-gradient(60% 50% at 100% 0%, color-mix(in srgb, #ff80b5 22%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 85% -5%, color-mix(in srgb, #635bff 22%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 100% 25%, color-mix(in srgb, #00d4ff 16%, transparent), transparent 70%);
+  background-attachment: fixed;
+}
+html[data-theme="fintech"] #title { font-weight: 600; letter-spacing: -0.02em; font-size: clamp(30px, 3.8vw, 46px); }
+html[data-theme="fintech"] #app.active #title { font-size: 14px; }
+html[data-theme="fintech"] #composer { border-radius: 12px; box-shadow: var(--shadow); }
+html[data-theme="fintech"] #composer:focus-within { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+html[data-theme="fintech"] #card { border-radius: 12px; box-shadow: var(--shadow); }
+html[data-theme="fintech"] .choice, html[data-theme="fintech"] #slash, html[data-theme="fintech"] #suggest,
+html[data-theme="fintech"] #browser-view, html[data-theme="fintech"] #browser-url,
+html[data-theme="fintech"] #card input, html[data-theme="fintech"] #card .prompt-edit,
+html[data-theme="fintech"] .actions button, html[data-theme="fintech"] .lib-list li,
+html[data-theme="fintech"] .diff, html[data-theme="fintech"] .md pre { border-radius: 8px; }
+html[data-theme="fintech"] .choice:hover, html[data-theme="fintech"] .choice:focus-visible { box-shadow: 0 2px 5px rgba(60, 66, 87, 0.1); }
+/* Primary actions: solid blurple, white text, a soft lift on hover. */
+html[data-theme="fintech"] #send { background: var(--accent); color: var(--accent-fg); }
+html[data-theme="fintech"] .actions button { font-weight: 500; }
+html[data-theme="fintech"] .actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 1px 1px rgba(0,0,0,.12), 0 2px 5px rgba(60,66,87,.12); }
+html[data-theme="fintech"] .actions button.primary:hover { filter: brightness(1.08); }
+html[data-theme="fintech"] :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

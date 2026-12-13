@@ -1,0 +1,247 @@
+<title>Tinker Event Flow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one lane diagram on top, step list left, selected event's payload right. */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --fg:#1b2430; --muted:#5d6b7a; --line:#c9d1da;
+  --active:#d9480f; --active-soft:#fde9df; --ok:#2b7a4b;
+  --f-ui:"Instrument Sans",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a212a; --fg:#e6ebf0; --muted:#93a1b0; --line:#34404d;
+  --active:#ff8a4c; --active-soft:#3a2417; --ok:#5fc489; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a212a; --fg:#e6ebf0; --muted:#93a1b0; --line:#34404d;
+  --active:#ff8a4c; --active-soft:#3a2417; --ok:#5fc489; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-ui);padding-inline:16px}
+main{max-width:1000px;margin:0 auto;padding-block:24px 40px;display:grid;gap:18px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:65ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.ctl button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--active);background:var(--active-soft);font-weight:600}
+button:focus-visible,.steps button:focus-visible{outline:2px solid var(--active);outline-offset:2px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:640px;height:auto;color:var(--fg)}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:6px}
+.node rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.node text{fill:var(--fg);font:600 13px var(--f-ui)}
+.node .s{fill:var(--muted);font:11px var(--f-mono);font-weight:400}
+.node.on rect{stroke:var(--active);fill:var(--active-soft);stroke-width:2.5}
+.arr{stroke:var(--line);fill:none;stroke-width:1.5;opacity:.55}
+.lbl{fill:var(--muted);font:11px var(--f-mono);opacity:.7}
+.arr.on{stroke:var(--active);stroke-width:3;opacity:1}
+.lbl.on{fill:var(--active);opacity:1;font-weight:600}
+.lane{fill:var(--muted);font:11px var(--f-mono)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl .n{color:var(--muted);font-family:var(--f-mono);font-size:.85rem;margin-left:auto}
+.ctl button:disabled{opacity:.4;cursor:default}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{width:100%;text-align:left;font:inherit;color:var(--muted);background:none;border:0;border-left:3px solid var(--line);padding:6px 10px;cursor:pointer}
+.steps button.done{color:var(--fg)}
+.steps button.cur{border-left-color:var(--active);background:var(--active-soft);color:var(--fg);font-weight:600}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start}
+.detail h2{font-size:1.1rem;margin:0}
+.detail p{margin:0;max-width:65ch}
+.kind{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--active)}
+pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font:12.5px/1.5 var(--f-mono);overflow-x:auto}
+.src{font:12px var(--f-mono);color:var(--muted)}
+.note{color:var(--muted);font-size:.85rem}
+</style>
+
+<main>
+  <header>
+    <h1>Tinker event flow</h1>
+    <p class="sub">Follow one request through the widget, the host page, the Rust core and the model. Each step is a real event or command from the code. Payload values are examples.</p>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <figure>
+    <svg id="svg" viewBox="0 0 900 290" role="img" aria-label="Four parts of TenKts: the sandboxed widget, the host page, the Rust core, and the model and library, with arrows for the messages between them. The arrows for the current step are highlighted."></svg>
+    <figcaption id="cap"></figcaption>
+  </figure>
+
+  <div class="ctl">
+    <button id="prev">← Back</button><button id="next">Next →</button><button id="reset">Restart</button>
+    <span class="n" id="count"></span>
+  </div>
+
+  <div class="cols">
+    <ol class="steps" id="steps"></ol>
+    <section class="detail" aria-live="polite" id="detail"></section>
+  </div>
+  <p class="note">Keys: ← and → step, Home restarts. Sources: docs/ARCHITECTURE.md, src-tauri/src/agent/, approval.rs and ui/js/.</p>
+</main>
+
+<script>
+const NODES = {
+  W:{x:10, y:105,w:140,h:70,t:"Widget iframe",s:"widget://<id>"},
+  H:{x:250,y:105,w:140,h:70,t:"Host page",s:"ui/js/"},
+  R:{x:490,y:105,w:140,h:70,t:"Rust core",s:"agent/ · approval.rs"},
+  M:{x:730,y:25, w:160,h:60,t:"Model API",s:"Anthropic / OpenAI SSE"},
+  L:{x:730,y:195,w:160,h:60,t:"App library",s:"SQLite, FTS5"}
+};
+// Arrows: id, from, to, y offsets for parallel lanes
+const ARR = {
+  wh:{p:"M150 128 H250",l:[200,121,"post"]},
+  hw:{p:"M250 152 H150",l:[200,168,"post"]},
+  hr:{p:"M390 128 H490",l:[440,121,"invoke"]},
+  rh:{p:"M490 152 H390",l:[440,168,"emit"]},
+  rm:{p:"M630 118 L730 62",l:[690,84,"stream"]},
+  mr:{p:"M730 74 L630 132",l:[650,122,"deltas"]},
+  rl:{p:"M630 162 L730 218",l:[685,206,"lookup"]},
+  lr:{p:"M730 232 L630 175",l:[640,213,"hit / none"]}
+};
+const SC = [
+{id:"build",name:"New request",cap:"A prompt with no saved match goes to the model, which calls render_ui. The result is stored in the library and loaded into an iframe.",steps:[
+ {t:"Press Enter",k:"invoke",ev:"send_message",on:["H","R"],ar:["hr"],
+  j:{task:1,text:"a pomodoro timer",widgetErrors:[],skipCache:false},
+  d:"The composer glides to the bottom and the page calls the Rust command. Every command carries the task id, so parked tasks in multitask mode keep their own streams.",src:"commands/turns.rs send_message"},
+ {t:"Library lookup finds nothing",k:"internal",ev:"search_library",on:["R","L"],ar:["rl","lr"],
+  j:{best_score:0.12,rule:"nothing ≥ 0.2 → build"},
+  d:"fuzzy::app_score compares the prompt with saved titles and request chains. One score ≥ 0.8 opens directly, several ≥ 0.5 ask the user, one between 0.5 and 0.8, or several between 0.2 and 0.5, go to the prompt clarifier when there is one. Below 0.2 the model builds a new app.",src:"agent/library.rs search_library · fuzzy.rs"},
+ {t:"Request goes to the model",k:"internal",ev:"stream",on:["R","M"],ar:["rm"],
+  j:{provider:"anthropic",model:"claude-opus-5-5",effort:"high",tools:["render_ui","split_ui","read_file","…"]},
+  d:"The turn loop runs up to 30 steps by default (MAX_STEPS; each provider can set its own limit in /model-login), each a streamed call. Tool results are appended and the loop repeats until the model stops.",src:"core/src/agent.rs MAX_STEPS = 30"},
+ {t:"Thinking indicator",k:"event",ev:"agent://activity",on:["M","R","H"],ar:["mr","rh"],
+  j:{label:"Thinking…",task:1},
+  d:"StreamEvent::Thinking becomes an activity label once per stretch of thinking. The page shows the thinking animation.",src:"agent/turn.rs"},
+ {t:"Tool call starts",k:"event",ev:"agent://activity",on:["M","R","H"],ar:["mr","rh"],
+  j:{label:"Building the interface…",task:1},
+  d:"As soon as the model names render_ui, tool_label maps it to a short phrase. read_file gives \"Reading files…\", http_request gives \"Fetching from the web…\", and so on.",src:"core/src/tools.rs tool_label"},
+ {t:"UI stored and announced",k:"event",ev:"agent://render",on:["R","L","H"],ar:["rl","rh"],
+  j:{id:"w_7f3a91",title:"Pomodoro Timer",task:1},
+  d:"render_ui inserts the HTML into the widget store and saves it as an app version. A render whose title matches the app on screen counts as a refinement, anything else inserts a new app.",src:"agent/turn.rs"},
+ {t:"Iframe loads",k:"load",ev:"widget://w_7f3a91",on:["H","W"],ar:["hw"],
+  j:{csp:"connect-src widget://localhost/_soundfont/; img-src data: blob:; worker-src blob:"},
+  d:"The page creates a sandboxed iframe on the widget:// scheme and cross-fades it in. The CSP blocks all network access, so every outside effect has to go through the host.",src:"widgets.rs"},
+ {t:"Runtime says ready",k:"postMessage",ev:"{__tenkts:\"ready\"}",on:["W","H"],ar:["wh","hw"],
+  j:{__tenkts:"ready"},
+  d:"The injected runtime announces itself. The host replies with the theme tokens and a peer-state message, then flushes any peer messages it held back.",src:"ui/js/widgets/bridge.js, theme-sync.js pushTheme, windows.js"},
+ {t:"Turn ends",k:"event",ev:"agent://done",on:["R","H"],ar:["rh"],
+  j:{text:"A 25 minute focus timer with a break cycle.",rendered:true,task:1},
+  d:"The final short caption goes under the app. The composer is free again.",src:"agent/turn.rs"}
+]},
+{id:"cached",name:"Same request again",cap:"A strong library match skips the model completely. The same render and done events fire, flagged cached.",steps:[
+ {t:"Press Enter",k:"invoke",ev:"send_message",on:["H","R"],ar:["hr"],
+  j:{task:1,text:"pomodoro timer",widgetErrors:[],skipCache:false},
+  d:"Same command, slightly different words.",src:"commands/turns.rs"},
+ {t:"One strong match",k:"internal",ev:"search_library",on:["R","L"],ar:["rl","lr"],
+  j:{matches:[{id:12,title:"Pomodoro Timer",score:0.93}],rule:"one ≥ 0.8, none else ≥ 0.5 → open"},
+  d:"Stopwords such as \"please\" are dropped. Words match on equality, a 4 character prefix, or a small edit distance, and trigram Dice catches \"tictactoe\" against \"tic tac toe\". With several candidates the host would get agent://choose instead and the turn would wait for resolve_choice.",src:"agent/library.rs search_library"},
+ {t:"Saved app on screen",k:"event",ev:"agent://render",on:["L","R","H"],ar:["lr","rh"],
+  j:{id:"w_c04d22",title:"Pomodoro Timer",cached:true,task:1},
+  d:"The saved HTML goes into the widget store and the history is seeded with a synthetic render_ui call, so a follow-up like \"make it bigger\" refines it normally.",src:"agent/library.rs show_screen"},
+ {t:"Done, no model call",k:"event",ev:"agent://done",on:["R","H"],ar:["rh"],
+  j:{text:"Opened from your library.",rendered:true,cached:true,task:1},
+  d:"Nothing was sent to the model. This is the time /stats reports as saved by reuse.",src:"agent/library.rs"}
+]},
+{id:"approval",name:"Widget reads a file",cap:"A widget cannot touch the disk. It asks the host, the host asks Rust, and Rust waits for the person to approve before it runs anything.",steps:[
+ {t:"Widget calls the bridge",k:"postMessage",ev:"{__tenkts:\"call\"}",on:["W","H"],ar:["wh"],
+  j:{__tenkts:"call",id:7,method:"read_file",args:{path:"C:\\Users\\you\\notes.txt"}},
+  d:"tinker.readFile() in the runtime posts a call message. The host matches it to the frame that sent it, so each window acts under its own task.",src:"ui/js/widgets/bridge.js"},
+ {t:"Host forwards to Rust",k:"invoke",ev:"widget_call",on:["H","R"],ar:["hr"],
+  j:{task:1,method:"read_file",args:{path:"C:\\Users\\you\\notes.txt"}},
+  d:"Rust builds a SysOp::ReadFile and asks the approval gate before doing anything. The turn is not involved, only this one call.",src:"commands/turns.rs"},
+ {t:"Approval requested",k:"event",ev:"approval://request",on:["R","H"],ar:["rh"],
+  j:{id:"ap_31",task:1,origin:"widget",title:"Read a file",detail:"C:\\Users\\you\\notes.txt",session_label:"Allow reading files for this session"},
+  d:"The page shows a dialog scoped to the task. The origin is \"widget\" for a widget call and \"host\" for the assistant's own tools. Rust parks on a oneshot channel until the person answers.",src:"approval.rs, tools/sysop.rs"},
+ {t:"Person decides",k:"invoke",ev:"resolve_approval",on:["H","R"],ar:["hr"],
+  j:{id:"ap_31",decision:"once"},
+  d:"decision is \"once\", \"session\" or \"deny\" (Esc means deny). Stopping the task drops the waiting senders, which counts as deny, and the page receives approval://clear. A denial makes the call fail with \"The user denied this action.\".",src:"commands/turns.rs, approval.rs"},
+ {t:"Rust reads the file",k:"internal",ev:"read_file",on:["R"],ar:[],
+  j:{bytes:412},
+  d:"Only after an approval does op.execute run. A denial returns an error before it gets here.",src:"agent/widget.rs widget_op"},
+ {t:"Result reaches the widget",k:"postMessage",ev:"{__tenkts:\"result\"}",on:["R","H","W"],ar:["rh","hw"],
+  j:{__tenkts:"result",id:7,ok:true,value:"Buy milk\nCall Sam…"},
+  d:"The host replies on the same call id. A denial arrives as ok:false with the error text.",src:"ui/js/widgets/bridge.js"}
+]},
+{id:"autofix",name:"App throws an error",cap:"With /auto-fix on, the host turns a runtime error in the app into a new request and the model repairs it, at most three times in a row.",steps:[
+ {t:"Widget reports an error",k:"postMessage",ev:"{__tenkts:\"error\"}",on:["W","H"],ar:["wh"],
+  j:{__tenkts:"error",message:"TypeError: Cannot read properties of null (reading 'textContent')"},
+  d:"Errors that code cannot fix are ignored: ResizeObserver loops, \"Script error.\", permission denials and \"not set up\" connector messages.",src:"ui/js/widgets/autofix.js UNFIXABLE"},
+ {t:"Host waits, then asks for a repair",k:"invoke",ev:"send_message",on:["H","R"],ar:["hr"],
+  j:{task:1,text:"Fix the errors this app reported.",widgetErrors:["TypeError: Cannot read properties of null …"],skipCache:true},
+  d:"After a 1.5 second pause the page checks that the model is idle and no dialog is open, retrying up to 30 times. The counter t.autoFixes stops it at MAX_AUTO_FIXES = 3. With /auto-fix off, the errors are attached to your next message instead.",src:"ui/js/widgets/autofix.js"},
+ {t:"Model repairs it",k:"internal",ev:"stream",on:["R","M"],ar:["rm","mr"],
+  j:{tool:"render_ui",title:"Pomodoro Timer"},
+  d:"The model sees the HTML it wrote and the errors, and calls render_ui again with the same title, so it counts as a refinement of the same app.",src:"agent/turn.rs"},
+ {t:"Fixed app replaces the old one",k:"event",ev:"agent://render",on:["R","H","W"],ar:["rh","hw"],
+  j:{id:"w_91be07",title:"Pomodoro Timer",task:1},
+  d:"A new iframe loads and cross-fades over the broken one. If it throws again the loop repeats, up to three times.",src:"agent/turn.rs"}
+]}];
+
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+let sc=0, st=0;
+
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+
+(function build(){
+  const svg=$("svg");
+  const defs=el("defs",{},svg);
+  for(const [id,col] of [["ah","currentColor"],["ahon","var(--active)"]]){
+    const m=el("marker",{id,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0 0 L10 5 L0 10 z",fill:col},m);
+  }
+  const sep=el("g",{},svg);
+  el("text",{x:10,y:16,class:"lane"},sep,"sandboxed");
+  el("text",{x:250,y:16,class:"lane"},sep,"webview");
+  el("text",{x:490,y:16,class:"lane"},sep,"native process");
+  el("text",{x:730,y:16,class:"lane",},sep,"outside");
+  for(const k in ARR){
+    const a=ARR[k];
+    el("path",{d:a.p,class:"arr",id:"a_"+k,"marker-end":"url(#ah)"},svg);
+    el("text",{x:a.l[0],y:a.l[1],"text-anchor":"middle",class:"lbl",id:"l_"+k},svg,a.l[2]);
+  }
+  for(const k in NODES){
+    const n=NODES[k],g=el("g",{class:"node",id:"n_"+k},svg);
+    el("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:6},g);
+    el("text",{x:n.x+n.w/2,y:n.y+n.h/2-3,"text-anchor":"middle"},g,n.t);
+    el("text",{x:n.x+n.w/2,y:n.y+n.h/2+14,"text-anchor":"middle",class:"s"},g,n.s);
+  }
+  $("tabs").innerHTML="";
+  SC.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.setAttribute("role","tab");b.id="tab"+i;b.onclick=()=>{sc=i;st=0;render()};$("tabs").appendChild(b)});
+})();
+
+function render(){
+  const S=SC[sc],step=S.steps[st];
+  [...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-selected",i===sc));
+  $("cap").textContent=S.cap;
+  for(const k in NODES)$("n_"+k).classList.toggle("on",step.on.includes(k));
+  for(const k in ARR){
+    const on=step.ar.includes(k);
+    $("a_"+k).classList.toggle("on",on);$("l_"+k).classList.toggle("on",on);
+    $("a_"+k).setAttribute("marker-end",on?"url(#ahon)":"url(#ah)");
+  }
+  $("steps").innerHTML="";
+  S.steps.forEach((s,i)=>{
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.textContent=(i+1)+". "+s.t;b.className=i<st?"done":i===st?"cur":"";
+    if(i===st)b.setAttribute("aria-current","step");
+    b.onclick=()=>{st=i;render()};li.appendChild(b);$("steps").appendChild(li);
+  });
+  const d=$("detail");d.innerHTML="";
+  const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;d.appendChild(e);return e};
+  add("div",step.k,"kind");
+  add("h2",step.t);
+  add("pre",step.ev+"\n"+JSON.stringify(step.j,null,2));
+  add("p",step.d);
+  add("div",step.src,"src");
+  $("count").textContent="Step "+(st+1)+" of "+S.steps.length;
+  $("prev").disabled=st===0;$("next").disabled=st===S.steps.length-1;
+}
+$("next").onclick=()=>{if(st<SC[sc].steps.length-1){st++;render()}};
+$("prev").onclick=()=>{if(st>0){st--;render()}};
+$("reset").onclick=()=>{st=0;render()};
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight")$("next").click();
+  else if(e.key==="ArrowLeft")$("prev").click();
+  else if(e.key==="Home")$("reset").click();
+});
+render();
+</script>

@@ -1,0 +1,128 @@
+TINKER DESKTOP MENU BAR - POWER USER
+=====================================
+
+A power user has everything but the Model menu: the full Tools menu and the
+debug window. They use the model the server's model login names.
+
+Source: ui/js/menu.js (built per role) and ui/js/commands/registry.js
+(isAvailable, MODEL_MENU_COMMANDS). On macOS the "Tinker.click" app menu
+comes first, Edit also holds Cut/Copy/Paste/Select All, and File has no
+Exit or Settings (Settings is in the app menu).
+
+File
+ |-- Open my apps...                Ctrl+O
+ |-- Open the Gallery...            Ctrl+G
+ |-- ------------------------------
+ |-- Ask a question...              (when the server has chat on)
+ |-- ------------------------------
+ |-- Recent apps                 >  (the last 10 apps opened)
+ |-- ------------------------------
+ |-- Tinker login...                (not with --host-local)
+ |-- Tinker logout                  (not with --host-local)
+ |-- ------------------------------
+ |-- Current theme               >  (one checked item per built-in or own theme)
+ |-- Settings                       Ctrl+,
+ |-- ------------------------------
+ `-- Exit                           Ctrl+Q
+
+Edit
+ |-- Undo                           Ctrl+U        [app]
+ |-- ------------------------------
+ `-- Redo                           Ctrl+Y        [app]
+
+App
+ |-- New
+ |-- Duplicate...                                 [app]
+ |-- Clear conversation
+ |-- ------------------------------
+ |-- Rename...                                    [app]
+ |-- Versions...                                  [app]
+ |-- Close                          Ctrl+W        [app]
+ |-- Close window                                 [app]
+ |-- ------------------------------
+ |-- Import app                     Ctrl+I
+ |-- Export app...                  Ctrl+E        [screen]
+ |-- Import apps...
+ |-- Export apps...
+ |-- ------------------------------
+ |-- Export to PDF                  Ctrl+Shift+P  [screen]
+ |-- Export to PowerPoint           Ctrl+Shift+E  [screen]
+ |-- Export to desktop widget                     [app, not on Windows]
+ |-- ------------------------------
+ |-- New gallery screenshot                       [app]
+ |-- ------------------------------
+ `-- Delete                                       [app]
+
+Share
+ |-- Make public...                               [app]  (library on a server)
+ |-- Publish to the web                           [app]
+ |-- ------------------------------
+ |-- Unpublish                                    [app]
+ |-- ------------------------------
+ |-- My published apps...
+ |-- ------------------------------
+ |-- Send to...                                   [app]  (library on a server)
+ |-- View Inbox                                          (library on a server)
+ |-- ------------------------------
+ `-- Send by email...                             [app]
+
+Groups                                                  (library on a server)
+ |-- My groups...
+ |-- Open a group                >  (one item per group, up to 20)
+ |-- ------------------------------
+ |-- New group...
+ |-- Join a group...
+ |-- ------------------------------
+ |-- Share this app with a group...               [app]
+ |-- ------------------------------
+ |-- Invitations and requests...
+ `-- Blocked people...
+
+View
+ |-- Toggle full screen             F11
+ |-- Show the app full screen       F10           [app]
+ |-- ------------------------------
+ |-- Themes...
+ |-- Background art...
+ |-- ------------------------------
+ |-- Layouts...
+ |-- ------------------------------
+ |-- Prompts...
+ |-- Databases...
+ |-- Allowed domains...
+ |-- ------------------------------
+ |-- Debug window
+ |-- ------------------------------
+ `-- My account...
+
+Tools
+ |-- Design systems...
+ |-- SoundFonts...
+ |-- Speech...
+ |-- ------------------------------
+ |-- Files...
+ |-- Folders...
+ |-- Connectors...
+ |-- Synonyms...
+ |-- ------------------------------
+ |-- Statistics
+ |-- Security...
+ |-- ------------------------------
+ |-- Export all apps...
+ |-- Import all apps...
+ |-- Import local database...
+ |-- Purge deleted apps...
+ |-- ------------------------------
+ `-- Task mode...
+
+Help
+ |-- Show help                      F1
+ |-- Show onboarding
+ |-- Send feedback...
+ |-- ------------------------------
+ |-- Status
+ |-- ------------------------------
+ `-- Check for updates
+
+[app]    = greyed out unless an app is on screen.
+[screen] = greyed out unless a screen of an app is showing.

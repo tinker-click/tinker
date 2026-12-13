@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- A glowing sun behind clouds over a dark green sea, with a raft of survivors: fixed colours, a background image. -->
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff2a0"/><stop offset=".35" stop-color="#f7c340" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#f06a2a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="250" cy="250" r="190" fill="url(#sun)"/>
+  <!-- cloud banks -->
+  <path d="M0 250 C40 200 90 190 140 215 C170 170 230 160 260 190 C300 160 360 175 400 210 L400 290 L0 290 Z" fill="#e8582a" opacity=".55"/>
+  <!-- sea -->
+  <path d="M0 300 C60 280 110 295 160 285 C220 275 260 300 320 290 C360 284 385 292 400 296 L400 480 L0 480 Z" fill="#1f3d2c"/>
+  <path d="M0 340 C50 318 100 336 150 326 C210 314 270 344 330 330 C365 322 385 330 400 336 L400 480 L0 480 Z" fill="#12281d"/>
+  <path d="M0 400 C70 385 130 405 200 392 C270 380 340 405 400 395 L400 480 L0 480 Z" fill="#0a1a12"/>
+  <!-- cresting wave with green glow -->
+  <path d="M30 330 C60 280 110 270 150 300 C130 300 100 310 80 335 Z" fill="#4f8a3a"/>
+  <path d="M60 320 q20 -22 48 -14 q-24 2 -48 14 Z" fill="#e9c97a" opacity=".7"/>
+  <!-- sun glitter on the water -->
+  <g fill="#f7d35a">
+    <rect x="228" y="352" width="46" height="3" rx="1.5"/><rect x="214" y="372" width="70" height="3" rx="1.5"/>
+    <rect x="240" y="392" width="40" height="3" rx="1.5"/><rect x="200" y="412" width="60" height="3" rx="1.5"/>
+    <rect x="250" y="432" width="36" height="3" rx="1.5"/>
+  </g>
+  <!-- the raft and the people clinging to it -->
+  <polygon points="40,440 150,420 160,435 50,458" fill="#6b4a2e"/>
+  <polygon points="70,425 150,410 152,420 72,436" fill="#8a6a44"/>
+  <g fill="#1a120d">
+    <circle cx="95" cy="410" r="5"/><rect x="91" y="414" width="9" height="14" rx="3"/>
+    <circle cx="115" cy="406" r="5"/><rect x="111" y="410" width="9" height="14" rx="3"/>
+    <circle cx="132" cy="408" r="5"/><rect x="128" y="412" width="9" height="12" rx="3"/>
+  </g>
+  <!-- the waved red cloth -->
+  <line x1="95" y1="405" x2="100" y2="376" stroke="#1a120d" stroke-width="2"/>
+  <polygon points="100,376 116,380 100,388" fill="#d8321f"/>
+</svg>

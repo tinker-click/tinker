@@ -1,0 +1,41 @@
+/* Sumi -- ink on warm paper, one vermilion sun and an ink branch. */
+html[data-theme="sumi"] {
+  --bg: #f4f1ea; --surface: #fbf9f4; --surface-2: #efebe2; --fg: #1d1e21; --muted: #6d6b66; --border: #e2ddd2;
+  --accent: #d3381f; --accent-fg: #fffaf3; --danger: #c2311d; --shadow: none;
+  --font: "Jost", "Futura", "Century Gothic", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --serif: var(--font);
+  --sun: #e0472e; --branch: #1d1e21;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="sumi"] {
+    --bg: #151517; --surface: #1c1c1f; --surface-2: #232327; --fg: #ece7dc; --muted: #9c978c; --border: #2b2b2f;
+    --accent: #f0654b; --accent-fg: #151517; --danger: #ff7a62; --sun: #d8452c; --branch: #ece7dc;
+  }
+}
+html[data-theme="sumi"] #app { z-index: 1; }
+html[data-theme="sumi"] body {
+  letter-spacing: .01em;
+  background-image: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--sun) 92%, transparent) 0 69.5%, transparent 70%);
+  background-size: 360px 360px; background-position: calc(100% + 90px) calc(100% + 70px);
+  background-repeat: no-repeat; background-attachment: fixed;
+}
+html[data-theme="sumi"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 360px; height: 420px; pointer-events: none; z-index: 0;
+  opacity: .9; background: var(--branch);
+  -webkit-mask: url("sumi-branch.svg") no-repeat right bottom / contain;
+          mask: url("sumi-branch.svg") no-repeat right bottom / contain;
+}
+html[data-theme="sumi"] #title { font-weight: 300; text-transform: uppercase; letter-spacing: .28em; font-size: clamp(28px, 3.6vw, 42px); }
+html[data-theme="sumi"] #app.active #title { font-size: 14px; }
+html[data-theme="sumi"] #composer, html[data-theme="sumi"] #card, html[data-theme="sumi"] .choice,
+html[data-theme="sumi"] #slash, html[data-theme="sumi"] #suggest, html[data-theme="sumi"] #browser-view,
+html[data-theme="sumi"] #browser-url { border-radius: 3px; }
+html[data-theme="sumi"] #send, html[data-theme="sumi"] .actions button, html[data-theme="sumi"] #card input,
+html[data-theme="sumi"] .choice .n, html[data-theme="sumi"] .lib-list .del { border-radius: 2px; }
+@media (max-width: 960px) {
+  html[data-theme="sumi"] body { background-size: 220px 220px; background-position: calc(100% + 60px) calc(100% + 50px); }
+  html[data-theme="sumi"] body::after { width: 200px; height: 240px; }
+}
+html[data-theme="sumi"] { --fire: #e0472e; --fire-2: #e9a07a; }
+@media (prefers-color-scheme: dark) { html[data-theme="sumi"] { --fire: #f0654b; --fire-2: #f7b79a; } }
+html[data-theme="sumi"] { --slot-radius: 3px; } /* matches the composer */

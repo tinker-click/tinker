@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "prompts-window",
+  "description": "The window inside the main one with the prompts of the app on screen (prompts-window.html): events to and from the main page.",
+  "windows": ["prompts"],
+  "permissions": ["core:default"]
+}

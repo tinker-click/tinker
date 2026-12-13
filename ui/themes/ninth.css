@@ -1,0 +1,34 @@
+/* Ninth Wave -- a storm at sunrise: molten orange sky, a golden sun and a deep green sea. */
+html[data-theme="ninth"] {
+  --bg: #f3dcc0; --surface: #faebd4; --surface-2: #ecd0aa; --fg: #2a1b14; --muted: #7a5e4c; --border: #b5683a;
+  --accent: #bc491b; --accent-fg: #fff3de; --danger: #a82a22; --shadow: none;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="ninth"] {
+    --bg: #0d1a14; --surface: #132319; --surface-2: #1a2f23; --fg: #f6e2b8; --muted: #a8b59a; --border: #3f6a4a;
+    --accent: #f2a93a; --accent-fg: #0d1a14; --danger: #f08a73;
+  }
+  html[data-theme="ninth"] body::after { opacity: .85; }
+}
+/* Sky: an orange glow at the top of the page, a warm yellow bloom near the horizon. */
+html[data-theme="ninth"] body {
+  background-image:
+    radial-gradient(ellipse 70% 40% at 70% 100%, color-mix(in srgb, #f7c340 30%, transparent), transparent),
+    linear-gradient(180deg, color-mix(in srgb, #e8582a 22%, transparent), transparent 55%);
+  background-attachment: fixed;
+}
+html[data-theme="ninth"] #app { z-index: 1; }
+html[data-theme="ninth"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("ninth-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="ninth"] body::after { width: 220px; height: 264px; } }
+html[data-theme="ninth"] #title { font-family: var(--serif); font-weight: 600; font-style: italic; letter-spacing: .02em; }
+html[data-theme="ninth"] #composer, html[data-theme="ninth"] #card { border-width: 2px; border-radius: 10px; }
+html[data-theme="ninth"] #send { background: #f2a93a; color: #2a1b14; border: 2px solid #8a3a16; border-radius: 50%; }
+html[data-theme="ninth"] .actions button.primary { background: #d4521f; color: #fff3de; border-color: #8a3a16; }
+html[data-theme="ninth"] .actions button { border-width: 2px; border-radius: 8px; }
+html[data-theme="ninth"] { --fire: #e8582a; --fire-2: #f7c340; --slot-radius: 10px; } /* slot radius matches the composer */
+@media (prefers-color-scheme: dark) { html[data-theme="ninth"] { --fire: #f2a93a; --fire-2: #5fa05a; } }

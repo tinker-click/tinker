@@ -1,0 +1,5 @@
+# Filled-in settings and secrets stay on the machine.
+*.env
+!*.env.example
+tls/
+secrets/

@@ -1,0 +1,131 @@
+# The whole of tinker.click on one machine, in containers: stages 0 and 1 of
+# docs/DEPLOYMENT-CONTAINERS.md. From this folder:
+#
+#   cp server.env.example server.env    (and gun.env, pages.env, subscribe.env; fill them in)
+#   docker compose --profile site --profile backup up -d --build
+#
+# Optional parts are profiles: `--profile site` keeps the website checkout up to date from
+# GitHub (without it, the `site` volume is empty and pages/subscribe have nothing to run),
+# `--profile backup` streams the database to R2 with Litestream.
+#
+# nginx needs tls/origin.pem and tls/origin.key. To try it on a computer without Cloudflare:
+#   openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj /CN=tinker.local \
+#     -keyout tls/origin.key -out tls/origin.pem
+
+name: tinker
+
+services:
+  # TLS (a Cloudflare origin certificate in ./tls), rate limits, the website's static files,
+  # and the proxy to everything below. The only container with published ports.
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ./tls:/etc/nginx/tls:ro
+      - site:/srv/tinker/site:ro
+      - media:/srv/tinker/media:ro
+    networks:
+      tinker:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+  # The API: accounts, libraries, published pages, the model proxy.
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/containers/tenkts-server.Dockerfile
+    image: ${REGISTRY:-tinker}/tenkts-server:${TAG:-latest}
+    env_file: server.env
+    environment:
+      # nginx (and only nginx) says who it forwards: its address on this network.
+      TENKTS_SERVER_TRUSTED_PROXIES: 172.30.0.10
+      TENKTS_GUN_CONTROL: http://gun:8766
+    volumes:
+      - tenkts:/var/lib/tenkts
+    networks: [tinker]
+    depends_on: [gun]
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  # The GUN super node: shared page data and group chats.
+  gun:
+    build:
+      context: ../..
+      dockerfile: deploy/containers/gun-node.Dockerfile
+    image: ${REGISTRY:-tinker}/tinker-gun:${TAG:-latest}
+    env_file: gun.env
+    volumes:
+      - gun:/var/lib/tinker-gun
+    networks: [tinker]
+    restart: unless-stopped
+
+  # The two Python services of the site repo, run from its checkout as they are on a server
+  # today. They share nginx's network, so they listen on 127.0.0.1 unchanged, and nginx
+  # reaches them there. site-service.sh starts each again when the checkout's service code
+  # changes, within 30 seconds.
+  pages:
+    image: python:3.12-slim-bookworm
+    command: ["sh", "/site-service.sh", "pages_service.py"]
+    init: true
+    env_file: pages.env
+    volumes:
+      - site:/srv/tinker/site:ro
+      - ./site-service.sh:/site-service.sh:ro
+    network_mode: service:nginx
+    user: "10002:10002"
+    restart: unless-stopped
+
+  subscribe:
+    image: python:3.12-slim-bookworm
+    command: ["sh", "/site-service.sh", "subscribe_service.py"]
+    init: true
+    env_file: subscribe.env
+    volumes:
+      - site:/srv/tinker/site:ro
+      - ./site-service.sh:/site-service.sh:ro
+    network_mode: service:nginx
+    user: "10002:10002"
+    restart: unless-stopped
+
+  # Keeps the site checkout equal to origin/main, every two minutes (what tinker-deploy does).
+  # Static files change at once; pages and subscribe start again on new code by themselves.
+  site-sync:
+    profiles: [site]
+    image: alpine:3.20
+    entrypoint: ["/bin/sh", "-c", "apk add --no-cache git openssh-client >/dev/null && exec sh /sync.sh"]
+    environment:
+      SITE_REPO: ${SITE_REPO:-git@github.com:tinker-click/tinker-click-site.git}
+    volumes:
+      - site:/srv/tinker/site
+      - ./site-sync.sh:/sync.sh:ro
+      - ./secrets/site-deploy-key:/root/.ssh/id_ed25519:ro
+    restart: unless-stopped
+
+  # Every change to tinker.sqlite, streamed to R2 (or any S3) within seconds.
+  litestream:
+    profiles: [backup]
+    image: litestream/litestream:0.3.13
+    command: ["replicate"]
+    env_file: litestream.env
+    volumes:
+      - tenkts:/var/lib/tenkts
+      - ./litestream.yml:/etc/litestream.yml:ro
+    networks: [tinker]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  tenkts:
+  gun:
+  site:
+  media:
+
+networks:
+  tinker:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

@@ -1,0 +1,20 @@
+[package]
+name = "tinker-tui"
+version = "0.9.4"
+description = "A terminal UI to run a tenkts-server over ssh: accounts, model logins, error reports, feedback, the audit log and backups, through tinker-cli"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[[bin]]
+name = "tinker-tui"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+serde_json = "1"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends

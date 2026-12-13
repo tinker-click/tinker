@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- The Android app's page for the desktop's intro (Intro.kt): ui/js/intro.js and its stylesheet, fonts and
+     translations are copied next to this file by the Gradle task copyIntro, unchanged. What they expect from the
+     desktop's page is here or in js/core: the parameters arrive in the address (lang, dark, reduced). -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinker</title>
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/intro.css">
+<style>
+  /* From the desktop's base.css. */
+  :root { --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { -webkit-user-select: none; user-select: none; }
+  #title { display: none; }
+  /* A short phone on its side, or long words: the buttons stay within reach. */
+  .intro-end { overflow-y: auto; justify-content: safe center; }
+</style>
+</head>
+<body>
+<script src="i18n.js"></script>
+<script>
+  const query = new URLSearchParams(location.search);
+  const lang = query.get("lang") || "en";
+  const dark = query.get("dark") === "1";
+  // A web view too old for the scenes' container units goes straight to the last screen.
+  const reduced = query.get("reduced") === "1" || !CSS.supports("width", "1cqw");
+  window.tkThemes = { reducedMotion: () => reduced };
+
+  /** The app's choices, not the web view's: Android's web view reports the app's light theme, and knows nothing of
+   *  Settings > Reduce motion. The same rewrite as the desktop's theme.js. */
+  for (const sheet of document.styleSheets) {
+    for (const rule of sheet.cssRules) {
+      if (!(rule instanceof CSSMediaRule)) continue;
+      const media = rule.media.mediaText;
+      if (media.includes("prefers-color-scheme")) rule.media.mediaText = dark ? "all" : "not all";
+      else if (media.includes("prefers-reduced-motion")) rule.media.mediaText = reduced ? "all" : "not all";
+    }
+  }
+
+  const script = (src) =>
+    new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.append(s);
+    });
+
+  (async () => {
+    await script("locales/en/messages.js");
+    if (lang !== "en") await script(`locales/${lang}/messages.js`).catch(() => {});
+    i18n.set(lang);
+    // The wordmark the last screen clones, from the desktop's own page.
+    const page = new DOMParser().parseFromString(await (await fetch("index.html")).text(), "text/html");
+    document.body.append(page.querySelector("#title"));
+    const { playIntro } = await import("./js/intro.js");
+    TinkerIntro.started();
+    const pick = await playIntro();
+    setTimeout(() => TinkerIntro.finish(pick), reduced ? 0 : 350); // its fade
+  })().catch(() => TinkerIntro.finish(""));
+</script>
+</body>
+</html>

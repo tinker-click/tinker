@@ -1,0 +1,40 @@
+[package]
+name = "tinker-ffi"
+version = "0.9.4"
+description = "Tinker's engine (tinker-core) for the iOS app, through UniFFI"
+authors = ["Jose Simas"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "tinker_ffi"
+path = "src/lib.rs"
+# staticlib: linked into the iOS app. cdylib: what uniffi-bindgen reads to
+# generate the Swift bindings (scripts/build-ios-core.sh).
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+tinker-core = { path = "../core", features = ["documents", "soundfonts", "speech", "tabular", "connectors", "images"] }
+uniffi = { version = "0.32", features = ["tokio"] }
+tokio = { version = "1", features = ["sync", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde_json = "1"
+base64 = "0.22" # Preview as a visitor: the pictures' bytes for the page's bridge
+anyhow = "1"
+# The hash that tells edited copies of a system prompt apart in the turn record.
+sha2 = "0.10"
+# The library on the device (local mode): the SQLite store and the server's dispatcher, without its HTTP client.
+tenkts-store = { path = "../store", default-features = false }
+
+[dev-dependencies]
+tempfile = "3" # each test gets a folder of its own, removed when it ends
+tokio = { version = "1", features = ["rt", "macros", "net", "io-util", "time"] }

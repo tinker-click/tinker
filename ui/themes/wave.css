@@ -1,0 +1,32 @@
+/* Great Wave -- a woodblock print: Prussian blue ink, foam white, warm dawn-sky paper. */
+html[data-theme="wave"] {
+  --bg: #efe2cc; --surface: #f7eedc; --surface-2: #e6d6b8; --fg: #17284f; --muted: #5d6a86; --border: #2a4a86;
+  --accent: #1f3a78; --accent-fg: #f7eedc; --danger: #b8372f; --shadow: none;
+  --font: "Hiragino Sans", "Yu Gothic", "Segoe UI", system-ui, sans-serif;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Palatino Linotype", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="wave"] {
+    --bg: #0e1a36; --surface: #14234a; --surface-2: #1b2e5c; --fg: #eee6d2; --muted: #9fb0d0; --border: #4d7fb5;
+    --accent: #8fb8e0; --accent-fg: #0e1a36; --danger: #ee8a7f;
+  }
+  html[data-theme="wave"] body::after { opacity: .75; }
+}
+/* Dawn sky: a soft peach glow fading into grey at the top of the page. */
+html[data-theme="wave"] body {
+  background-image: linear-gradient(180deg, color-mix(in srgb, #e9b98f 35%, transparent), transparent 45%);
+  background-attachment: fixed;
+}
+html[data-theme="wave"] #app { z-index: 1; }
+html[data-theme="wave"] body::after {
+  content: ""; position: fixed; right: 0; bottom: 0; width: 400px; height: 480px; pointer-events: none; z-index: 0;
+  background: url("wave-shapes.svg") no-repeat right bottom / contain;
+}
+@media (max-width: 960px) { html[data-theme="wave"] body::after { width: 220px; height: 264px; } }
+html[data-theme="wave"] #title { font-family: var(--serif); font-weight: 600; letter-spacing: .04em; }
+html[data-theme="wave"] #composer, html[data-theme="wave"] #card { border-width: 2px; border-radius: 6px; }
+html[data-theme="wave"] #send { background: #1f3a78; color: #f7eedc; border: 2px solid #17284f; border-radius: 50%; }
+html[data-theme="wave"] .actions button.primary { background: #1f3a78; color: #f7eedc; border-color: #17284f; }
+html[data-theme="wave"] .actions button { border-width: 2px; border-radius: 4px; }
+html[data-theme="wave"] { --fire: #2a4a86; --fire-2: #7fa9d4; --slot-radius: 6px; } /* slot radius matches the composer */
+@media (prefers-color-scheme: dark) { html[data-theme="wave"] { --fire: #8fb8e0; --fire-2: #eee6d2; } }

@@ -1,0 +1,66 @@
+/* The person's picture: a circle in the bottom-left corner (core/avatar.js), and its preview on the
+   create-your-account card. Without a picture, the first two letters of their name, set like the
+   wordmark: Anton, the first in ink and the second in blue (cream and light blue in dark mode). */
+.avatar {
+  --av-size: 36px;
+  --av-bg: #f3efe7;
+  --av-1: #121212;
+  --av-2: #2b4dff;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--av-size);
+  height: var(--av-size);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--av-bg);
+  user-select: none;
+}
+@media (prefers-color-scheme: dark) {
+  .avatar { --av-bg: #1a1a20; --av-1: #eee9e2; --av-2: #7590ff; }
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar .av-letters {
+  font: 400 calc(var(--av-size) * 0.46) / 1 "Anton", "Impact", "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transform: translateY(0.03em); /* Anton sits a little high in its line */
+}
+.avatar .av-1 { color: var(--av-1); }
+.avatar .av-2 { color: var(--av-2); }
+
+/* The corner: always there while someone has an account; it opens My account. The inbox's dot
+   (inbox-watch.js) sits on its top-right, over its edge. */
+:root { --av-corner: 48px; --av-gap: 21px; } /* 14px, then 15% of the circle further in */
+#avatar {
+  --av-size: var(--av-corner);
+  position: fixed;
+  left: var(--av-gap);
+  bottom: var(--av-gap);
+  z-index: 5;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s var(--ease), border-color 0.15s;
+}
+#avatar[hidden] { display: none; }
+#avatar:hover { transform: scale(1.06); border-color: var(--accent); }
+#avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#inbox-dot {
+  position: fixed;
+  left: calc(var(--av-gap) + var(--av-corner) * 0.72);
+  bottom: calc(var(--av-gap) + var(--av-corner) * 0.72);
+  z-index: 6;
+}
+body.presenting #avatar, body.presenting #inbox-dot { display: none; } /* the intro (z-index 2000) and the cards cover it */
+#app.has-rail #rail { padding-bottom: 83px; } /* the parked tasks stop above the circle */
+@media (max-width: 860px) {
+  :root { --av-corner: 40px; --av-gap: 14px; }
+}
+
+/* On the create-your-account card: the preview and its buttons, beside the name. */
+.signin .avatar-pick { display: flex; align-items: center; gap: 12px; }
+.signin .avatar-pick .avatar { --av-size: 52px; }
+.signin .avatar-pick .avatar-buttons { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.signin .avatar-pick input[type="file"] { display: none; }

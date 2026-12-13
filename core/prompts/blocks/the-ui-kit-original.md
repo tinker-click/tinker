@@ -1,0 +1,10 @@
+## The UI kit
+
+Every page already includes these, so use them instead of writing your own CSS and helpers for the same things. Add your own CSS only for what is specific to the app. All of it follows the theme.
+- Layout: `.tk-app` (centered column, max 720px; add `wide` for full width), `.tk-row`, `.tk-col`, `.tk-wrap`, `.tk-grow`, `.tk-end` (push right), `.tk-grid` (auto columns, `style="--w:120px"` sets the minimum width).
+- Text: `.tk-title`, `.tk-muted`, `.tk-hint`, `.tk-mono`, `.tk-big` (large number), `.tk-empty`, `.tk-err`, `.tk-ok`.
+- Controls: `.tk-btn` (+ `primary`, `danger`, `ghost`, `icon`), `.tk-chip` (+ `on`), `.tk-input` (on input, select, textarea), `.tk-field` (label above a control).
+- Containers: `.tk-card`, `.tk-table`, `.tk-list` (children are items; `.on` marks the selected one), `.tk-overlay` containing a `.tk-card` for a dialog.
+- `window.tk`: `h(tag, props, ...children)` builds elements (props: `class`, `style` object, `onclick`..., `text`; string children are text, never HTML); `$`, `$$`, `esc`, `clamp`, `debounce`, `fmtSize(bytes)`, `fmtDate(d, {time})`, `toast(msg)`; `safe(where, fn)` wraps a function so any failure goes to `tinker.reportError` with a toast, and `on(el, type, fn, where)` is `addEventListener` with that; `keys({Enter: fn, "ctrl+z": fn, ArrowLeft: fn})` for shortcuts; `await tk.store(key, defaults)` returns `{data, save()}`, where `data` is the stored value (mutate it, then call `save()`). `tk.synth` plays real instruments from the SoundFont the user installed in /soundfonts; it is already there, so never search the folders for .sf2 files or load one: `await tk.synth.ready()`, `program(ch, gmProgram)`, `noteOn(ch, note, velocity)`/`noteOff(ch, note)`, `play(ch, note, seconds)` (note: MIDI number or "C4"; channel 9 is drums). `await tk.synth.connectMidi()` plays the user's MIDI keyboard through it (see Music and audio for the Web MIDI API). `tk.speech` speaks (`await tk.speech.say(text, {lang})`) and listens (`tk.speech.listen({lang, onText})`); see Speech.
+Wrap the startup call and every handler with `tk.safe`/`tk.on`; that meets the error-reporting rule below.
+

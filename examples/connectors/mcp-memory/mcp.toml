@@ -1,0 +1,23 @@
+# A knowledge graph the assistant can remember things in, through the
+# reference MCP memory server. Needs Node.js (npx). Try: "Remember that Ana
+# leads Project Falcon and works with Ben", then "Draw my knowledge graph as
+# an interactive network."
+id = "memory"
+name = "Memory"
+description = "Remembers people, projects and how they relate, as a knowledge graph."
+publisher = "Example"
+version = "1"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-memory"]
+guide = "Use it to store and look up facts the user tells you (entities, their details and the relations between them)."
+
+# Where the graph is kept; without it the server uses a file inside its own package.
+[env]
+MEMORY_FILE_PATH = "{{file}}"
+
+[[fields]]
+key = "file"
+label = "Memory file"
+placeholder = 'C:\Users\me\tinker-memory.json'
+help = "A .json file the server creates and keeps."
+required = true
